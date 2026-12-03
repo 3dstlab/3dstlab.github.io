@@ -39,16 +39,28 @@ def anchor_nav(label, anchors):
 def research_card(area):
     identifier = escape(area["id"])
     title = escape(area["title"])
-    topics = "".join(f"<li>{escape(topic)}</li>" for topic in area["topics"])
+    focus = "".join(
+        f"<div><h3>{escape(heading)}</h3><p>{escape(description)}</p></div>"
+        for heading, description in area["focus"]
+    )
+    reading = "".join(
+        f'<li><a class="text-link" href="{escape(url)}">{escape(label)}</a></li>'
+        for label, url in area["reading"]
+    )
     return f"""
     <article class="detail-card" id="{identifier}" aria-labelledby="{identifier}-title">
-      <div class="detail-art">
-        <img src="../assets/{identifier}.webp" alt="" loading="lazy" decoding="async">
+      <div class="detail-overview">
+        <div>
+          <h2 id="{identifier}-title">{title}</h2>
+          <p>{escape(area["description"])}</p>
+        </div>
+        <img class="detail-art" src="../assets/{identifier}.webp" width="920" height="520"
+             alt="" loading="lazy" decoding="async">
       </div>
-      <div class="detail-copy">
-        <h2 id="{identifier}-title">{title}</h2>
-        <p>{escape(area["description"])}</p>
-        <ul class="topic-list" aria-label="Research topics">{topics}</ul>
+      <div class="detail-focus">{focus}</div>
+      <div class="detail-reading">
+        <h3>Related research</h3>
+        <ul role="list">{reading}</ul>
       </div>
     </article>
     """
@@ -56,8 +68,8 @@ def research_card(area):
 
 def research_page():
     description = (
-        "We study how three-dimensional magnetic fields shape plasmas and use that understanding "
-        "to design, control, and optimize fusion devices."
+        "We use theory, simulation, and experiments to understand how three-dimensional magnetic fields "
+        "shape plasma confinement and to improve the design and control of stellarators and tokamaks."
     )
     anchors = [(area["id"], area["title"]) for area in RESEARCH]
     cards = "".join(research_card(area) for area in RESEARCH)

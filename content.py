@@ -4,46 +4,140 @@ RESEARCH = [
     {
         "id": "stellarator",
         "title": "Stellarator Optimization & Analysis",
-        "summary": "Optimize three-dimensional magnetic configurations and coils, then test how well they confine plasma.",
+        "summary": "Design 3D magnetic configurations and coils, and predict how well they confine plasma.",
         "description": (
-            "We design stellarators that can access multiple optimized equilibria, allowing direct comparisons "
-            "between different magnetic configurations. Our work connects boundary and coil optimization with "
-            "stability analysis, nonlinear magnetohydrodynamics (MHD), neoclassical transport, and 3D beam tracing."
+            "A stellarator uses three-dimensional magnetic fields to confine plasma. We co-design the plasma boundary "
+            "and external coils to limit particle and heat losses while meeting stability and engineering constraints. "
+            "A flexible stellarator concept would allow multiple optimized configurations to be compared in one device."
         ),
-        "topics": ["Quasi-symmetry", "3D equilibrium", "Coil optimization", "Neoclassical transport"],
+        "focus": [
+            (
+                "Equilibrium and coil design",
+                "We use DESC and VMEC to calculate 3D equilibria and FOCUS and REGCOIL to optimize coil geometry "
+                "and currents. By varying the plasma boundary between quasi-axisymmetric, quasi-helical, and "
+                "quasi-isodynamic targets, we test how sensitive confinement is to changes in shaping. A computational "
+                "comparison found that some intermediate shapes also had low neoclassical transport.",
+            ),
+            (
+                "Stability at finite pressure",
+                "We extend perturbed-equilibrium methods to evaluate how 3D equilibria respond to small distortions "
+                "and develop 3D DCON and GPEC tools for stability and plasma-response analysis. Nonlinear M3D-C1 "
+                "simulations help us study finite-pressure equilibria and the conditions under which magnetic islands form.",
+            ),
+            (
+                "Transport and heating",
+                "We use FORTEC-3D to predict neoclassical particle and heat transport, accounting for radial electric "
+                "fields and particle orbits that span multiple magnetic surfaces. We are also developing 3D beam "
+                "tracing to assess how waves propagate and deposit power in stellarator geometry.",
+            ),
+        ],
+        "reading": [("Quasisymmetry under boundary variation", "https://doi.org/10.1088/1361-6587/adf6e1")],
     },
     {
         "id": "3d-physics",
         "title": "3D Plasma Physics",
-        "summary": "Investigate how non-axisymmetric fields change plasma equilibrium, stability, and transport.",
+        "summary": "Diagnose unwanted magnetic asymmetries and shape applied 3D fields for plasma control.",
         "description": (
-            "We combine modeling and experimental analysis to diagnose intrinsic error fields and study "
-            "the plasma response to applied magnetic perturbations. We use tools such as M3D-C1 to examine "
-            "field penetration and magnetic island formation, and optimize 3D coils for controlling MHD activity."
+            "Small departures from magnetic symmetry can change stability and transport in a tokamak. We combine "
+            "plasma-response calculations with measurements from KSTAR to distinguish the effects of intrinsic error "
+            "fields from those of deliberately applied resonant magnetic perturbations (RMPs)."
         ),
-        "topics": ["Error fields", "Resonant magnetic perturbations", "Magnetic islands", "3D MHD"],
+        "focus": [
+            (
+                "Diagnosing intrinsic error fields",
+                "Small imperfections in the magnetic system introduce fields that can slow plasma rotation and lock "
+                "a mode. In KSTAR, we used profile measurements during field penetration to revise the estimated "
+                "intrinsic error field and cross-checked its direction with a rotating applied perturbation.",
+            ),
+            (
+                "Field penetration and magnetic islands",
+                "Using magnetohydrodynamic (MHD) simulations such as M3D-C1, we examine when the plasma screens an "
+                "applied field and when it penetrates and produces magnetic islands. We study how islands modify "
+                "transport and interact with neoclassical tearing modes.",
+            ),
+            (
+                "Edge control with 3D coils",
+                "We optimize currents in external coils to shape the response across the plasma radius. Collaborative "
+                "KSTAR experiments demonstrated an edge-localized 3D response with a reduced core response, a route "
+                "to controlling edge-localized modes while limiting unwanted effects on the core.",
+            ),
+        ],
+        "reading": [
+            ("KSTAR error-field assessment", "https://doi.org/10.1088/1741-4326/aeac69"),
+            ("Experiments on edge-localized 3D response", "https://www.nature.com/articles/s41467-024-45454-1"),
+        ],
     },
     {
         "id": "reactor-design",
         "title": "Fusion Reactor Design",
-        "summary": "Connect plasma physics with engineering design through integrated modeling and experimental data.",
+        "summary": "Use tokamak data and integrated models to guide compact-device and pilot-plant design.",
         "description": (
-            "We develop automated analysis for the Versatile Experiment Spherical Torus (VEST) and use "
-            "free-boundary equilibrium calculations to study compact tokamaks. We also apply system-level "
-            "modeling, including FUSE, to inform the design of future fusion devices such as K-DEMO."
+            "A fusion reactor design must reconcile plasma performance with the constraints of the device that "
+            "produces it. We use data from the Versatile Experiment Spherical Torus (VEST) to study how real "
+            "tokamaks operate, and apply equilibrium, stability, and systems models to candidate reactor designs."
         ),
-        "topics": ["Integrated modeling", "Spherical tokamaks", "VEST", "K-DEMO"],
+        "focus": [
+            (
+                "From VEST diagnostics to stability analysis",
+                "We helped build an automated platform that stores VEST data in the Integrated Modelling and Analysis "
+                "Suite (IMAS) format. It connects diagnostic processing to equilibrium reconstruction, kinetic profile "
+                "fitting, and stability analysis. In the discharges studied, current-driven modes set the main stability limits.",
+            ),
+            (
+                "Operating limits of compact tokamaks",
+                "Free-boundary equilibrium calculations solve for the plasma shape together with the fields applied by "
+                "the coils. We use these models to compare candidate configurations and assess how shaping, coil fields, "
+                "and stability constraints affect the range of accessible operating conditions.",
+            ),
+            (
+                "System studies for K-DEMO",
+                "We use the Fusion Synthesis Engine (FUSE) to study how plasma assumptions affect the design of K-DEMO, "
+                "a conceptual fusion pilot plant. Alongside those system studies, equilibrium and stability calculations "
+                "screen candidate operating scenarios for kink, ballooning, and tearing instabilities.",
+            ),
+        ],
+        "reading": [
+            ("The IMAS analysis platform for VEST", "https://doi.org/10.1088/1361-6587/ae1b6a"),
+            (
+                "K-DEMO operating-window study (IAEA FEC)",
+                "https://conferences.iaea.org/event/392/papers/36369/files/13600-_2025FEC_Accessing_Stable_Operational_Windows_in_K_DEMO__A_Stability_Assessment_Workflow_for_Conceptual_Pilot_Plant_Design.pdf",
+            ),
+        ],
     },
     {
         "id": "tokamak",
         "title": "Tokamak Stability & Disruption",
-        "summary": "Study the instabilities that limit tokamak operation and the physics that can inform disruption mitigation.",
+        "summary": "Study tokamak stability limits and the dynamics of disruptions and runaway electrons.",
         "description": (
-            "We examine ideal MHD, tearing modes, and kinetic stabilization in plasmas with positive and "
-            "negative triangularity. We also model runaway electrons, vertical displacement events, "
-            "and their interaction with 3D resonant magnetic fields."
+            "Tokamak operation is limited by instabilities that can degrade confinement or abruptly terminate a "
+            "discharge. We study how tokamak shape and plasma conditions set those limits, then model how the "
+            "plasma and its current evolve during a disruption."
         ),
-        "topics": ["MHD stability", "Runaway electrons", "Vertical displacement", "Disruption mitigation"],
+        "focus": [
+            (
+                "Stability and plasma shaping",
+                "We analyze ideal MHD modes and resistive tearing modes to assess the stability margins of candidate "
+                "operating conditions. We compare positive- and negative-triangularity plasmas to study how cross-sectional "
+                "shape changes those margins and how particle dynamics may stabilize specific modes.",
+            ),
+            (
+                "Resonant layers in rotating plasmas",
+                "A thin plasma layer at a resonant magnetic surface helps determine the response to a 3D perturbation. "
+                "We develop drift-MHD models of these layers and compare analytical predictions with calculations, "
+                "including in the electron-viscosity regime of slowly rotating plasmas.",
+            ),
+            (
+                "Runaway electrons and vertical motion",
+                "The rapid decay of plasma current during a disruption can induce an electric field that accelerates "
+                "runaway electrons. We use reduced models, including a three-wire model, to study the interplay between "
+                "runaway current and vertical displacement. We also model the electron cyclotron emission produced "
+                "by runaway electrons during the plateau phase.",
+            ),
+        ],
+        "reading": [
+            ("Resonant layers in the electron-viscosity regime", "https://doi.org/10.1063/5.0288488"),
+            ("Non-thermal emission during a runaway plateau", "https://doi.org/10.1063/5.0341622"),
+        ],
     },
 ]
 

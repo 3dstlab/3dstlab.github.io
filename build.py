@@ -16,7 +16,7 @@ NAVIGATION = (
     ("news", "News"),
     ("contact", "Contact"),
 )
-LAB = "3-Dimensional Stellarator & Tokamak Laboratory"
+LAB = "3-Dimensional Stellarator and Tokamak Laboratory"
 
 
 def header(prefix, page):
@@ -32,7 +32,7 @@ def header(prefix, page):
       <div class="shell header-row">
         <a class="brand" href="{prefix}" aria-label="3DST Laboratory home">
           <span class="brand-word">3DST<span>.</span></span>
-          <span class="brand-caption">Stellarator &amp; Tokamak<br>Laboratory</span>
+          <span class="brand-caption">3-Dimensional Stellarator<br>and Tokamak Laboratory</span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
           Menu <span class="menu-icon" aria-hidden="true"></span>
@@ -52,7 +52,7 @@ def footer(prefix):
           <a class="brand footer-brand" href="{prefix}" aria-label="3DST Laboratory home">
             <span class="brand-word">3DST<span>.</span></span>
           </a>
-          <p>3-Dimensional Stellarator &amp; Tokamak Laboratory<br>
+          <p>{escape(LAB)}<br>
           Department of Nuclear Engineering, Seoul National University</p>
         </div>
         <div class="footer-links">
@@ -151,7 +151,7 @@ def home():
       <div class="shell about-grid">
         <h2 id="about-title">About the lab</h2>
         <div>
-          <p>At the 3DST Laboratory, we develop theoretical and computational models of magnetically confined plasmas. We connect equilibrium, stability, and transport across physical scales, and test those predictions with domestic and international collaborators.</p>
+          <p>At the {escape(LAB)} (3DST), we develop models of magnetically confined plasmas that connect equilibrium, stability, and transport. We use experiments and collaborations to test those predictions and guide the design and operation of fusion devices.</p>
           <a class="text-link" href="./people/">Meet the team</a>
         </div>
       </div>
