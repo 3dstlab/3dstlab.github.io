@@ -1,4 +1,4 @@
-"""Public-facing lab content, adapted from the official 3DST website."""
+"""Public-facing content for the 3DST laboratory website."""
 
 RESEARCH = [
     {
@@ -11,7 +11,6 @@ RESEARCH = [
             "stability analysis, nonlinear magnetohydrodynamics (MHD), neoclassical transport, and 3D beam tracing."
         ),
         "topics": ["Quasi-symmetry", "3D equilibrium", "Coil optimization", "Neoclassical transport"],
-        "source": "https://3dst.snu.ac.kr/research/stellarator/",
     },
     {
         "id": "3d-physics",
@@ -23,7 +22,6 @@ RESEARCH = [
             "field penetration and magnetic island formation, and optimize 3D coils for controlling MHD activity."
         ),
         "topics": ["Error fields", "Resonant magnetic perturbations", "Magnetic islands", "3D MHD"],
-        "source": "https://3dst.snu.ac.kr/3d-physics/",
     },
     {
         "id": "reactor-design",
@@ -35,7 +33,6 @@ RESEARCH = [
             "modeling, including FUSE, to inform the design of future fusion devices such as K-DEMO."
         ),
         "topics": ["Integrated modeling", "Spherical tokamaks", "VEST", "K-DEMO"],
-        "source": "https://3dst.snu.ac.kr/fusion-reactor-design/",
     },
     {
         "id": "tokamak",
@@ -47,7 +44,6 @@ RESEARCH = [
             "and their interaction with 3D resonant magnetic fields."
         ),
         "topics": ["MHD stability", "Runaway electrons", "Vertical displacement", "Disruption mitigation"],
-        "source": "https://3dst.snu.ac.kr/tokamak_stability_disruption/",
     },
 ]
 
@@ -67,7 +63,6 @@ PROFESSOR = {
         ("B.S. in Nuclear Engineering", "Seoul National University", "2000"),
     ],
     "email": "jkpark@snu.ac.kr",
-    "source": "https://3dst.snu.ac.kr/professor/",
 }
 
 # Group labels follow the public lab roster. A member or alumnus may add a photo filename.
@@ -124,31 +119,26 @@ NEWS = [
         "date": "2025-09-26",
         "title": "Seungho Lee wins a Best Poster Award at AAPPS-DPP",
         "summary": "The award was presented at the AAPPS-DPP conference in Fukuoka, Japan.",
-        "source": "https://3dst.snu.ac.kr/news/",
     },
     {
         "date": "2025-09-22",
         "title": "Yeongsun Lee receives the Kunioki Mima U30 Award",
         "summary": "AAPPS-DPP recognized Dr. Lee in the magnetic fusion category in Fukuoka, Japan.",
-        "source": "https://3dst.snu.ac.kr/news/",
     },
     {
         "date": "2025-07-04",
         "title": "Hong-Sik Yun wins Best Poster Award at the ITER School",
         "summary": "The poster was recognized at the 2025 ITER School.",
-        "source": "https://3dst.snu.ac.kr/news/",
     },
     {
         "date": "2025-06-13",
         "title": "Seungho Lee wins a Best Poster Award at IFPC",
         "summary": "The fourth International Fusion and Plasma Conference was held in Daejeon, South Korea.",
-        "source": "https://3dst.snu.ac.kr/news/",
     },
     {
         "date": "2025-06-10",
         "title": "Jong-Kyu Park receives an Award of Appreciation at IFPC",
         "summary": "Professor Park was recognized at the fourth IFPC in Daejeon, South Korea.",
-        "source": "https://3dst.snu.ac.kr/news/",
     },
 ]
 

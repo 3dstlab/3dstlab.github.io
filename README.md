@@ -38,5 +38,3 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 5. 같은 화면에서 배포 결과와 사이트 주소를 확인합니다.
 
 [GitHub Pages 공식 가이드](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
-연구 및 구성원 정보의 출처는 [현재 서울대 3DST 홈페이지](https://3dst.snu.ac.kr/)입니다.

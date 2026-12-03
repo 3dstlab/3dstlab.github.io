@@ -41,7 +41,6 @@ def research_card(area):
         <h2 id="{identifier}-title">{title}</h2>
         <p>{escape(area["description"])}</p>
         <ul class="topic-list" aria-label="Research topics">{topics}</ul>
-        <a class="text-link" href="{escape(area['source'])}">More on {title}</a>
       </div>
     </article>
     """
@@ -148,7 +147,6 @@ def professor_page():
         <p class="professor-bio">{escape(PROFESSOR['bio'])}</p>
         <div class="contact-links">
           {contact_link(PROFESSOR['email'])}
-          <a class="text-link" href="{escape(PROFESSOR['source'])}">University profile</a>
         </div>
       </section>
       <section class="page-section" aria-labelledby="professor-education">
@@ -212,7 +210,6 @@ def news_page():
     items = "".join(news_item(item) for item in NEWS)
     content = f"""
     <div class="news-list">{items}</div>
-    <p class="interior-note"><a class="text-link" href="https://3dst.snu.ac.kr/news/">SNU news archive</a></p>
     """
     return description, intro("News", "Lab updates", description) + body(content)
 
@@ -232,7 +229,6 @@ def contact_page():
         </address>
         <div class="contact-links">
           <a class="text-link" href="{map_url}">View campus map</a>
-          <a class="text-link" href="https://3dst.snu.ac.kr/location/">SNU location page</a>
         </div>
       </section>
       <section class="contact-card" aria-labelledby="email-title">
@@ -241,7 +237,7 @@ def contact_page():
           <dt>Professor {escape(PROFESSOR['name'])}</dt>
           <dd>{contact_link(PROFESSOR['email'])}</dd>
           <dt>Lab representative</dt>
-          <dd>{contact_link('peppertonic18@snu.ac.kr')}</dd>
+          <dd>{contact_link('goraering@snu.ac.kr')}</dd>
         </dl>
       </section>
     </div>

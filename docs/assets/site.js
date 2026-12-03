@@ -36,21 +36,38 @@ if (menu && nav) {
 }
 
 const heroVideo = document.querySelector(".hero-video");
+const heroVideoToggle = document.querySelector(".hero-video-toggle");
 
-if (heroVideo) {
+if (heroVideo && heroVideoToggle) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (!reducedMotion.matches && !navigator.connection?.saveData) {
-    heroVideo.play().catch(() => {
-      // Native playback controls are available when autoplay is blocked.
-    });
+  function syncVideoToggle() {
+    const playing = !heroVideo.paused;
+    heroVideoToggle.dataset.playing = String(playing);
+    heroVideoToggle.setAttribute("aria-label", playing ? "Pause video" : "Play video");
   }
 
+  heroVideo.addEventListener("play", syncVideoToggle);
+  heroVideo.addEventListener("pause", syncVideoToggle);
+  heroVideoToggle.addEventListener("click", () => {
+    if (heroVideo.paused) {
+      heroVideo.play().catch(syncVideoToggle);
+    } else {
+      heroVideo.pause();
+    }
+  });
   reducedMotion.addEventListener("change", (event) => {
     if (event.matches) {
       heroVideo.pause();
     }
   });
+
+  syncVideoToggle();
+  heroVideoToggle.hidden = false;
+
+  if (!reducedMotion.matches && !navigator.connection?.saveData) {
+    heroVideo.play().catch(syncVideoToggle);
+  }
 }
 
 const search = document.querySelector("[data-publication-search]");

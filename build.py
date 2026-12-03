@@ -58,13 +58,12 @@ def footer(prefix):
         </div>
         <div class="footer-links">
           <a href="{prefix}contact/">Contact the lab</a>
-          <a href="https://3dst.snu.ac.kr/">SNU lab website</a>
         </div>
       </div>
     </footer>"""
 
 
-def layout(title, description, body, page, css_version):
+def layout(title, description, body, page, asset_version):
     prefix = "../" if page else "./"
     body_class = ' class="home-page"' if not page else ""
     full_title = f"{title} | 3DST Laboratory" if page else f"3DST Laboratory | {LAB}"
@@ -77,8 +76,8 @@ def layout(title, description, body, page, css_version):
   <meta name="theme-color" content="#09101a">
   <title>{escape(full_title)}</title>
   <link rel="icon" href="{prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="{prefix}assets/site.css?v={css_version}">
-  <script src="{prefix}assets/site.js" defer></script>
+  <link rel="stylesheet" href="{prefix}assets/site.css?v={asset_version}">
+  <script src="{prefix}assets/site.js?v={asset_version}" defer></script>
 </head>
 <body{body_class}>
   {header(prefix, page)}
@@ -124,17 +123,20 @@ def home():
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-kicker">Seoul National University</p>
-          <h1 id="home-title">Fusion takes<br>shape in <em>3D.</em></h1>
+          <h1 id="home-title">3DST <em>LAB</em></h1>
           <p class="hero-description">We study how three-dimensional magnetic fields shape plasmas and use that understanding to design better stellarators and tokamaks.</p>
           <a class="primary-button" href="./research/">Explore our research</a>
         </div>
       </div>
       <figure class="hero-figure">
-        <video class="hero-video" width="960" height="540" controls loop muted playsinline preload="none"
+        <video class="hero-video" id="hero-video" width="960" height="540" loop muted playsinline preload="none"
                poster="./assets/lab-hero-poster.webp" aria-label="Stellarator research video">
           <source src="./assets/lab-hero.mp4" type="video/mp4">
         </video>
       </figure>
+      <button class="hero-video-toggle" type="button" aria-controls="hero-video" aria-label="Play video" hidden>
+        <span aria-hidden="true"></span>
+      </button>
     </section>
 
     <section class="home-research" aria-labelledby="research-overview-title">
@@ -183,7 +185,9 @@ def write_page(destination, html):
 
 
 def main():
-    css_version = sha256((DOCS / "assets" / "site.css").read_bytes()).hexdigest()[:12]
+    assets = DOCS / "assets"
+    asset_contents = b"\0".join((assets / name).read_bytes() for name in ("site.css", "site.js"))
+    asset_version = sha256(asset_contents).hexdigest()[:12]
     write_page(
         DOCS / "index.html",
         layout(
@@ -192,11 +196,11 @@ def main():
             "magnetic fields, plasma physics, and fusion reactor design.",
             home(),
             "",
-            css_version,
+            asset_version,
         ),
     )
     for slug, title, description, body in SECTIONS:
-        write_page(DOCS / slug / "index.html", layout(title, description, body, slug, css_version))
+        write_page(DOCS / slug / "index.html", layout(title, description, body, slug, asset_version))
     (DOCS / ".nojekyll").touch()
 
 
