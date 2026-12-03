@@ -66,6 +66,7 @@ def footer(prefix):
 
 def layout(title, description, body, page, css_version):
     prefix = "../" if page else "./"
+    body_class = ' class="home-page"' if not page else ""
     full_title = f"{title} | 3DST Laboratory" if page else f"3DST Laboratory | {LAB}"
     return f"""<!doctype html>
 <html lang="en">
@@ -79,7 +80,7 @@ def layout(title, description, body, page, css_version):
   <link rel="stylesheet" href="{prefix}assets/site.css?v={css_version}">
   <script src="{prefix}assets/site.js" defer></script>
 </head>
-<body>
+<body{body_class}>
   {header(prefix, page)}
   <main id="main-content" tabindex="-1">
     {body}
@@ -127,13 +128,13 @@ def home():
           <p class="hero-description">We study how three-dimensional magnetic fields shape plasmas and use that understanding to design better stellarators and tokamaks.</p>
           <a class="primary-button" href="./research/">Explore our research</a>
         </div>
-        <figure class="hero-figure">
-          <video class="hero-video" width="960" height="540" controls loop muted playsinline preload="none"
-                 poster="./assets/lab-hero-poster.webp" aria-label="Stellarator research video">
-            <source src="./assets/lab-hero.mp4" type="video/mp4">
-          </video>
-        </figure>
       </div>
+      <figure class="hero-figure">
+        <video class="hero-video" width="960" height="540" controls loop muted playsinline preload="none"
+               poster="./assets/lab-hero-poster.webp" aria-label="Stellarator research video">
+          <source src="./assets/lab-hero.mp4" type="video/mp4">
+        </video>
+      </figure>
     </section>
 
     <section class="home-research" aria-labelledby="research-overview-title">
