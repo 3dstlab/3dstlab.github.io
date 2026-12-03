@@ -23,6 +23,8 @@ def header(prefix, page):
     links = []
     for slug, label in NAVIGATION:
         current = ' aria-current="page"' if page == slug else ""
+        if page.startswith(f"{slug}/"):
+            current = ' aria-current="location"'
         style = ' class="nav-contact"' if slug == "contact" else ""
         links.append(f'<a href="{prefix}{slug}/"{style}{current}>{label}</a>')
 
@@ -32,7 +34,7 @@ def header(prefix, page):
       <div class="shell header-row">
         <a class="brand" href="{prefix}" aria-label="3DST Laboratory home">
           <span class="brand-word">3DST<span>.</span></span>
-          <span class="brand-caption">3-Dimensional Stellarator<br>and Tokamak Laboratory</span>
+          <span class="brand-caption">3 Dimensional Stellarator<br>&amp; Tokamak Laboratory</span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
           Menu <span class="menu-icon" aria-hidden="true"></span>
@@ -63,8 +65,10 @@ def footer(prefix):
 
 
 def layout(title, description, body, page, asset_version):
-    prefix = "../" if page else "./"
+    prefix = "../" * (page.count("/") + 1) if page else "./"
     body_class = ' class="home-page"' if not page else ""
+    if page.startswith("research/"):
+        body_class = ' class="research-topic"'
     full_title = f"{title} | 3DST Laboratory" if page else f"3DST Laboratory | {LAB}"
     return f"""<!doctype html>
 <html lang="en">
@@ -149,11 +153,15 @@ def home():
 
     <section class="home-about" aria-labelledby="about-title">
       <div class="shell about-grid">
-        <h2 id="about-title">About the lab</h2>
         <div>
+          <h2 id="about-title">About the lab</h2>
           <p>At the {escape(LAB)} (3DST), we develop models of magnetically confined plasmas that connect equilibrium, stability, and transport. We use experiments and collaborations to test those predictions and guide the design and operation of fusion devices.</p>
           <a class="text-link" href="./people/">Meet the team</a>
         </div>
+        <figure class="lab-emblem">
+          <img src="./assets/3dst-emblem.webp" width="1024" height="1003"
+               alt="Original 3DST laboratory logo" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 

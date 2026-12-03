@@ -39,28 +39,18 @@ def anchor_nav(label, anchors):
 def research_card(area):
     identifier = escape(area["id"])
     title = escape(area["title"])
-    focus = "".join(
-        f"<div><h3>{escape(heading)}</h3><p>{escape(description)}</p></div>"
-        for heading, description in area["focus"]
-    )
-    reading = "".join(
-        f'<li><a class="text-link" href="{escape(url)}">{escape(label)}</a></li>'
-        for label, url in area["reading"]
-    )
+    topics = "".join(f"<li>{escape(topic)}</li>" for topic in area["topics"])
     return f"""
     <article class="detail-card" id="{identifier}" aria-labelledby="{identifier}-title">
-      <div class="detail-overview">
-        <div>
-          <h2 id="{identifier}-title">{title}</h2>
-          <p>{escape(area["description"])}</p>
-        </div>
-        <img class="detail-art" src="../assets/{identifier}.webp" width="920" height="520"
+      <div class="detail-art">
+        <img src="../assets/{identifier}.webp" width="920" height="520"
              alt="" loading="lazy" decoding="async">
       </div>
-      <div class="detail-focus">{focus}</div>
-      <div class="detail-reading">
-        <h3>Related research</h3>
-        <ul role="list">{reading}</ul>
+      <div class="detail-copy">
+        <h2 id="{identifier}-title">{title}</h2>
+        <p>{escape(area["overview"])}</p>
+        <ul class="topic-list" aria-label="Research topics">{topics}</ul>
+        <a class="text-link" href="./{identifier}/" aria-describedby="{identifier}-title">Explore this topic</a>
       </div>
     </article>
     """
@@ -68,8 +58,8 @@ def research_card(area):
 
 def research_page():
     description = (
-        "We use theory, simulation, and experiments to understand how three-dimensional magnetic fields "
-        "shape plasma confinement and to improve the design and control of stellarators and tokamaks."
+        "We study how three-dimensional magnetic fields shape plasmas and use that understanding "
+        "to design, control, and optimize fusion devices."
     )
     anchors = [(area["id"], area["title"]) for area in RESEARCH]
     cards = "".join(research_card(area) for area in RESEARCH)
@@ -79,6 +69,38 @@ def research_page():
     <p class="interior-note">Research artwork is conceptual.</p>
     """
     return description, intro("Research", "Magnetic confinement fusion", description) + body(content)
+
+
+def research_topic_page(area):
+    identifier = escape(area["id"])
+    description = area["description"]
+    focus = "".join(
+        f'<section class="page-section"><h2>{escape(heading)}</h2><p>{escape(explanation)}</p></section>'
+        for heading, explanation in area["focus"]
+    )
+    reading = "".join(
+        f'<li><a class="text-link" href="{escape(url)}">{escape(label)}</a></li>'
+        for label, url in area["reading"]
+    )
+    content = f"""
+    <nav class="anchor-nav" aria-label="Research navigation">
+      <a href="../#{identifier}"><span aria-hidden="true">←</span> Back to Research</a>
+    </nav>
+    <div class="topic-layout">
+      <figure class="topic-art">
+        <img src="../../assets/{identifier}.webp" width="920" height="520" alt="" decoding="async">
+        <figcaption>Conceptual illustration</figcaption>
+      </figure>
+      <div class="topic-sections section-stack">
+        {focus}
+        <section class="page-section" aria-labelledby="related-research">
+          <h2 id="related-research">Related research</h2>
+          <ul class="topic-reading" role="list">{reading}</ul>
+        </section>
+      </div>
+    </div>
+    """
+    return description, intro(area["title"], "Research", description) + body(content)
 
 
 def contact_link(email):
@@ -320,6 +342,7 @@ def contact_page():
 
 SECTIONS = [
     ("research", "Research", *research_page()),
+    *((f"research/{area['id']}", area["title"], *research_topic_page(area)) for area in RESEARCH),
     ("people", "People", *people_page()),
     ("professor", "Professor Jong-Kyu Park", *professor_page()),
     ("publications", "Publications", *publications_page()),

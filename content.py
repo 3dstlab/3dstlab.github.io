@@ -4,7 +4,13 @@ RESEARCH = [
     {
         "id": "stellarator",
         "title": "Stellarator Optimization & Analysis",
-        "summary": "Design 3D magnetic configurations and coils, and predict how well they confine plasma.",
+        "summary": "Optimize three-dimensional magnetic configurations and coils, then test how well they confine plasma.",
+        "overview": (
+            "We design stellarators that can access multiple optimized equilibria, allowing direct comparisons "
+            "between different magnetic configurations. Our work connects boundary and coil optimization with "
+            "stability analysis, nonlinear magnetohydrodynamics (MHD), neoclassical transport, and 3D beam tracing."
+        ),
+        "topics": ["Quasi-symmetry", "3D equilibrium", "Coil optimization", "Neoclassical transport"],
         "description": (
             "A stellarator uses three-dimensional magnetic fields to confine plasma. We co-design the plasma boundary "
             "and external coils to limit particle and heat losses while meeting stability and engineering constraints. "
@@ -36,7 +42,13 @@ RESEARCH = [
     {
         "id": "3d-physics",
         "title": "3D Plasma Physics",
-        "summary": "Diagnose unwanted magnetic asymmetries and shape applied 3D fields for plasma control.",
+        "summary": "Investigate how non-axisymmetric fields change plasma equilibrium, stability, and transport.",
+        "overview": (
+            "We combine modeling and experimental analysis to diagnose intrinsic error fields and study "
+            "the plasma response to applied magnetic perturbations. We use tools such as M3D-C1 to examine "
+            "field penetration and magnetic island formation, and optimize 3D coils for controlling MHD activity."
+        ),
+        "topics": ["Error fields", "Resonant magnetic perturbations", "Magnetic islands", "3D MHD"],
         "description": (
             "Small departures from magnetic symmetry can change stability and transport in a tokamak. We combine "
             "plasma-response calculations with measurements from KSTAR to distinguish the effects of intrinsic error "
@@ -70,7 +82,13 @@ RESEARCH = [
     {
         "id": "reactor-design",
         "title": "Fusion Reactor Design",
-        "summary": "Use tokamak data and integrated models to guide compact-device and pilot-plant design.",
+        "summary": "Connect plasma physics with engineering design through integrated modeling and experimental data.",
+        "overview": (
+            "We develop automated analysis for the Versatile Experiment Spherical Torus (VEST) and use "
+            "free-boundary equilibrium calculations to study compact tokamaks. We also apply system-level "
+            "modeling, including FUSE, to inform the design of future fusion devices such as K-DEMO."
+        ),
+        "topics": ["Integrated modeling", "Spherical tokamaks", "VEST", "K-DEMO"],
         "description": (
             "A fusion reactor design must reconcile plasma performance with the constraints of the device that "
             "produces it. We use data from the Versatile Experiment Spherical Torus (VEST) to study how real "
@@ -107,7 +125,13 @@ RESEARCH = [
     {
         "id": "tokamak",
         "title": "Tokamak Stability & Disruption",
-        "summary": "Study tokamak stability limits and the dynamics of disruptions and runaway electrons.",
+        "summary": "Study the instabilities that limit tokamak operation and the physics that can inform disruption mitigation.",
+        "overview": (
+            "We examine ideal MHD, tearing modes, and kinetic stabilization in plasmas with positive and "
+            "negative triangularity. We also model runaway electrons, vertical displacement events, "
+            "and their interaction with 3D resonant magnetic fields."
+        ),
+        "topics": ["MHD stability", "Runaway electrons", "Vertical displacement", "Disruption mitigation"],
         "description": (
             "Tokamak operation is limited by instabilities that can degrade confinement or abruptly terminate a "
             "discharge. We study how tokamak shape and plasma conditions set those limits, then model how the "
