@@ -295,22 +295,22 @@ ALUMNI = [
 NEWS = [
     {
         "date": "2025-09-26",
-        "title": "Seungho Lee wins a Best Poster Award at AAPPS-DPP",
+        "title": "Seungho wins a Best Poster Award at AAPPS-DPP",
         "summary": "The award was presented at the AAPPS-DPP conference in Fukuoka, Japan.",
     },
     {
         "date": "2025-09-22",
-        "title": "Dr. Yeongsun Lee receives the Kunioki Mima U30 Award",
-        "summary": "AAPPS-DPP recognized Dr. Lee in the magnetic fusion category in Fukuoka, Japan.",
+        "title": "Yeongsun receives the Kunioki Mima U30 Award",
+        "summary": "AAPPS-DPP recognized Yeongsun in the magnetic fusion category in Fukuoka, Japan.",
     },
     {
         "date": "2025-07-04",
-        "title": "Hong-Sik Yun wins Best Poster Award at the ITER School",
+        "title": "Hong-Sik wins Best Poster Award at the ITER School",
         "summary": "The poster was recognized at the 2025 ITER School.",
     },
     {
         "date": "2025-06-13",
-        "title": "Seungho Lee wins a Best Poster Award at IFPC",
+        "title": "Seungho wins a Best Poster Award at IFPC",
         "summary": "The fourth International Fusion and Plasma Conference was held in Daejeon, South Korea.",
     },
     {
