@@ -212,9 +212,6 @@ def professor_page():
 
 
 def professor_award(award):
-    title = escape(award["title"])
-    if source := award.get("source"):
-        title = f'<a href="{escape(source)}">{title}</a>'
     note = award.get("description")
     description = f'<p class="award-description">{escape(note)}</p>' if note else ""
     year = escape(award["year"])
@@ -222,7 +219,7 @@ def professor_award(award):
     <li>
       <time datetime="{year}">{year}</time>
       <div>
-        <h3>{title}</h3>
+        <h3>{escape(award['title'])}</h3>
         <p>{escape(award['organization'])}</p>
         {description}
       </div>

@@ -97,31 +97,26 @@ PROFESSOR = {
                 "Recognized for research on how optimized three-dimensional magnetic fields "
                 "can suppress edge-localized modes in tokamaks."
             ),
-            "source": "https://www.pppl.gov/news/2021/trio-physicists-honored-findings-could-accelerate-harnessing-earth-power-drives-sun-and",
         },
         {
             "title": "Outstanding Reviewer Award",
             "year": "2021",
             "organization": "Plasma Physics and Controlled Fusion, IOP Publishing",
-            "source": "https://publishingsupport.iopscience.iop.org/questions/plasma-physics-controlled-fusion-2021-reviewer-awards/",
         },
         {
             "title": "Outstanding Young Researcher Award",
             "year": "2011",
             "organization": "Association of Korean Physicists in America",
-            "source": "https://indico.cern.ch/event/161546/contributions/236645/attachments/187367/263095/1.akpa-intro2.pdf#page=6",
         },
         {
             "title": "Early Career Award in Fusion Energy Science",
             "year": "2010",
             "organization": "U.S. Department of Energy",
-            "source": "https://www.princeton.edu/news/2010/02/08/princeton-scientists-win-grants-under-new-program-tied-recovery-funding",
         },
         {
             "title": "Marshall N. Rosenbluth Outstanding Doctoral Thesis Award",
             "year": "2010",
             "organization": "American Physical Society",
-            "source": "https://web.astro.princeton.edu/news/ian-ochs-wins-highly-competitive-marshall-n-rosenbluth-outstanding-doctoral-thesis-award",
         },
         {
             "title": "Excellent Graduate Student Presentation",
