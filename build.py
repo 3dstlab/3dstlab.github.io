@@ -33,6 +33,7 @@ def header(prefix, page):
     <header class="site-header">
       <div class="shell header-row">
         <a class="brand" href="{prefix}" aria-label="3DST Laboratory home">
+          <img class="brand-emblem" src="{prefix}assets/3dst-mark.webp" width="192" height="192" alt="" decoding="async">
           <span class="brand-word">3DST<span>.</span></span>
           <span class="brand-caption">3 Dimensional Stellarator<br>&amp; Tokamak Laboratory</span>
         </a>
@@ -159,8 +160,8 @@ def home():
           <a class="text-link" href="./people/">Meet the team</a>
         </div>
         <figure class="lab-emblem">
-          <img src="./assets/3dst-emblem-v2.webp" width="768" height="768"
-               alt="3DST laboratory emblem" loading="lazy" decoding="async">
+          <img src="./assets/3dst-emblem.webp" width="1024" height="1003"
+               alt="Original 3DST laboratory logo" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>

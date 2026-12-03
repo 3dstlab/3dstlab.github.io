@@ -68,6 +68,7 @@ h3 { font-size: 1.45rem; }
   gap: .75rem;
   text-decoration: none;
 }
+.brand-emblem { flex: none; width: clamp(2.55rem, 4vw, 3.15rem); height: auto; }
 .brand-word {
   font: 700 2rem/.95 var(--title-font);
   letter-spacing: -.075em;
@@ -253,9 +254,9 @@ h3 { font-size: 1.45rem; }
   justify-self: center;
   width: min(100%, 19rem);
   margin: 0;
-  padding: clamp(.65rem, 1.8vw, 1.2rem);
-  background: radial-gradient(ellipse at 50% 40%, #182a3b, var(--night) 74%);
-  border: 1px solid #243645;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: #fff;
+  border: 1px solid #cadad6;
   border-radius: .5rem;
 }
 .lab-emblem img { width: 100%; height: auto; }
@@ -510,14 +511,17 @@ h3 { font-size: 1.45rem; }
   .tile-copy { min-height: auto; }
   .tile-copy h3 { font-size: 1.24rem; }
 }
-@media (max-width: 760px) {
-  html { scroll-padding-top: 1rem; }
-  .shell { width: calc(100% - 2.5rem); }
+@media (max-width: 860px) {
   .header-row { min-height: 4.3rem; display: flex; flex-wrap: wrap; gap: 0 1rem; padding-block: .7rem; }
-  .menu-toggle { display: inline-flex; }
+  .header-row > .brand { flex: 1; min-width: 0; }
+  .menu-toggle { display: inline-flex; flex: none; }
   .main-nav { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-top: .45rem; }
   .main-nav a, .main-nav .nav-contact { border: 0; border-radius: 0; border-top: 1px solid #263644; padding: .6rem 0; }
   .main-nav a:first-child { margin-top: .55rem; }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 1rem; }
+  .shell { width: calc(100% - 2.5rem); }
   .hero-video { object-position: 53% center; }
   .hero-kicker { margin-bottom: .95rem; }
   .hero h1 { font-size: clamp(2.8rem, 15vw, 5.35rem); }
@@ -552,8 +556,11 @@ h3 { font-size: 1.45rem; }
   .professor-education strong, .professor-education span { grid-column: 1; }
 }
 @media (max-width: 420px) {
+  .header-row { column-gap: .65rem; }
+  .header-row > .brand { gap: .5rem; }
+  .brand-emblem { width: 2.25rem; }
   .brand-word { font-size: 1.74rem; }
-  .brand-caption { font-size: .68rem; }
+  .brand-caption { padding-left: .5rem; font-size: .65rem; }
   .research-grid { gap: 1.45rem .85rem; }
   .tile-copy h3 { font-size: 1.08rem; }
   .research-tile p { font-size: .9rem; }
