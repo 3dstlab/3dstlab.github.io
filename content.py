@@ -49,20 +49,85 @@ RESEARCH = [
 
 PROFESSOR = {
     "name": "Jong-Kyu Park",
+    "photo": "jong-kyu_park.webp",
     "affiliation": "Department of Nuclear Engineering, Seoul National University",
-    "bio": (
-        "Jong-Kyu Park studies magnetic confinement fusion, with a focus on three-dimensional plasma physics, "
-        "neoclassical transport, and the optimization of tokamaks and stellarators. His work develops theory "
-        "and computational models for understanding how 3D magnetic fields shape plasma behavior. "
-        "He earned his Ph.D. in Astrophysical Sciences from Princeton University and worked at "
-        "Princeton Plasma Physics Laboratory before joining Seoul National University."
-    ),
+    "bio": [
+        (
+            "Jong-Kyu Park is a professor of nuclear engineering at Seoul National University. "
+            "He studies how three-dimensional magnetic fields affect the equilibrium, stability, and transport "
+            "of magnetically confined plasmas. His research combines plasma response theory, computational "
+            "modeling, and experiments to use 3D fields to control instabilities and improve confinement "
+            "in tokamaks and to guide the design of stellarators."
+        ),
+        (
+            "His work on resonant magnetic perturbations in KSTAR investigates how carefully shaped fields "
+            "can suppress edge instabilities. In parallel, he studies neoclassical transport and magnetic "
+            "field optimization to understand how departures from axisymmetry affect plasma behavior."
+        ),
+        (
+            "After completing his doctorate at Princeton University in 2009, Park joined Princeton Plasma "
+            "Physics Laboratory (PPPL) as a staff physicist and became a principal research physicist in "
+            "2016. He led work on non-axisymmetric control coils for NSTX-U and international projects "
+            "on long-pulse tokamak operation supported by the U.S. Department of Energy. His collaborations "
+            "have included work on error-field correction for ITER and KSTAR. He was named an ITER Science "
+            "Fellow in 2020 and joined Seoul National University in 2023."
+        ),
+    ],
+    "appointments": [
+        ("Professor, Department of Nuclear Engineering", "Seoul National University", "2023–present"),
+        ("Principal Research Physicist", "Princeton Plasma Physics Laboratory", "2016–2023"),
+        ("Faculty Lecturer, Plasma Physics Program", "Princeton University", "appointed 2013"),
+        ("Research Physicist", "Princeton Plasma Physics Laboratory", "2012–2016"),
+        ("Staff Physicist", "Princeton Plasma Physics Laboratory", "2009–2012"),
+    ],
     "education": [
         ("Ph.D. in Astrophysical Sciences", "Princeton University", "2009"),
         ("M.S. in Nuclear Engineering", "Seoul National University", "2002"),
         ("B.S. in Nuclear Engineering", "Seoul National University", "2000"),
     ],
     "email": "jkpark@snu.ac.kr",
+    "award": {
+        "title": "Kaul Foundation Prize for Excellence in Plasma Physics Research and Technology Development",
+        "citation": "2021 · Princeton University",
+        "description": (
+            "Recognized for research on understanding and optimizing three-dimensional magnetic fields "
+            "to suppress edge-localized modes in tokamaks."
+        ),
+        "source": "https://www.pppl.gov/news/2021/trio-physicists-honored-findings-could-accelerate-harnessing-earth-power-drives-sun-and",
+    },
+    "selected_publications": [
+        {
+            "title": "Optimizing 3D magnetic perturbations for edge instability control in the KSTAR tokamak",
+            "authors": "Jong-Kyu Park",
+            "citation": "Reviews of Modern Plasma Physics 8, 1 (2024) · Published online December 2023",
+            "source": "https://doi.org/10.1007/s41614-023-00137-0",
+        },
+        {
+            "title": "Parametric dependencies of resonant layer responses across linear, two-fluid, drift-MHD regimes",
+            "authors": "Jong-Kyu Park",
+            "citation": "Physics of Plasmas 29, 072506 (2022)",
+            "source": "https://doi.org/10.1063/5.0093079",
+        },
+        {
+            "title": "Quasisymmetric Optimization of Nonaxisymmetry in Tokamaks",
+            "authors": (
+                "J.-K. Park, S. M. Yang, N. C. Logan, Q. Hu, C. Zhu, M. C. Zarnstorff, "
+                "R. Nazikian, C. Paz-Soldan, Y. M. Jeon, and W. H. Ko"
+            ),
+            "citation": "Physical Review Letters 126, 125001 (2021)",
+            "source": "https://doi.org/10.1103/PhysRevLett.126.125001",
+        },
+        {
+            "title": "3D field phase-space control in tokamak plasmas",
+            "authors": (
+                "Jong-Kyu Park, YoungMu Jeon, Yongkyoon In, Joon-Wook Ahn, Raffi Nazikian, "
+                "Gunyoung Park, Jaehyun Kim, HyungHo Lee, WonHa Ko, Hyun-Seok Kim, Nikolas C. Logan, "
+                "Zhirui Wang, Eliot A. Feibush, Jonathan E. Menard, and Michael C. Zarnstroff"
+            ),
+            "citation": "Nature Physics 14, 1223–1228 (2018)",
+            "source": "https://doi.org/10.1038/s41567-018-0268-8",
+        },
+    ],
 }
 
 # Group labels follow the public lab roster. A member or alumnus may add a photo filename.
@@ -71,7 +136,7 @@ PEOPLE_GROUPS = [
         "title": "Postdoctoral researchers",
         "people": [
             {
-                "name": "Yeongsun Lee",
+                "name": "Dr. Yeongsun Lee",
                 "interest": "Runaway electrons and resonant layer response",
                 "photo": "yeongsun_lee.webp",
             },
@@ -90,8 +155,16 @@ PEOPLE_GROUPS = [
                 "interest": "MHD and computational physics",
                 "photo": "seahyun_jo.webp",
             },
-            {"name": "Sungjun Han", "interest": "Transport in KSTAR with 3D field perturbations"},
-            {"name": "Jaebeom Cho", "interest": "Tokamak equilibrium and reactor design"},
+            {
+                "name": "Sungjun Han",
+                "interest": "Transport in KSTAR with 3D field perturbations",
+                "photo": "sungjun_han.webp",
+            },
+            {
+                "name": "Jaebeom Cho",
+                "interest": "Tokamak equilibrium and reactor design",
+                "photo": "jaebeom_cho.webp",
+            },
             {
                 "name": "Junyoung Jang",
                 "interest": "3D plasma instabilities",
@@ -147,7 +220,11 @@ PEOPLE_GROUPS = [
                 "interest": "Stellarator–tokamak hybrids and coil optimization",
                 "photo": "gwangmin_koh.webp",
             },
-            {"name": "Jaehyun Kwak", "interest": "Tearing mode instabilities"},
+            {
+                "name": "Jaehyun Kwak",
+                "interest": "Tearing mode instabilities",
+                "photo": "jaehyun_kwag.webp",
+            },
             {
                 "name": "Yeram Kwon",
                 "interest": "Computational plasma physics and stellarator optimization",
@@ -179,7 +256,7 @@ NEWS = [
     },
     {
         "date": "2025-09-22",
-        "title": "Yeongsun Lee receives the Kunioki Mima U30 Award",
+        "title": "Dr. Yeongsun Lee receives the Kunioki Mima U30 Award",
         "summary": "AAPPS-DPP recognized Dr. Lee in the magnetic fusion category in Fukuoka, Japan.",
     },
     {

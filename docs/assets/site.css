@@ -331,10 +331,38 @@ h3 { font-size: 1.45rem; }
   background: var(--page);
 }
 .professor-teaser h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .35rem; }
+.professor-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(11rem, 20vw, 16rem);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+.professor-portrait {
+  width: 100%;
+  height: auto;
+  border: 1px solid #52636f;
+  border-radius: .35rem;
+}
 .professor-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem clamp(2rem, 6vw, 5rem); }
 .professor-bio { color: var(--muted); max-width: 42rem; }
+.professor-bio p + p { margin-top: .9rem; }
+.professor-overview, .professor-credentials { display: grid; align-content: start; gap: 1.9rem; }
+.professor-appointments { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.professor-appointments li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.professor-appointments span { display: block; color: var(--muted); }
 .professor-education { margin: 0; padding-left: 1.25rem; }
 .professor-education li + li { margin-top: .6rem; }
+.professor-award {
+  max-width: 65rem;
+  padding: clamp(1.3rem, 3.3vw, 2.1rem);
+  border: 1px solid var(--line);
+  border-left: .2rem solid var(--accent);
+  border-radius: .35rem;
+  background: var(--page);
+}
+.professor-award h3 { margin-block: .45rem .7rem; }
+.professor-award p { color: var(--muted); }
+.professor-award .text-link { margin-top: .7rem; }
 .roster-note { color: var(--muted); margin-bottom: 1.5rem; }
 .person-role { color: var(--accent) !important; }
 .people-group + .people-group { margin-top: 1.8rem; }
@@ -386,9 +414,9 @@ h3 { font-size: 1.45rem; }
 .publication-count { margin-top: .65rem; color: var(--muted); font-size: .92rem; }
 .publication-list, .news-list { max-width: 65rem; margin-block: 1.2rem 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .publication-item, .news-item { padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
-.publication-item h2, .news-item h2 { font-size: clamp(1.3rem, 2.5vw, 1.85rem); }
-.publication-item h2 a, .news-item h2 a { text-decoration-thickness: 1px; text-underline-offset: .14em; }
-.publication-item h2 a:hover, .news-item h2 a:hover { color: var(--accent); }
+.publication-item :is(h2, h3), .news-item h2 { font-size: clamp(1.3rem, 2.5vw, 1.85rem); }
+.publication-item :is(h2, h3) a, .news-item h2 a { text-decoration-thickness: 1px; text-underline-offset: .14em; }
+.publication-item :is(h2, h3) a:hover, .news-item h2 a:hover { color: var(--accent); }
 .publication-item p, .news-item p { margin-top: .45rem; color: var(--muted); }
 .publication-meta, .news-date { color: var(--accent) !important; font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .news-item { display: grid; grid-template-columns: 8rem 1fr; gap: .25rem 1rem; align-items: baseline; }
@@ -434,6 +462,8 @@ h3 { font-size: 1.45rem; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: .3rem; }
   .research-grid { margin-top: 1.4rem; }
   .about-grid, .updates-grid, .contact-grid, .professor-layout { grid-template-columns: 1fr; }
+  .professor-intro { grid-template-columns: 1fr; }
+  .professor-portrait { width: min(100%, 12rem); }
   .footer-inner { flex-direction: column; }
   .detail-card { grid-template-columns: 1fr; }
   .detail-art { height: auto; max-height: 20rem; aspect-ratio: 1.9; }

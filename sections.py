@@ -5,14 +5,20 @@ from urllib.parse import quote
 from content import ALUMNI, NEWS, PEOPLE_GROUPS, PROFESSOR, PUBLICATIONS, RESEARCH
 
 
-def intro(title, eyebrow, description):
-    return f"""
-    <header class="interior-hero">
-      <div class="shell">
+def intro(title, eyebrow, description, *, portrait=""):
+    heading = f"""
         <p class="eyebrow">{escape(eyebrow)}</p>
         <h1>{escape(title)}</h1>
         <p class="lede">{escape(description)}</p>
-      </div>
+    """
+    shell_class = "shell"
+    if portrait:
+        shell_class += " professor-intro"
+        heading = f"<div>{heading}</div>{portrait}"
+
+    return f"""
+    <header class="interior-hero">
+      <div class="{shell_class}">{heading}</div>
     </header>
     """
 
@@ -63,6 +69,17 @@ def research_page():
 
 def contact_link(email):
     return f'<a class="text-link" href="mailto:{escape(email)}">{escape(email)}</a>'
+
+
+def professor_portrait():
+    filename = PROFESSOR.get("photo")
+    if not filename:
+        return ""
+    source = quote(filename, safe="")
+    return (
+        f'<img class="professor-portrait" src="../assets/portraits/{source}" '
+        'width="520" height="728" alt="" decoding="async">'
+    )
 
 
 def people_grid(people, name_level):
@@ -133,38 +150,78 @@ def people_page():
 
 def professor_page():
     description = f"Professor {PROFESSOR['name']} studies magnetic confinement fusion at Seoul National University."
+    research = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in PROFESSOR["bio"])
+    appointments = "".join(
+        f'<li><strong>{escape(role)}</strong><span>{escape(institution)} · {escape(years)}</span></li>'
+        for role, institution, years in PROFESSOR["appointments"]
+    )
     education = "".join(
         f'<li><strong>{escape(degree)}</strong><p>{escape(institution)} · {escape(year)}</p></li>'
         for degree, institution, year in PROFESSOR["education"]
     )
+    award = PROFESSOR["award"]
+    papers = "".join(
+        publication_card(number, paper, heading_level=3)
+        for number, paper in enumerate(PROFESSOR["selected_publications"], start=1)
+    )
     content = f"""
-    <nav class="anchor-nav" aria-label="People">
+    <nav class="anchor-nav" aria-label="Professor profile">
       <a href="../people/#members">Back to the lab roster</a>
+      <a href="#honors">Awards &amp; Honors</a>
+      <a href="#selected-publications">Selected Publications</a>
     </nav>
-    <div class="professor-layout">
-      <section class="page-section" aria-labelledby="professor-research">
-        <h2 id="professor-research">Research</h2>
-        <p class="professor-bio">{escape(PROFESSOR['bio'])}</p>
-        <div class="contact-links">
-          {contact_link(PROFESSOR['email'])}
+    <div class="section-stack">
+      <div class="professor-layout">
+        <div class="professor-overview">
+          <section class="page-section" aria-labelledby="professor-research">
+            <h2 id="professor-research">Research and Career</h2>
+            <div class="professor-bio">{research}</div>
+            <div class="contact-links">{contact_link(PROFESSOR['email'])}</div>
+          </section>
+          <section class="page-section" id="honors" aria-labelledby="professor-honors">
+            <h2 id="professor-honors">Awards &amp; Honors</h2>
+            <article class="professor-award">
+              <p class="publication-meta">{escape(award['citation'])}</p>
+              <h3>{escape(award['title'])}</h3>
+              <p>{escape(award['description'])}</p>
+              <a class="text-link" href="{escape(award['source'])}">PPPL announcement</a>
+            </article>
+          </section>
         </div>
-      </section>
-      <section class="page-section" aria-labelledby="professor-education">
-        <h2 id="professor-education">Education</h2>
-        <ul class="professor-education">{education}</ul>
+        <div class="professor-credentials">
+          <section class="page-section" aria-labelledby="professor-appointments">
+            <h2 id="professor-appointments">Appointments</h2>
+            <ul class="professor-appointments">{appointments}</ul>
+          </section>
+          <section class="page-section" aria-labelledby="professor-education">
+            <h2 id="professor-education">Education</h2>
+            <ul class="professor-education">{education}</ul>
+          </section>
+        </div>
+      </div>
+      <section class="page-section" id="selected-publications" aria-labelledby="professor-publications">
+        <h2 id="professor-publications">Selected Publications</h2>
+        <div class="publication-list">{papers}</div>
       </section>
     </div>
     """
-    return description, intro(PROFESSOR["name"], "Professor", PROFESSOR["affiliation"]) + body(content)
+    hero = intro(
+        PROFESSOR["name"],
+        "Professor",
+        PROFESSOR["affiliation"],
+        portrait=professor_portrait(),
+    )
+    return description, hero + body(content)
 
 
-def publication_card(number, publication):
-    year = escape(str(publication["year"]))
-    journal = escape(publication["journal"])
+def publication_card(number, publication, *, heading_level=2):
+    citation = publication.get("citation")
+    if citation is None:
+        citation = f"{publication['year']} · {publication['journal']}"
     return f"""
     <article class="publication-item" id="paper-{number}" data-publication-entry>
-      <p class="publication-meta">{year} · {journal}</p>
-      <h2><a href="{escape(publication['source'])}">{escape(publication['title'])}</a></h2>
+      <p class="publication-meta">{escape(citation)}</p>
+      <h{heading_level}><a href="{escape(publication['source'])}">{escape(publication['title'])}</a></h{heading_level}>
       <p>{escape(publication['authors'])}</p>
     </article>
     """
