@@ -159,8 +159,8 @@ def home():
           <a class="text-link" href="./people/">Meet the team</a>
         </div>
         <figure class="lab-emblem">
-          <img src="./assets/3dst-emblem.webp" width="1024" height="1003"
-               alt="Original 3DST laboratory logo" loading="lazy" decoding="async">
+          <img src="./assets/3dst-emblem-v2.webp" width="768" height="768"
+               alt="3DST laboratory emblem" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>

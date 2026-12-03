@@ -253,9 +253,9 @@ h3 { font-size: 1.45rem; }
   justify-self: center;
   width: min(100%, 19rem);
   margin: 0;
-  padding: clamp(1rem, 3vw, 1.75rem);
-  background: #fff;
-  border: 1px solid #cadad6;
+  padding: clamp(.65rem, 1.8vw, 1.2rem);
+  background: radial-gradient(ellipse at 50% 40%, #182a3b, var(--night) 74%);
+  border: 1px solid #243645;
   border-radius: .5rem;
 }
 .lab-emblem img { width: 100%; height: auto; }
