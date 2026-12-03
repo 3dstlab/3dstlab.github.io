@@ -159,10 +159,8 @@ def home():
           <p>At the {escape(LAB)} (3DST), we develop models of magnetically confined plasmas that connect equilibrium, stability, and transport. We use experiments and collaborations to test those predictions and guide the design and operation of fusion devices.</p>
           <a class="text-link" href="./people/">Meet the team</a>
         </div>
-        <figure class="lab-emblem">
-          <img src="./assets/3dst-emblem.webp" width="1024" height="1003"
-               alt="Original 3DST laboratory logo" loading="lazy" decoding="async">
-        </figure>
+        <img class="about-emblem" src="./assets/3dst-emblem-v2.webp" width="768" height="768"
+             alt="3DST laboratory emblem" loading="lazy" decoding="async">
       </div>
     </section>
 
