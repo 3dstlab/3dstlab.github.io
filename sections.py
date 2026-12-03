@@ -159,7 +159,7 @@ def professor_page():
         f'<li><strong>{escape(degree)}</strong><p>{escape(institution)} · {escape(year)}</p></li>'
         for degree, institution, year in PROFESSOR["education"]
     )
-    award = PROFESSOR["award"]
+    awards = "".join(professor_award(award) for award in PROFESSOR["awards"])
     papers = "".join(
         publication_card(number, paper, heading_level=3)
         for number, paper in enumerate(PROFESSOR["selected_publications"], start=1)
@@ -172,22 +172,11 @@ def professor_page():
     </nav>
     <div class="section-stack">
       <div class="professor-layout">
-        <div class="professor-overview">
-          <section class="page-section" aria-labelledby="professor-research">
-            <h2 id="professor-research">Research and Career</h2>
-            <div class="professor-bio">{research}</div>
-            <div class="contact-links">{contact_link(PROFESSOR['email'])}</div>
-          </section>
-          <section class="page-section" id="honors" aria-labelledby="professor-honors">
-            <h2 id="professor-honors">Awards &amp; Honors</h2>
-            <article class="professor-award">
-              <p class="publication-meta">{escape(award['citation'])}</p>
-              <h3>{escape(award['title'])}</h3>
-              <p>{escape(award['description'])}</p>
-              <a class="text-link" href="{escape(award['source'])}">PPPL announcement</a>
-            </article>
-          </section>
-        </div>
+        <section class="page-section" aria-labelledby="professor-research">
+          <h2 id="professor-research">Research and Career</h2>
+          <div class="professor-bio">{research}</div>
+          <div class="contact-links">{contact_link(PROFESSOR['email'])}</div>
+        </section>
         <div class="professor-credentials">
           <section class="page-section" aria-labelledby="professor-appointments">
             <h2 id="professor-appointments">Appointments</h2>
@@ -199,6 +188,10 @@ def professor_page():
           </section>
         </div>
       </div>
+      <section class="page-section" id="honors" aria-labelledby="professor-honors">
+        <h2 id="professor-honors">Awards &amp; Honors</h2>
+        <ol class="professor-awards" role="list">{awards}</ol>
+      </section>
       <section class="page-section" id="selected-publications" aria-labelledby="professor-publications">
         <h2 id="professor-publications">Selected Publications</h2>
         <div class="publication-list">{papers}</div>
@@ -212,6 +205,25 @@ def professor_page():
         portrait=professor_portrait(),
     )
     return description, hero + body(content)
+
+
+def professor_award(award):
+    title = escape(award["title"])
+    if source := award.get("source"):
+        title = f'<a href="{escape(source)}">{title}</a>'
+    note = award.get("description")
+    description = f'<p class="award-description">{escape(note)}</p>' if note else ""
+    year = escape(award["year"])
+    return f"""
+    <li>
+      <time datetime="{year}">{year}</time>
+      <div>
+        <h3>{title}</h3>
+        <p>{escape(award['organization'])}</p>
+        {description}
+      </div>
+    </li>
+    """
 
 
 def publication_card(number, publication, *, heading_level=2):

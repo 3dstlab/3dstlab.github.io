@@ -75,8 +75,10 @@ PROFESSOR = {
     ],
     "appointments": [
         ("Professor, Department of Nuclear Engineering", "Seoul National University", "2023–present"),
+        ("ITER Science Fellow", "ITER Organization", "appointed 2020"),
         ("Principal Research Physicist", "Princeton Plasma Physics Laboratory", "2016–2023"),
         ("Faculty Lecturer, Plasma Physics Program", "Princeton University", "appointed 2013"),
+        ("Visiting Professor", "National Institute for Fusion Science, Japan", "2013"),
         ("Research Physicist", "Princeton Plasma Physics Laboratory", "2012–2016"),
         ("Staff Physicist", "Princeton Plasma Physics Laboratory", "2009–2012"),
     ],
@@ -86,15 +88,57 @@ PROFESSOR = {
         ("B.S. in Nuclear Engineering", "Seoul National University", "2000"),
     ],
     "email": "jkpark@snu.ac.kr",
-    "award": {
-        "title": "Kaul Foundation Prize for Excellence in Plasma Physics Research and Technology Development",
-        "citation": "2021 · Princeton University",
-        "description": (
-            "Recognized for research on understanding and optimizing three-dimensional magnetic fields "
-            "to suppress edge-localized modes in tokamaks."
-        ),
-        "source": "https://www.pppl.gov/news/2021/trio-physicists-honored-findings-could-accelerate-harnessing-earth-power-drives-sun-and",
-    },
+    "awards": [
+        {
+            "title": "Award of Appreciation",
+            "year": "2025",
+            "organization": "4th International Fusion and Plasma Conference (iFPC), Daejeon",
+        },
+        {
+            "title": "Kaul Foundation Prize for Excellence in Plasma Physics Research and Technology Development",
+            "year": "2021",
+            "organization": "Princeton University",
+            "description": (
+                "Recognized for research on how optimized three-dimensional magnetic fields "
+                "can suppress edge-localized modes in tokamaks."
+            ),
+            "source": "https://www.pppl.gov/news/2021/trio-physicists-honored-findings-could-accelerate-harnessing-earth-power-drives-sun-and",
+        },
+        {
+            "title": "Outstanding Reviewer Award",
+            "year": "2021",
+            "organization": "Plasma Physics and Controlled Fusion, IOP Publishing",
+            "source": "https://publishingsupport.iopscience.iop.org/questions/plasma-physics-controlled-fusion-2021-reviewer-awards/",
+        },
+        {
+            "title": "Outstanding Young Researcher Award",
+            "year": "2011",
+            "organization": "Association of Korean Physicists in America",
+            "source": "https://indico.cern.ch/event/161546/contributions/236645/attachments/187367/263095/1.akpa-intro2.pdf#page=6",
+        },
+        {
+            "title": "Early Career Award in Fusion Energy Science",
+            "year": "2010",
+            "organization": "U.S. Department of Energy",
+            "source": "https://www.princeton.edu/news/2010/02/08/princeton-scientists-win-grants-under-new-program-tied-recovery-funding",
+        },
+        {
+            "title": "Marshall N. Rosenbluth Outstanding Doctoral Thesis Award",
+            "year": "2010",
+            "organization": "American Physical Society",
+            "source": "https://web.astro.princeton.edu/news/ian-ochs-wins-highly-competitive-marshall-n-rosenbluth-outstanding-doctoral-thesis-award",
+        },
+        {
+            "title": "Excellent Graduate Student Presentation",
+            "year": "2008",
+            "organization": "International Sherwood Fusion Theory Conference",
+        },
+        {
+            "title": "Honor Prize for Magna Cum Laude",
+            "year": "2000",
+            "organization": "Seoul National University",
+        },
+    ],
     "selected_publications": [
         {
             "title": "Optimizing 3D magnetic perturbations for edge instability control in the KSTAR tokamak",
