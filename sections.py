@@ -5,19 +5,21 @@ from urllib.parse import quote
 from content import ALUMNI, NEWS, PEOPLE_GROUPS, PROFESSOR, PUBLICATIONS, RESEARCH
 
 
-def intro(title, eyebrow, description, *, portrait=""):
+def intro(title, eyebrow, description, *, portrait="", details=""):
     heading = f"""
         <p class="eyebrow">{escape(eyebrow)}</p>
         <h1>{escape(title)}</h1>
         <p class="lede">{escape(description)}</p>
     """
+    hero_class = "interior-hero"
     shell_class = "shell"
-    if portrait:
+    if portrait or details:
+        hero_class += " professor-hero"
         shell_class += " professor-intro"
-        heading = f"<div>{heading}</div>{portrait}"
+        heading = f'<div class="professor-heading">{heading}</div>{portrait}{details}'
 
     return f"""
-    <header class="interior-hero">
+    <header class="{hero_class}">
       <div class="{shell_class}">{heading}</div>
     </header>
     """
@@ -155,10 +157,17 @@ def professor_page():
         f'<li><strong>{escape(role)}</strong><span>{escape(institution)} · {escape(years)}</span></li>'
         for role, institution, years in PROFESSOR["appointments"]
     )
-    education = "".join(
-        f'<li><strong>{escape(degree)}</strong><p>{escape(institution)} · {escape(year)}</p></li>'
+    degrees = "".join(
+        f'<li><time datetime="{escape(year)}">{escape(year)}</time>'
+        f'<strong>{escape(degree)}</strong><span>{escape(institution)}</span></li>'
         for degree, institution, year in PROFESSOR["education"]
     )
+    education = f"""
+    <section class="professor-education" aria-labelledby="professor-education">
+      <h2 id="professor-education">Education</h2>
+      <ol role="list">{degrees}</ol>
+    </section>
+    """
     awards = "".join(professor_award(award) for award in PROFESSOR["awards"])
     papers = "".join(
         publication_card(number, paper, heading_level=3)
@@ -177,16 +186,10 @@ def professor_page():
           <div class="professor-bio">{research}</div>
           <div class="contact-links">{contact_link(PROFESSOR['email'])}</div>
         </section>
-        <div class="professor-credentials">
-          <section class="page-section" aria-labelledby="professor-appointments">
-            <h2 id="professor-appointments">Appointments</h2>
-            <ul class="professor-appointments">{appointments}</ul>
-          </section>
-          <section class="page-section" aria-labelledby="professor-education">
-            <h2 id="professor-education">Education</h2>
-            <ul class="professor-education">{education}</ul>
-          </section>
-        </div>
+        <section class="page-section" aria-labelledby="professor-appointments">
+          <h2 id="professor-appointments">Appointments</h2>
+          <ul class="professor-appointments">{appointments}</ul>
+        </section>
       </div>
       <section class="page-section" id="honors" aria-labelledby="professor-honors">
         <h2 id="professor-honors">Awards &amp; Honors</h2>
@@ -203,6 +206,7 @@ def professor_page():
         "Professor",
         PROFESSOR["affiliation"],
         portrait=professor_portrait(),
+        details=education,
     )
     return description, hero + body(content)
 

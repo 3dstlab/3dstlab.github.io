@@ -90,11 +90,6 @@ PROFESSOR = {
     "email": "jkpark@snu.ac.kr",
     "awards": [
         {
-            "title": "Award of Appreciation",
-            "year": "2025",
-            "organization": "4th International Fusion and Plasma Conference (iFPC), Daejeon",
-        },
-        {
             "title": "Kaul Foundation Prize for Excellence in Plasma Physics Research and Technology Development",
             "year": "2021",
             "organization": "Princeton University",
@@ -132,11 +127,6 @@ PROFESSOR = {
             "title": "Excellent Graduate Student Presentation",
             "year": "2008",
             "organization": "International Sherwood Fusion Theory Conference",
-        },
-        {
-            "title": "Honor Prize for Magna Cum Laude",
-            "year": "2000",
-            "organization": "Seoul National University",
         },
     ],
     "selected_publications": [
@@ -295,28 +285,37 @@ ALUMNI = [
 NEWS = [
     {
         "date": "2025-09-26",
-        "title": "Seungho wins a Best Poster Award at AAPPS-DPP",
+        "title": "Seungho won a Best Poster Award at AAPPS-DPP",
         "summary": "The award was presented at the AAPPS-DPP conference in Fukuoka, Japan.",
     },
     {
         "date": "2025-09-22",
-        "title": "Yeongsun receives the Kunioki Mima U30 Award",
+        "title": "Yeongsun received the Kunioki Mima U30 Award",
         "summary": "AAPPS-DPP recognized Yeongsun in the magnetic fusion category in Fukuoka, Japan.",
     },
     {
         "date": "2025-07-04",
-        "title": "Hong-Sik wins Best Poster Award at the ITER School",
+        "title": "Hong-Sik won Best Poster Award at the ITER School",
         "summary": "The poster was recognized at the 2025 ITER School.",
     },
     {
         "date": "2025-06-13",
-        "title": "Seungho wins a Best Poster Award at IFPC",
+        "title": "Seungho won a Best Poster Award at IFPC",
         "summary": "The fourth International Fusion and Plasma Conference was held in Daejeon, South Korea.",
     },
     {
         "date": "2025-06-10",
-        "title": "Jong-Kyu Park receives an Award of Appreciation at IFPC",
+        "title": "Jong-Kyu Park received an Award of Appreciation at IFPC",
         "summary": "Professor Park was recognized at the fourth IFPC in Daejeon, South Korea.",
+    },
+    {
+        "date": "2025-05-15",
+        "title": "The lab celebrated Teachers’ Day",
+    },
+    {
+        "date": "2024-06-28",
+        "title": "Taegeun won a Best Student Poster Award at IFPC",
+        "summary": "The award was presented at the third International Fusion and Plasma Conference in Seoul, South Korea.",
     },
 ]
 
