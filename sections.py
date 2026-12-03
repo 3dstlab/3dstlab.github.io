@@ -127,14 +127,6 @@ def people_page():
     )
     content = f"""
     <div class="section-stack">
-      <section class="professor-teaser" id="professor" aria-labelledby="professor-title">
-        <div>
-          <p class="eyebrow">Professor</p>
-          <h2 id="professor-title">{escape(PROFESSOR['name'])}</h2>
-          <p>{escape(PROFESSOR['affiliation'])}</p>
-        </div>
-        <a class="text-link" href="../professor/">View professor profile</a>
-      </section>
       <section class="page-section" id="members" aria-labelledby="members-title">
         {anchor_nav('Roster sections', anchors)}
         <h2 id="members-title">Members</h2>
@@ -175,7 +167,6 @@ def professor_page():
     )
     content = f"""
     <nav class="anchor-nav" aria-label="Professor profile">
-      <a href="../people/#members">Back to the lab roster</a>
       <a href="#honors">Awards &amp; Honors</a>
       <a href="#selected-publications">Selected Publications</a>
     </nav>

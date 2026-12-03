@@ -319,18 +319,6 @@ h3 { font-size: 1.45rem; }
 
 .section-stack { display: grid; gap: 3.4rem; }
 .page-section h2 { margin-bottom: 1.15rem; }
-.professor-teaser {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .8rem 2rem;
-  padding: clamp(1.35rem, 3.3vw, 2rem);
-  border: 1px solid var(--line);
-  border-radius: .35rem;
-  background: var(--page);
-}
-.professor-teaser h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .35rem; }
 .professor-hero {
   background: radial-gradient(ellipse at top right, #172a38, transparent 66%), var(--night);
   padding-block: clamp(2.15rem, 5.5vw, 5.5rem);
@@ -470,6 +458,7 @@ h3 { font-size: 1.45rem; }
 }
 @media (max-width: 900px) {
   .shell { width: calc(100% - 3.5rem); }
+  .main-nav { gap: clamp(.9rem, 2.3vw, 1.3rem); }
   .hero::before {
     background: linear-gradient(180deg, #070c1445 0%, transparent 28%, #070c1430 46%, #070c14cd 72%, #070c14ef 100%);
   }

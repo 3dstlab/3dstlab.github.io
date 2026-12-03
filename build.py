@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 NAVIGATION = (
     ("research", "Research"),
+    ("professor", "Professor"),
     ("people", "People"),
     ("publications", "Publications"),
     ("news", "News"),
@@ -22,8 +23,6 @@ def header(prefix, page):
     links = []
     for slug, label in NAVIGATION:
         current = ' aria-current="page"' if page == slug else ""
-        if page == "professor" and slug == "people":
-            current = ' aria-current="location"'
         style = ' class="nav-contact"' if slug == "contact" else ""
         links.append(f'<a href="{prefix}{slug}/"{style}{current}>{label}</a>')
 
