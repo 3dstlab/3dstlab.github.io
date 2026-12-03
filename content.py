@@ -70,38 +70,94 @@ PEOPLE_GROUPS = [
     {
         "title": "Postdoctoral researchers",
         "people": [
-            {"name": "Yeongsun Lee", "interest": "Runaway electrons and resonant layer response"},
+            {
+                "name": "Yeongsun Lee",
+                "interest": "Runaway electrons and resonant layer response",
+                "photo": "yeongsun_lee.webp",
+            },
         ],
     },
     {
         "title": "Ph.D. program",
         "people": [
-            {"name": "Hong-Sik Yun", "interest": "3D MHD, IMAS, and spherical tokamaks"},
-            {"name": "Seahyun Jo", "interest": "MHD and computational physics"},
+            {
+                "name": "Hong-Sik Yun",
+                "interest": "3D MHD, IMAS, and spherical tokamaks",
+                "photo": "hongsik_yun.webp",
+            },
+            {
+                "name": "Seahyun Jo",
+                "interest": "MHD and computational physics",
+                "photo": "seahyun_jo.webp",
+            },
             {"name": "Sungjun Han", "interest": "Transport in KSTAR with 3D field perturbations"},
             {"name": "Jaebeom Cho", "interest": "Tokamak equilibrium and reactor design"},
-            {"name": "Junyoung Jang", "interest": "3D plasma instabilities"},
-            {"name": "Seungho Lee", "interest": "Stellarator neoclassical transport"},
+            {
+                "name": "Junyoung Jang",
+                "interest": "3D plasma instabilities",
+                "photo": "junyoung_jang.webp",
+            },
+            {
+                "name": "Seungho Lee",
+                "interest": "Stellarator neoclassical transport",
+                "photo": "seungho_lee.webp",
+            },
         ],
     },
     {
         "title": "M.S. program",
         "people": [
-            {"name": "Gwang-Geun Seo", "interest": "3D MHD, error field correction, and commercial fusion"},
-            {"name": "Jaemyoung Lee", "interest": "Resistive instabilities"},
-            {"name": "Hyun-Su Kim", "interest": "Vertical displacement and runaway current during disruptions"},
-            {"name": "Jungbien Moon", "interest": "Plasma guiding-center simulation"},
-            {"name": "Tchanou Park", "interest": "3D beam tracing and wave–particle interactions"},
-            {"name": "Jonghyeon Ko", "interest": "Flexible stellarator configurations and coil design"},
+            {
+                "name": "Gwang-Geun Seo",
+                "interest": "3D MHD, error field correction, and commercial fusion",
+                "photo": "gwanggeun_seo.webp",
+            },
+            {
+                "name": "Jaemyoung Lee",
+                "interest": "Resistive instabilities",
+                "photo": "jaymyoung_lee.webp",
+            },
+            {
+                "name": "Hyun-Su Kim",
+                "interest": "Vertical displacement and runaway current during disruptions",
+                "photo": "hyunsu_kim.webp",
+            },
+            {
+                "name": "Jungbien Moon",
+                "interest": "Plasma guiding-center simulation",
+                "photo": "jungbien_moon.webp",
+            },
+            {
+                "name": "Tchanou Park",
+                "interest": "3D beam tracing and wave–particle interactions",
+                "photo": "tchanou_park.webp",
+            },
+            {
+                "name": "Jonghyeon Ko",
+                "interest": "Flexible stellarator configurations and coil design",
+                "photo": "jonghyeon_ko.webp",
+            },
         ],
     },
     {
         "title": "Undergraduate researchers",
         "people": [
-            {"name": "Gwangmin Koh", "interest": "Stellarator–tokamak hybrids and coil optimization"},
+            {
+                "name": "Gwangmin Koh",
+                "interest": "Stellarator–tokamak hybrids and coil optimization",
+                "photo": "gwangmin_koh.webp",
+            },
             {"name": "Jaehyun Kwak", "interest": "Tearing mode instabilities"},
-            {"name": "Yeram Kwon", "interest": "Computational plasma physics and stellarator optimization"},
-            {"name": "Dokyung Kim", "interest": "MHD and computational physics"},
+            {
+                "name": "Yeram Kwon",
+                "interest": "Computational plasma physics and stellarator optimization",
+                "photo": "yeram_kwon.webp",
+            },
+            {
+                "name": "Dokyung Kim",
+                "interest": "MHD and computational physics",
+                "photo": "dokyung_kim.webp",
+            },
         ],
     },
 ]
@@ -111,6 +167,7 @@ ALUMNI = [
         "name": "Taegeun Jeong",
         "role": "M.S., 2026 · Ph.D. student at the University of Wisconsin–Madison",
         "interest": "M.S. thesis on a flexible stellarator with multiple optimized equilibria",
+        "photo": "taegeun_jeong.webp",
     },
 ]
 
