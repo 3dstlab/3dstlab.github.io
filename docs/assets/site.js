@@ -36,22 +36,20 @@ if (menu && nav) {
 }
 
 const heroVideo = document.querySelector(".hero-video");
-const heroVideoToggle = document.querySelector(".hero-video-toggle");
+const heroVideoSurface = document.querySelector(".hero-video-surface");
 
-if (heroVideo && heroVideoToggle) {
+if (heroVideo && heroVideoSurface) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function syncVideoToggle() {
-    const playing = !heroVideo.paused;
-    heroVideoToggle.dataset.playing = String(playing);
-    heroVideoToggle.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+  function syncVideoSurface() {
+    heroVideoSurface.setAttribute("aria-label", heroVideo.paused ? "Play background video" : "Pause background video");
   }
 
-  heroVideo.addEventListener("play", syncVideoToggle);
-  heroVideo.addEventListener("pause", syncVideoToggle);
-  heroVideoToggle.addEventListener("click", () => {
+  heroVideo.addEventListener("play", syncVideoSurface);
+  heroVideo.addEventListener("pause", syncVideoSurface);
+  heroVideoSurface.addEventListener("click", () => {
     if (heroVideo.paused) {
-      heroVideo.play().catch(syncVideoToggle);
+      heroVideo.play().catch(syncVideoSurface);
     } else {
       heroVideo.pause();
     }
@@ -62,11 +60,11 @@ if (heroVideo && heroVideoToggle) {
     }
   });
 
-  syncVideoToggle();
-  heroVideoToggle.hidden = false;
+  syncVideoSurface();
+  heroVideoSurface.hidden = false;
 
   if (!reducedMotion.matches && !navigator.connection?.saveData) {
-    heroVideo.play().catch(syncVideoToggle);
+    heroVideo.play().catch(syncVideoSurface);
   }
 }
 

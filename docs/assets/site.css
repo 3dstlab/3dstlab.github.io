@@ -144,6 +144,7 @@ h3 { font-size: 1.45rem; }
   position: relative;
   z-index: 2;
   padding-block: 8rem clamp(5rem, 11vh, 8rem);
+  pointer-events: none;
 }
 .hero-figure {
   position: absolute;
@@ -160,36 +161,18 @@ h3 { font-size: 1.45rem; }
   object-fit: cover;
   background: #000;
 }
-.hero-video-toggle {
+.hero-video-surface {
   position: absolute;
-  z-index: 2;
-  right: clamp(1.25rem, 5vw, 4rem);
-  bottom: clamp(1rem, 3vw, 2rem);
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  appearance: none;
   padding: 0;
-  border: 1px solid #a4b6c181;
-  border-radius: 50%;
-  background: #09101abf;
-  color: var(--white);
+  border: 0;
+  background: transparent;
 }
-.hero-video-toggle:hover { background: var(--night); }
-.hero-video-toggle span {
-  width: .65rem;
-  height: .76rem;
-  border-inline: 2px solid currentColor;
-}
-.hero-video-toggle[data-playing="false"] span {
-  width: 0;
-  height: 0;
-  margin-left: .22rem;
-  border: .38rem solid transparent;
-  border-left: .64rem solid currentColor;
-  border-right: 0;
-}
-.hero-copy { max-width: 37rem; }
+.hero-video-surface:focus-visible { outline-offset: -.35rem; }
+.hero-copy { max-width: 37rem; pointer-events: auto; }
 .eyebrow {
   font-size: .8rem;
   font-weight: 700;

@@ -133,10 +133,9 @@ def home():
                poster="./assets/lab-hero-poster.webp" aria-label="Stellarator research video">
           <source src="./assets/lab-hero.mp4" type="video/mp4">
         </video>
+        <button class="hero-video-surface" type="button" aria-controls="hero-video"
+                aria-label="Play background video" hidden></button>
       </figure>
-      <button class="hero-video-toggle" type="button" aria-controls="hero-video" aria-label="Play video" hidden>
-        <span aria-hidden="true"></span>
-      </button>
     </section>
 
     <section class="home-research" aria-labelledby="research-overview-title">
