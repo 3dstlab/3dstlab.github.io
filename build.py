@@ -1,3 +1,4 @@
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 
@@ -63,7 +64,7 @@ def footer(prefix):
     </footer>"""
 
 
-def layout(title, description, body, page):
+def layout(title, description, body, page, css_version):
     prefix = "../" if page else "./"
     full_title = f"{title} | 3DST Laboratory" if page else f"3DST Laboratory | {LAB}"
     return f"""<!doctype html>
@@ -75,7 +76,7 @@ def layout(title, description, body, page):
   <meta name="theme-color" content="#09101a">
   <title>{escape(full_title)}</title>
   <link rel="icon" href="{prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="{prefix}assets/site.css">
+  <link rel="stylesheet" href="{prefix}assets/site.css?v={css_version}">
   <script src="{prefix}assets/site.js" defer></script>
 </head>
 <body>
@@ -128,13 +129,9 @@ def home():
         </div>
         <figure class="hero-figure">
           <video class="hero-video" width="960" height="540" controls loop muted playsinline preload="none"
-                 poster="./assets/lab-hero-poster.webp" aria-labelledby="hero-video-caption">
+                 poster="./assets/lab-hero-poster.webp" aria-label="Stellarator research video">
             <source src="./assets/lab-hero.mp4" type="video/mp4">
           </video>
-          <figcaption>
-            <span id="hero-video-caption">Stellarator cutaway animation</span>
-            <a href="./assets/lab-hero.mp4">Open video</a>
-          </figcaption>
         </figure>
       </div>
     </section>
@@ -185,6 +182,7 @@ def write_page(destination, html):
 
 
 def main():
+    css_version = sha256((DOCS / "assets" / "site.css").read_bytes()).hexdigest()[:12]
     write_page(
         DOCS / "index.html",
         layout(
@@ -193,10 +191,11 @@ def main():
             "magnetic fields, plasma physics, and fusion reactor design.",
             home(),
             "",
+            css_version,
         ),
     )
     for slug, title, description, body in SECTIONS:
-        write_page(DOCS / slug / "index.html", layout(title, description, body, slug))
+        write_page(DOCS / slug / "index.html", layout(title, description, body, slug, css_version))
     (DOCS / ".nojekyll").touch()
 
 
