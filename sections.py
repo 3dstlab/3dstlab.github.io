@@ -6,7 +6,7 @@ from content import ALUMNI, NEWS, PEOPLE_GROUPS, PROFESSOR, PUBLICATIONS, RESEAR
 
 
 ARCHIVE_SLUG = "archives"
-FAMILY_SLUG = "family"
+TEAM_SLUG = "team"
 
 
 def intro(title, eyebrow, description, *, portrait="", details=""):
@@ -144,7 +144,7 @@ def people_grid(people, name_level):
     return '<ul class="people-grid">' + "".join(cards) + "</ul>"
 
 
-def family_page():
+def team_page():
     description = "Meet the researchers advancing three-dimensional plasma physics at 3DST."
     anchors = [("members", "Members"), ("alumni", "Alumni")]
     all_people = [person for group in PEOPLE_GROUPS for person in group["people"]] + ALUMNI
@@ -176,7 +176,7 @@ def family_page():
       </section>
     </div>
     """
-    return description, intro("Family", "Laboratory team", description) + body(content)
+    return description, intro("Team", "Laboratory team", description) + body(content)
 
 
 def professor_page():
@@ -382,7 +382,7 @@ def contact_page():
 SECTIONS = [
     ("research", "Research", *research_page()),
     *((f"research/{area['id']}", area["title"], *research_topic_page(area)) for area in RESEARCH),
-    (FAMILY_SLUG, "Family", *family_page()),
+    (TEAM_SLUG, "Team", *team_page()),
     ("professor", "Professor Jong-Kyu Park", *professor_page()),
     ("publications", "Publications", *publications_page()),
     (ARCHIVE_SLUG, "Archive", *news_page()),

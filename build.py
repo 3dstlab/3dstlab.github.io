@@ -3,7 +3,7 @@ from html import escape
 from pathlib import Path
 
 from content import NEWS, PUBLICATIONS, RESEARCH
-from sections import ARCHIVE_SLUG, FAMILY_SLUG, SECTIONS
+from sections import ARCHIVE_SLUG, SECTIONS, TEAM_SLUG
 
 
 ROOT = Path(__file__).resolve().parent
@@ -11,7 +11,7 @@ DOCS = ROOT / "docs"
 NAVIGATION = (
     ("research", "Research"),
     ("professor", "Professor"),
-    (FAMILY_SLUG, "Family"),
+    (TEAM_SLUG, "Team"),
     ("publications", "Publications"),
     (ARCHIVE_SLUG, "Archive"),
     ("contact", "Contact"),
@@ -151,7 +151,7 @@ def home():
         <div>
           <h2 id="about-title">About the lab</h2>
           <p>At the {escape(LAB)} (3DST), we develop models of magnetically confined plasmas that connect equilibrium, stability, and transport. We use experiments and collaborations to test those predictions and guide the design and operation of fusion devices.</p>
-          <a class="text-link" href="./{FAMILY_SLUG}/">Meet the team</a>
+          <a class="text-link" href="./{TEAM_SLUG}/">Meet the team</a>
         </div>
         <img class="about-emblem" src="./assets/3dst-emblem-satin-v2.webp" width="768" height="768"
              alt="3DST laboratory emblem" loading="lazy" decoding="async">
@@ -223,7 +223,8 @@ def main():
     for slug, title, description, body in SECTIONS:
         write_page(DOCS / slug / "index.html", layout(title, description, body, slug, asset_version))
     write_redirect("news", ARCHIVE_SLUG, "Archive", "Open the Archive")
-    write_redirect("people", FAMILY_SLUG, "Family", "Open the Family page")
+    write_redirect("family", TEAM_SLUG, "Team", "Open the Team page")
+    write_redirect("people", TEAM_SLUG, "Team", "Open the Team page")
     (DOCS / ".nojekyll").touch()
 
 
