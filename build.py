@@ -13,7 +13,7 @@ NAVIGATION = (
     ("professor", "Professor"),
     ("people", "People"),
     ("publications", "Publications"),
-    ("news", "News"),
+    ("news", "Archive"),
     ("contact", "Contact"),
 )
 LAB = "3-Dimensional Stellarator and Tokamak Laboratory"
@@ -158,7 +158,7 @@ def home():
       </div>
     </section>
 
-    <section class="home-updates" aria-label="News and publications">
+    <section class="home-updates" aria-label="Publications and archive">
       <div class="shell updates-grid">
         <section aria-labelledby="home-publications">
           <div class="updates-heading">
@@ -169,8 +169,8 @@ def home():
         </section>
         <section aria-labelledby="home-news">
           <div class="updates-heading">
-            <h2 id="home-news">News</h2>
-            <a class="text-link" href="./news/">All news</a>
+            <h2 id="home-news">Archive</h2>
+            <a class="text-link" href="./news/">View archive</a>
           </div>
           <ul class="updates-list">{news}</ul>
         </section>

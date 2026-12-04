@@ -288,24 +288,29 @@ def news_item(item):
     item_date = date.fromisoformat(item["date"])
     summary = item.get("summary")
     summary_text = f"<p>{escape(summary)}</p>" if summary else ""
+    link_text = ""
+    if link := item.get("link"):
+        label, url = link
+        link_text = f'<p><a class="text-link" href="{escape(url)}">{escape(label)}</a></p>'
     return f"""
     <article class="news-item" id="news-{item_date.isoformat()}">
       <time class="news-date" datetime="{item_date.isoformat()}">{item_date:%d %b %Y}</time>
       <div class="news-copy">
         <h2>{escape(item['title'])}</h2>
         {summary_text}
+        {link_text}
       </div>
     </article>
     """
 
 
 def news_page():
-    description = "Conference news, awards, and milestones from the 3DST laboratory."
+    description = "Conference news, awards, lab events, and videos from 3DST."
     items = "".join(news_item(item) for item in NEWS)
     content = f"""
     <div class="news-list">{items}</div>
     """
-    return description, intro("News", "Lab updates", description) + body(content)
+    return description, intro("Archive", "Lab updates", description) + body(content)
 
 
 def contact_page():
@@ -345,6 +350,6 @@ SECTIONS = [
     ("people", "People", *people_page()),
     ("professor", "Professor Jong-Kyu Park", *professor_page()),
     ("publications", "Publications", *publications_page()),
-    ("news", "News", *news_page()),
+    ("news", "Archive", *news_page()),
     ("contact", "Contact", *contact_page()),
 ]

@@ -397,6 +397,29 @@ ALUMNI = [
 
 NEWS = [
     {
+        "date": "2026-10-16",
+        "title": "Hong-Sik, Jaemyoung, and Gwang-Geun received Poster Prizes at AAPPS-DPP 2026",
+        "summary": "The prizes were presented on the final day of the conference in Busan, South Korea.",
+    },
+    {
+        "date": "2026-09-29",
+        "title": "Yeongsun received the inaugural Plasma and Fusion Early-Career Research Award",
+        "summary": "Yeongsun presented research on runaway electrons during tokamak startup at the award symposium.",
+    },
+    {
+        "date": "2026-09-15",
+        "title": "The lab held a dinner to mark the start of the fall semester",
+    },
+    {
+        "date": "2026-06-29",
+        "title": "The lab shared a video on stellarator design",
+        "summary": (
+            "Taegeun discussed designing quasi-symmetric stellarators for future fusion reactors in a video "
+            "from Seoul National University’s Department of Nuclear Engineering."
+        ),
+        "link": ("Watch on YouTube", "https://www.youtube.com/watch?v=IBzHObHbqO0"),
+    },
+    {
         "date": "2025-09-26",
         "title": "Seungho won a Best Poster Award at AAPPS-DPP",
         "summary": "The award was presented at the AAPPS-DPP conference in Fukuoka, Japan.",
