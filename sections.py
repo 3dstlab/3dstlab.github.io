@@ -284,6 +284,23 @@ def publications_page():
     return description, intro("Publications", "Research output", description) + body(content)
 
 
+def news_gallery(gallery):
+    photos = []
+    for filename, alt, width, height in gallery["photos"]:
+        url = f'../assets/news/{quote(filename, safe="")}'
+        photos.append(f"""
+          <a href="{url}">
+            <img src="{url}" alt="{escape(alt)}" width="{width}" height="{height}" loading="lazy" decoding="async">
+          </a>
+        """)
+    return f"""
+        <figure class="news-gallery">
+          <div class="news-gallery-photos">{"".join(photos)}</div>
+          <figcaption>{escape(gallery["caption"])}</figcaption>
+        </figure>
+    """
+
+
 def news_item(item):
     item_date = date.fromisoformat(item["date"])
     summary = item.get("summary")
@@ -292,13 +309,14 @@ def news_item(item):
     if link := item.get("link"):
         label, url = link
         link_text = f'<p><a class="text-link" href="{escape(url)}">{escape(label)}</a></p>'
+    gallery = news_gallery(item["gallery"]) if item.get("gallery") else ""
     return f"""
     <article class="news-item" id="news-{item_date.isoformat()}">
       <time class="news-date" datetime="{item_date.isoformat()}">{item_date:%d %b %Y}</time>
       <div class="news-copy">
         <h2>{escape(item['title'])}</h2>
         {summary_text}
-        {link_text}
+        {link_text}{gallery}
       </div>
     </article>
     """

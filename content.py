@@ -400,6 +400,14 @@ NEWS = [
         "date": "2026-10-16",
         "title": "Hong-Sik, Jaemyoung, and Gwang-Geun received Poster Prizes at AAPPS-DPP 2026",
         "summary": "The prizes were presented on the final day of the conference in Busan, South Korea.",
+        "gallery": {
+            "caption": "Poster Prize ceremony at AAPPS-DPP 2026 in Busan.",
+            "photos": [
+                ("aapps-dpp-2026-award-group.webp", "Poster Prize recipients holding certificates on stage", 1920, 1440),
+                ("aapps-dpp-2026-award-stage.webp", "A wider view of the Poster Prize recipients on stage", 1920, 1440),
+                ("aapps-dpp-2026-award-ceremony.webp", "The conference screen listing the Poster Prize recipients", 1920, 1440),
+            ],
+        },
     },
     {
         "date": "2026-09-29",
