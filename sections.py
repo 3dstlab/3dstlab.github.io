@@ -293,12 +293,16 @@ def news_gallery(gallery):
         url = f'../assets/news/{quote(filename, safe="")}'
         photos.append(f"""
           <a href="{url}">
-            <img src="{url}" alt="{escape(alt)}" width="{width}" height="{height}" decoding="async">
+            <img src="{url}" alt="{escape(alt)}" width="{width}" height="{height}" loading="lazy" decoding="async">
           </a>
         """)
+    column_style = ""
+    if 2 <= len(photos) <= 3:
+        columns = " ".join(f"minmax(0, {width / height:.5f}fr)" for _, _, width, height in gallery["photos"])
+        column_style = f' style="--news-photo-columns: {columns}"'
     return f"""
         <figure class="news-gallery">
-          <div class="news-gallery-photos">{"".join(photos)}</div>
+          <div class="news-gallery-photos"{column_style}>{"".join(photos)}</div>
           <figcaption>{escape(gallery["caption"])}</figcaption>
         </figure>
     """
@@ -306,20 +310,29 @@ def news_gallery(gallery):
 
 def news_item(item):
     item_date = date.fromisoformat(item["date"])
+    title = escape(item["title"])
     summary = item.get("summary")
     summary_text = f"<p>{escape(summary)}</p>" if summary else ""
     link_text = ""
     if link := item.get("link"):
         label, url = link
         link_text = f'<p><a class="text-link" href="{escape(url)}">{escape(label)}</a></p>'
-    gallery = news_gallery(item["gallery"]) if item.get("gallery") else ""
+    copy = f"""<h2>{title}</h2>
+        {summary_text}
+        {link_text}"""
+    if gallery := item.get("gallery"):
+        copy = f"""<details class="news-disclosure">
+          <summary>
+            <h2>{title} <span class="news-photo-label">Photos</span></h2>
+          </summary>
+          {summary_text}
+          {link_text}{news_gallery(gallery)}
+        </details>"""
     return f"""
     <article class="news-item" id="news-{item_date.isoformat()}">
       <time class="news-date" datetime="{item_date.isoformat()}">{item_date:%d %b %Y}</time>
       <div class="news-copy">
-        <h2>{escape(item['title'])}</h2>
-        {summary_text}
-        {link_text}{gallery}
+        {copy}
       </div>
     </article>
     """

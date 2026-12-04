@@ -413,10 +413,23 @@ NEWS = [
         "date": "2026-09-29",
         "title": "Yeongsun received the inaugural Plasma and Fusion Early-Career Research Award",
         "summary": "Yeongsun presented research on runaway electrons during tokamak startup at the award symposium.",
+        "gallery": {
+            "caption": "Research presentation and award ceremony at the inaugural symposium.",
+            "photos": [
+                ("early-career-2026-presentation.webp", "Presentation on runaway electrons during tokamak startup", 1920, 1440),
+                ("early-career-2026-award.webp", "Award recipient and presenter holding the award certificate", 1440, 1920),
+            ],
+        },
     },
     {
         "date": "2026-09-15",
         "title": "The lab held a dinner to mark the start of the fall semester",
+        "gallery": {
+            "caption": "The lab gathered for dinner at the start of the fall semester.",
+            "photos": [
+                ("fall-2026-lab-dinner.webp", "Lab members gathered around the table at the fall semester dinner", 1440, 1920),
+            ],
+        },
     },
     {
         "date": "2026-06-29",
@@ -428,33 +441,82 @@ NEWS = [
         "link": ("Watch on YouTube", "https://www.youtube.com/watch?v=IBzHObHbqO0"),
     },
     {
+        "date": "2025-12-20",
+        "title": "The lab gathered for its year-end dinner",
+        "gallery": {
+            "caption": "3DST members at the December 2025 lab dinner.",
+            "photos": [
+                ("year-end-2025-lab-dinner.webp", "Lab members posing for a group photo around the dinner table", 1920, 1440),
+            ],
+        },
+    },
+    {
         "date": "2025-09-26",
         "title": "Seungho won a Best Poster Award at AAPPS-DPP",
         "summary": "The award was presented at the AAPPS-DPP conference in Fukuoka, Japan.",
+        "gallery": {
+            "caption": "Best Poster Award ceremony at AAPPS-DPP in Fukuoka.",
+            "photos": [
+                ("aapps-dpp-2025-poster-award.webp", "Poster award recipients holding certificates on stage", 1920, 865),
+            ],
+        },
     },
     {
         "date": "2025-09-22",
         "title": "Yeongsun received the Kunioki Mima U30 Award",
         "summary": "AAPPS-DPP recognized Yeongsun in the magnetic fusion category in Fukuoka, Japan.",
+        "gallery": {
+            "caption": "Kunioki Mima U30 Award ceremony at AAPPS-DPP in Fukuoka.",
+            "photos": [
+                ("aapps-dpp-2025-mima-u30-award.webp", "The Kunioki Mima U30 Award being presented on stage", 1440, 1920),
+            ],
+        },
     },
     {
         "date": "2025-07-04",
         "title": "Hong-Sik won Best Poster Award at the ITER School",
         "summary": "The poster was recognized at the 2025 ITER School.",
+        "gallery": {
+            "caption": "Best Poster Award ceremony at the 14th ITER International School.",
+            "photos": [
+                ("iter-school-2025-poster-award.webp", "A speaker with a microphone at the ITER International School ceremony", 1920, 1081),
+            ],
+        },
     },
     {
         "date": "2025-06-13",
         "title": "Seungho won a Best Poster Award at IFPC",
         "summary": "The fourth International Fusion and Plasma Conference was held in Daejeon, South Korea.",
+        "gallery": {
+            "caption": "Best Poster Awards at the fourth IFPC in Daejeon.",
+            "photos": [
+                ("ifpc-2025-poster-award.webp", "The Best Poster Award presented on stage with Seungho’s poster title projected behind it", 1920, 1440),
+            ],
+        },
     },
     {
         "date": "2025-06-10",
         "title": "Jong-Kyu Park received an Award of Appreciation at IFPC",
         "summary": "Professor Park was recognized at the fourth IFPC in Daejeon, South Korea.",
+        "gallery": {
+            "caption": "Award of Appreciation at the Korea Fusion Energy Development Forum in Daejeon.",
+            "photos": [
+                ("fusion-forum-2025-award-presentation.webp", "The forum screen recognizes Professor Park’s contributions to plasma control at KSTAR", 1400, 1050),
+                ("fusion-forum-2025-award-stage.webp", "The award recipient on stage at the Korea Fusion Energy Development Forum", 1050, 1400),
+                ("fusion-forum-2025-award-screen.webp", "A wide view of the forum stage and Professor Park’s award citation", 1440, 1081),
+            ],
+        },
     },
     {
         "date": "2025-05-15",
         "title": "The lab celebrated Teachers’ Day",
+        "gallery": {
+            "caption": "Teachers’ Day with the 3DST lab.",
+            "photos": [
+                ("teachers-day-2025-celebration.webp", "Lab members presenting flowers and a cake for Teachers’ Day", 1920, 1440),
+                ("teachers-day-2025-lab-group.webp", "The lab posing for a Teachers’ Day group photo on the campus steps", 1920, 1440),
+            ],
+        },
     },
     {
         "date": "2024-06-28",

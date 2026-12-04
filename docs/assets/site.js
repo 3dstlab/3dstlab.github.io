@@ -111,3 +111,16 @@ if (search && publicationForm) {
   publicationForm.hidden = false;
   filterPublications();
 }
+
+if (document.querySelector(".news-list")) {
+  function openLinkedNews() {
+    const item = document.getElementById(location.hash.slice(1));
+    const disclosure = item?.querySelector(".news-disclosure");
+    if (disclosure) {
+      disclosure.open = true;
+    }
+  }
+
+  openLinkedNews();
+  window.addEventListener("hashchange", openLinkedNews);
+}
