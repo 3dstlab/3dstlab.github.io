@@ -200,6 +200,25 @@ def main():
     )
     for slug, title, description, body in SECTIONS:
         write_page(DOCS / slug / "index.html", layout(title, description, body, slug, asset_version))
+    archive_url = f"../{ARCHIVE_SLUG}/"
+    write_page(
+        DOCS / "news" / "index.html",
+        f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive | 3DST Laboratory</title>
+  <link rel="canonical" href="{archive_url}">
+  <script>location.replace("{archive_url}" + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url={archive_url}"></noscript>
+</head>
+<body>
+  <p><a href="{archive_url}">Open the Archive</a></p>
+</body>
+</html>
+""",
+    )
     (DOCS / ".nojekyll").touch()
 
 
