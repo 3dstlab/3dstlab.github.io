@@ -232,6 +232,7 @@ h3 { font-size: 1.45rem; }
 }
 .tile-image img { width: 100%; height: 100%; object-fit: cover; }
 .tile-copy {
+  min-height: 3.45rem;
   padding-top: .9rem;
   font-size: clamp(1.1rem, 1.6vw, 1.4rem);
 }
@@ -506,6 +507,7 @@ h3 { font-size: 1.45rem; }
   .shell { width: calc(100% - 5rem); }
   .header-row { column-gap: 1.35rem; }
   .main-nav { gap: clamp(.9rem, 2vw, 1.3rem); }
+  .tile-copy { min-height: 3.8rem; }
   .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
@@ -522,7 +524,7 @@ h3 { font-size: 1.45rem; }
   .hero-inner { padding-block: 6rem clamp(4.75rem, 11svh, 6.5rem); }
   .hero h1 { font-size: clamp(3.1rem, 9.5vw, 5.1rem); }
   .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
-  .tile-copy { font-size: 1.24rem; }
+  .tile-copy { min-height: auto; font-size: 1.24rem; }
 }
 @media (max-width: 760px) {
   html { scroll-padding-top: 1rem; }

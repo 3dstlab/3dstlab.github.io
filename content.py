@@ -3,12 +3,12 @@
 RESEARCH = [
     {
         "id": "stellarator",
-        "title": "Stellarator",
-        "summary": "Design three-dimensional magnetic fields and coils, and assess how well they confine plasma.",
+        "title": "Stellarator Optimization & Analysis",
+        "summary": "Optimize three-dimensional magnetic configurations and coils, then test how well they confine plasma.",
         "overview": (
-            "We optimize stellarator boundaries and coils together, then use stability and transport models to assess "
-            "the resulting configurations. We are studying how one flexible device could access multiple optimized "
-            "equilibria and enable direct comparisons between them."
+            "We design stellarators that can access multiple optimized equilibria, allowing direct comparisons "
+            "between different magnetic configurations. Our work connects boundary and coil optimization with "
+            "stability analysis, nonlinear magnetohydrodynamics (MHD), neoclassical transport, and 3D beam tracing."
         ),
         "topics": ["Quasi-symmetry", "3D equilibrium", "Coil optimization", "Neoclassical transport"],
         "description": (
@@ -41,12 +41,12 @@ RESEARCH = [
     },
     {
         "id": "3d-physics",
-        "title": "3D Tokamak",
-        "summary": "Diagnose magnetic error fields and use three-dimensional perturbations to control tokamak plasmas.",
+        "title": "3D Tokamak Physics",
+        "summary": "Investigate how non-axisymmetric fields change plasma equilibrium, stability, and transport.",
         "overview": (
-            "We combine KSTAR experiments with plasma-response models to identify intrinsic error fields and "
-            "understand how applied magnetic perturbations affect mode locking, island formation, and edge stability. "
-            "These results inform the design of 3D coil currents for plasma control."
+            "We combine modeling and experimental analysis to diagnose intrinsic error fields and study "
+            "the plasma response to applied magnetic perturbations. We use tools such as M3D-C1 to examine "
+            "field penetration and magnetic island formation, and optimize 3D coils for controlling MHD activity."
         ),
         "topics": ["Error fields", "Resonant magnetic perturbations", "Magnetic islands", "3D MHD"],
         "description": (
@@ -63,9 +63,9 @@ RESEARCH = [
             ),
             (
                 "Field penetration and magnetic islands",
-                "We use the magnetohydrodynamic (MHD) code M3D-C1 to study when the plasma screens an applied field "
-                "and when the field penetrates and produces magnetic islands. Drift-MHD calculations complement these "
-                "simulations by showing how rotation and electron viscosity affect the response near resonant surfaces.",
+                "Using magnetohydrodynamic (MHD) simulations such as M3D-C1, we examine when the plasma screens an "
+                "applied field and when it penetrates and produces magnetic islands. We study how islands modify "
+                "transport and interact with neoclassical tearing modes.",
             ),
             (
                 "Edge control with 3D coils",
@@ -77,23 +77,22 @@ RESEARCH = [
         "reading": [
             ("KSTAR error-field assessment", "https://doi.org/10.1088/1741-4326/aeac69"),
             ("Experiments on edge-localized 3D response", "https://www.nature.com/articles/s41467-024-45454-1"),
-            ("Resonant layers in the electron-viscosity regime", "https://doi.org/10.1063/5.0288488"),
         ],
     },
     {
         "id": "reactor-design",
-        "title": "CPF",
-        "summary": "Use tokamak experiments and simulations to guide compact fusion pilot designs.",
+        "title": "Fusion Reactor Design",
+        "summary": "Connect plasma physics with engineering design through integrated modeling and experimental data.",
         "overview": (
-            "We link experimental analysis on the Versatile Experiment Spherical Torus (VEST) with equilibrium, "
-            "stability, and systems modeling for pilot plant design. This helps us test whether candidate operating "
-            "scenarios are consistent with the constraints of a compact device."
+            "We develop automated analysis for the Versatile Experiment Spherical Torus (VEST) and use "
+            "free-boundary equilibrium calculations to study compact tokamaks. We also apply system-level "
+            "modeling, including FUSE, to inform the design of future fusion devices such as K-DEMO."
         ),
-        "topics": ["Compact tokamaks", "Operating scenarios", "VEST", "Integrated modeling"],
+        "topics": ["Integrated modeling", "Spherical tokamaks", "VEST", "K-DEMO"],
         "description": (
-            "We assess operating scenarios for compact tokamaks and fusion pilot plants. By linking diagnostic data, "
-            "equilibrium reconstruction, stability analysis, and systems models, we can evaluate how plasma performance "
-            "and engineering constraints shape a candidate design."
+            "A fusion reactor design must reconcile plasma performance with the constraints of the device that "
+            "produces it. We use data from the Versatile Experiment Spherical Torus (VEST) to study how real "
+            "tokamaks operate, and apply equilibrium, stability, and systems models to candidate reactor designs."
         ),
         "focus": [
             (
@@ -103,11 +102,10 @@ RESEARCH = [
                 "fitting, and stability analysis. In the discharges studied, current-driven modes set the main stability limits.",
             ),
             (
-                "Operating scenarios for compact tokamaks",
+                "Operating limits of compact tokamaks",
                 "Free-boundary equilibrium calculations solve for the plasma shape together with the fields applied by "
-                "the coils. We use these models to assess how shaping and stability constraints affect accessible "
-                "operating conditions. Related work on the proposed Compact Pilot Device examines scenarios for "
-                "mitigating runaway electrons.",
+                "the coils. We use these models to compare candidate configurations and assess how shaping, coil fields, "
+                "and stability constraints affect the range of accessible operating conditions.",
             ),
             (
                 "System studies for K-DEMO",
@@ -118,7 +116,6 @@ RESEARCH = [
         ],
         "reading": [
             ("The IMAS analysis platform for VEST", "https://doi.org/10.1088/1361-6587/ae1b6a"),
-            ("Compact Pilot Device mitigation study (poster MF1P-14)", "https://www.aappsdpp.org/DPP2026/html/3contents/poster2026.html"),
             (
                 "K-DEMO operating-window study (IAEA FEC)",
                 "https://conferences.iaea.org/event/392/papers/36369/files/13600-_2025FEC_Accessing_Stable_Operational_Windows_in_K_DEMO__A_Stability_Assessment_Workflow_for_Conceptual_Pilot_Plant_Design.pdf",
@@ -127,43 +124,42 @@ RESEARCH = [
     },
     {
         "id": "tokamak",
-        "title": "Kinetics",
-        "summary": "Study particle dynamics, runaway electrons, and kinetic effects on plasma stability.",
+        "title": "Tokamak Stability & Disruption",
+        "summary": "Study the instabilities that limit tokamak operation and the physics that can inform disruption mitigation.",
         "overview": (
-            "We study how particle motion and collisions affect tokamak plasmas. Our work includes runaway electron "
-            "generation during startup, runaway current and radiation during disruptions, and kinetic contributions "
-            "to stability in shaped plasmas."
+            "We examine ideal MHD, tearing modes, and kinetic stabilization in plasmas with positive and "
+            "negative triangularity. We also model runaway electrons, vertical displacement events, "
+            "and their interaction with 3D resonant magnetic fields."
         ),
-        "topics": ["Runaway electrons", "Startup", "Disruption diagnostics", "Kinetic stabilization"],
+        "topics": ["MHD stability", "Runaway electrons", "Vertical displacement", "Disruption mitigation"],
         "description": (
-            "We develop kinetic models of how particles move, collide, and exchange energy with electromagnetic fields. "
-            "This helps us interpret measurements of runaway electrons during tokamak startup and disruptions, and "
-            "assess how particle dynamics influence plasma stability."
+            "Tokamak operation is limited by instabilities that can degrade confinement or abruptly terminate a "
+            "discharge. We study how tokamak shape and plasma conditions set those limits, then model how the "
+            "plasma and its current evolve during a disruption."
         ),
         "focus": [
             (
-                "Runaway electrons at startup",
-                "We study how collisions in a weakly ionized plasma can contribute to runaway electron generation during "
-                "startup. Recent work incorporated a reduced kinetic model into the plasma initiation code DYON and "
-                "qualitatively compared its results with radiation signals from two KSTAR startup discharges.",
+                "Stability and plasma shaping",
+                "We analyze ideal MHD modes and resistive tearing modes to assess the stability margins of candidate "
+                "operating conditions. We compare positive- and negative-triangularity plasmas to study how cross-sectional "
+                "shape changes those margins and how particle dynamics may stabilize specific modes.",
             ),
             (
-                "Runaway electrons during disruptions",
+                "Resonant layers in rotating plasmas",
+                "A thin plasma layer at a resonant magnetic surface helps determine the response to a 3D perturbation. "
+                "We develop drift-MHD models of these layers and compare analytical predictions with calculations, "
+                "including in the electron-viscosity regime of slowly rotating plasmas.",
+            ),
+            (
+                "Runaway electrons and vertical motion",
                 "The rapid decay of plasma current during a disruption can induce an electric field that accelerates "
                 "runaway electrons. We use reduced models, including a three-wire model, to study the interplay between "
                 "runaway current and vertical displacement. We also model the electron cyclotron emission produced "
                 "by runaway electrons during the plateau phase.",
             ),
-            (
-                "Kinetic effects on stability",
-                "We investigate how particle motion affects the stability of large-scale modes in positive- and "
-                "negative-triangularity tokamak plasmas. Ideal MHD and tearing-mode analyses help us identify the "
-                "operating conditions in which kinetic effects may change the stability margin.",
-            ),
         ],
         "reading": [
-            ("Runaway electron generation during tokamak startup", "https://doi.org/10.1103/PhysRevLett.133.175102"),
-            ("Startup modeling and KSTAR comparison (preprint)", "https://arxiv.org/abs/2604.27395"),
+            ("Resonant layers in the electron-viscosity regime", "https://doi.org/10.1063/5.0288488"),
             ("Non-thermal emission during a runaway plateau", "https://doi.org/10.1063/5.0341622"),
         ],
     },

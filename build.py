@@ -141,7 +141,7 @@ def home():
 
     <section class="home-research" aria-labelledby="research-overview-title">
       <div class="shell">
-        <h2 id="research-overview-title">Research groups</h2>
+        <h2 id="research-overview-title">Research</h2>
         <div class="research-grid">{"".join(research_tile(item) for item in RESEARCH)}</div>
       </div>
     </section>
