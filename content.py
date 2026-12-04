@@ -322,6 +322,11 @@ PEOPLE_GROUPS = [
                 "interest": "Stellarator neoclassical transport",
                 "photo": "seungho_lee.webp",
             },
+            {
+                "name": "Jaemyoung Lee",
+                "interest": "Resistive instabilities",
+                "photo": "jaymyoung_lee.webp",
+            },
         ],
     },
     {
@@ -331,11 +336,6 @@ PEOPLE_GROUPS = [
                 "name": "Gwang-Geun Seo",
                 "interest": "3D MHD, error field correction, and commercial fusion",
                 "photo": "gwanggeun_seo.webp",
-            },
-            {
-                "name": "Jaemyoung Lee",
-                "interest": "Resistive instabilities",
-                "photo": "jaymyoung_lee.webp",
             },
             {
                 "name": "Hyun-Su Kim",
@@ -357,11 +357,6 @@ PEOPLE_GROUPS = [
                 "interest": "Flexible stellarator configurations and coil design",
                 "photo": "jonghyeon_ko.webp",
             },
-        ],
-    },
-    {
-        "title": "Undergraduate researchers",
-        "people": [
             {
                 "name": "Gwangmin Koh",
                 "interest": "Stellarator–tokamak hybrids and coil optimization",
@@ -373,14 +368,19 @@ PEOPLE_GROUPS = [
                 "photo": "jaehyun_kwag.webp",
             },
             {
-                "name": "Yeram Kwon",
-                "interest": "Computational plasma physics and stellarator optimization",
-                "photo": "yeram_kwon.webp",
-            },
-            {
                 "name": "Dokyung Kim",
                 "interest": "MHD and computational physics",
                 "photo": "dokyung_kim.webp",
+            },
+        ],
+    },
+    {
+        "title": "Undergraduate researchers",
+        "people": [
+            {
+                "name": "Yeram Kwon",
+                "interest": "Computational plasma physics and stellarator optimization",
+                "photo": "yeram_kwon.webp",
             },
         ],
     },
