@@ -63,7 +63,7 @@ def research_page():
     anchors = [(area["id"], area["title"]) for area in RESEARCH]
     cards = "".join(research_card(area) for area in RESEARCH)
     content = f"""
-    {anchor_nav('Research areas', anchors)}
+    {anchor_nav('Research groups', anchors)}
     <div class="detail-grid">{cards}</div>
     <p class="interior-note">Research artwork is conceptual.</p>
     """
