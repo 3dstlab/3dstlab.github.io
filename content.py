@@ -411,8 +411,14 @@ NEWS = [
     },
     {
         "date": "2026-09-29",
-        "title": "Yeongsun received the inaugural Plasma and Fusion Early-Career Research Award",
-        "summary": "Yeongsun presented research on runaway electrons during tokamak startup at the award symposium.",
+        "title": "Yeongsun received the inaugural Sang Hee Hong Early-Career Research Award in Plasma and Fusion",
+        "summary": (
+            "The award (홍상희 플라즈마핵융합 신진학술상) honors Professor Sang Hee Hong of Seoul National "
+            "University’s Department of Nuclear Engineering and supports the development of plasma science in Korea. "
+            "It recognizes graduates of the university’s Energy Systems Engineering program for outstanding theses "
+            "in plasma and fusion research. At the award symposium, Yeongsun presented research on runaway electrons "
+            "during tokamak startup."
+        ),
         "gallery": {
             "caption": "Research presentation and award ceremony at the inaugural symposium.",
             "photos": [
