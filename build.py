@@ -102,10 +102,7 @@ def research_tile(item):
         <div class="tile-image">
           <img src="./assets/{slug}.webp" alt="" width="920" height="520" loading="lazy">
         </div>
-        <div class="tile-copy">
-          <h3>{escape(item["title"])}</h3>
-          <span class="tile-arrow" aria-hidden="true">↗</span>
-        </div>
+        <h3 class="tile-copy">{escape(item["title"])}</h3>
       </a>
       <p>{escape(item["summary"])}</p>
     </article>"""
@@ -127,7 +124,7 @@ def home():
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-kicker">Seoul National University</p>
-          <h1 id="home-title">3DST <em>LAB</em></h1>
+          <h1 id="home-title">3DST LAB</h1>
           <p class="hero-description">We study how three-dimensional magnetic fields shape plasmas and use that understanding to design better stellarators and tokamaks.</p>
           <a class="primary-button" href="./research/">Explore our research</a>
         </div>
@@ -144,10 +141,7 @@ def home():
 
     <section class="home-research" aria-labelledby="research-overview-title">
       <div class="shell">
-        <div class="section-heading">
-          <h2 id="research-overview-title">Research</h2>
-          <p>From magnetic geometry to fusion reactor design.</p>
-        </div>
+        <h2 id="research-overview-title">Research</h2>
         <div class="research-grid">{"".join(research_tile(item) for item in RESEARCH)}</div>
       </div>
     </section>

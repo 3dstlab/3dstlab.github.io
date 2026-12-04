@@ -47,10 +47,9 @@ def research_card(area):
              alt="" loading="lazy" decoding="async">
       </div>
       <div class="detail-copy">
-        <h2 id="{identifier}-title">{title}</h2>
+        <h2 id="{identifier}-title"><a href="./{identifier}/">{title}</a></h2>
         <p>{escape(area["overview"])}</p>
         <ul class="topic-list" aria-label="Research topics">{topics}</ul>
-        <a class="text-link" href="./{identifier}/" aria-describedby="{identifier}-title">Explore this topic</a>
       </div>
     </article>
     """
