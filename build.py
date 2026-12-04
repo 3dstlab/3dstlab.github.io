@@ -3,7 +3,7 @@ from html import escape
 from pathlib import Path
 
 from content import NEWS, PUBLICATIONS, RESEARCH
-from sections import SECTIONS
+from sections import ARCHIVE_SLUG, SECTIONS
 
 
 ROOT = Path(__file__).resolve().parent
@@ -13,7 +13,7 @@ NAVIGATION = (
     ("professor", "Professor"),
     ("people", "People"),
     ("publications", "Publications"),
-    ("news", "Archive"),
+    (ARCHIVE_SLUG, "Archive"),
     ("contact", "Contact"),
 )
 LAB = "3-Dimensional Stellarator and Tokamak Laboratory"
@@ -111,7 +111,7 @@ def research_tile(item):
 def home():
     news = "".join(
         f'<li><time datetime="{escape(item["date"])}">{escape(item["date"].replace("-", "."))}</time>'
-        f'<a href="./news/#news-{escape(item["date"])}">{escape(item["title"])}</a></li>'
+        f'<a href="./{ARCHIVE_SLUG}/#news-{escape(item["date"])}">{escape(item["title"])}</a></li>'
         for item in NEWS[:2]
     )
     publications = "".join(
@@ -170,7 +170,7 @@ def home():
         <section aria-labelledby="home-news">
           <div class="updates-heading">
             <h2 id="home-news">Archive</h2>
-            <a class="text-link" href="./news/">View archive</a>
+            <a class="text-link" href="./{ARCHIVE_SLUG}/">View archive</a>
           </div>
           <ul class="updates-list">{news}</ul>
         </section>

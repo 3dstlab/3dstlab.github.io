@@ -5,6 +5,9 @@ from urllib.parse import quote
 from content import ALUMNI, NEWS, PEOPLE_GROUPS, PROFESSOR, PUBLICATIONS, RESEARCH
 
 
+ARCHIVE_SLUG = "archives"
+
+
 def intro(title, eyebrow, description, *, portrait="", details=""):
     heading = f"""
         <p class="eyebrow">{escape(eyebrow)}</p>
@@ -290,7 +293,7 @@ def news_gallery(gallery):
         url = f'../assets/news/{quote(filename, safe="")}'
         photos.append(f"""
           <a href="{url}">
-            <img src="{url}" alt="{escape(alt)}" width="{width}" height="{height}" loading="lazy" decoding="async">
+            <img src="{url}" alt="{escape(alt)}" width="{width}" height="{height}" decoding="async">
           </a>
         """)
     return f"""
@@ -368,6 +371,6 @@ SECTIONS = [
     ("people", "People", *people_page()),
     ("professor", "Professor Jong-Kyu Park", *professor_page()),
     ("publications", "Publications", *publications_page()),
-    ("news", "Archive", *news_page()),
+    (ARCHIVE_SLUG, "Archive", *news_page()),
     ("contact", "Contact", *contact_page()),
 ]
