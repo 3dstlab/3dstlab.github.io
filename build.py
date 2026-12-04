@@ -3,7 +3,7 @@ from html import escape
 from pathlib import Path
 
 from content import NEWS, PUBLICATIONS, RESEARCH
-from sections import ARCHIVE_SLUG, SECTIONS
+from sections import ARCHIVE_SLUG, FAMILY_SLUG, SECTIONS
 
 
 ROOT = Path(__file__).resolve().parent
@@ -11,7 +11,7 @@ DOCS = ROOT / "docs"
 NAVIGATION = (
     ("research", "Research"),
     ("professor", "Professor"),
-    ("people", "People"),
+    (FAMILY_SLUG, "Family"),
     ("publications", "Publications"),
     (ARCHIVE_SLUG, "Archive"),
     ("contact", "Contact"),
@@ -151,7 +151,7 @@ def home():
         <div>
           <h2 id="about-title">About the lab</h2>
           <p>At the {escape(LAB)} (3DST), we develop models of magnetically confined plasmas that connect equilibrium, stability, and transport. We use experiments and collaborations to test those predictions and guide the design and operation of fusion devices.</p>
-          <a class="text-link" href="./people/">Meet the team</a>
+          <a class="text-link" href="./{FAMILY_SLUG}/">Meet the team</a>
         </div>
         <img class="about-emblem" src="./assets/3dst-emblem-satin-v2.webp" width="768" height="768"
              alt="3DST laboratory emblem" loading="lazy" decoding="async">
@@ -183,6 +183,28 @@ def write_page(destination, html):
     destination.write_text(html, encoding="utf-8")
 
 
+def write_redirect(source, destination, title, link_label):
+    url = f"../{destination}/"
+    write_page(
+        DOCS / source / "index.html",
+        f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)} | 3DST Laboratory</title>
+  <link rel="canonical" href="{url}">
+  <script>location.replace("{url}" + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url={url}"></noscript>
+</head>
+<body>
+  <p><a href="{url}">{escape(link_label)}</a></p>
+</body>
+</html>
+""",
+    )
+
+
 def main():
     assets = DOCS / "assets"
     asset_contents = b"\0".join((assets / name).read_bytes() for name in ("site.css", "site.js"))
@@ -200,25 +222,8 @@ def main():
     )
     for slug, title, description, body in SECTIONS:
         write_page(DOCS / slug / "index.html", layout(title, description, body, slug, asset_version))
-    archive_url = f"../{ARCHIVE_SLUG}/"
-    write_page(
-        DOCS / "news" / "index.html",
-        f"""<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Archive | 3DST Laboratory</title>
-  <link rel="canonical" href="{archive_url}">
-  <script>location.replace("{archive_url}" + location.search + location.hash);</script>
-  <noscript><meta http-equiv="refresh" content="0; url={archive_url}"></noscript>
-</head>
-<body>
-  <p><a href="{archive_url}">Open the Archive</a></p>
-</body>
-</html>
-""",
-    )
+    write_redirect("news", ARCHIVE_SLUG, "Archive", "Open the Archive")
+    write_redirect("people", FAMILY_SLUG, "Family", "Open the Family page")
     (DOCS / ".nojekyll").touch()
 
 
