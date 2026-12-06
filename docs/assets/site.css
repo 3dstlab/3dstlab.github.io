@@ -552,9 +552,9 @@ h3 { font-size: 1.45rem; }
   line-height: 1.35;
 }
 .presentation-event { min-width: 0; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+.presentation-location { white-space: nowrap; }
 .presentation-context { margin-top: .4rem; color: var(--muted); }
 .presentation-context strong { color: var(--ink); font-weight: 650; }
-.presentation-location { margin-top: .25rem; color: var(--muted); font-size: .92rem; }
 .news-item { display: grid; grid-template-columns: 8rem 1fr; gap: .25rem 1rem; align-items: baseline; }
 .news-disclosure > summary { display: block; cursor: pointer; }
 .news-disclosure > summary::-webkit-details-marker { display: none; }

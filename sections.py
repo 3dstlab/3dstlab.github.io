@@ -335,11 +335,12 @@ def presentation_item(item, conference, lab_members, *, heading_level):
       <p class="presentation-meta">
         <span class="presentation-date">{timing}</span>
         <span class="presentation-formats">{badges}</span>
-        <span class="presentation-event">{escape(conference['name'])}</span>
+        <span class="presentation-event">
+          <span class="presentation-conference">{escape(conference['name'])}</span> ·&nbsp;<span class="presentation-location">{escape(conference['location'])}</span>
+        </span>
       </p>
       <h{heading_level}>{escape(item['title'])}</h{heading_level}>
       <p class="presentation-context">{byline}</p>
-      <p class="presentation-location">{escape(conference['location'])}</p>
     </li>
     """
 
