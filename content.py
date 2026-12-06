@@ -1221,6 +1221,18 @@ PRESENTATIONS = [
         ],
         "formats": ["Presentation"],
     },
+    {
+        "conference": "ifpc-2024",
+        "title": "Analytic Representation of Fusion Yield and Its Application",
+        "authors": ["Junsang Hwang", "Jong-Kyu Park"],
+        "formats": ["Presentation"],
+    },
+    {
+        "conference": "ifpc-2024",
+        "title": "Optimizing Multiple Quasi-Symmetries in a Single Stellarator Device",
+        "authors": ["Taegeun Jeong", "Junyoung Jang", "R. Conlin", "D. Panici", "Caoxiang Zhu", "Jong-Kyu Park"],
+        "formats": ["Poster"],
+    },
 ]
 
 PUBLICATIONS = [
