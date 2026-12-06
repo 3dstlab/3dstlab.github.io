@@ -8,6 +8,7 @@ from content import (
     ALUMNI,
     NEWS,
     PEOPLE_GROUPS,
+    PRESENTATION_CONFERENCES,
     PRESENTATIONS,
     PROFESSOR,
     PUBLICATIONS,
@@ -299,22 +300,17 @@ def publications_page():
     return description, intro("Publications", "Research output", description) + body(content)
 
 
-def presentation_item(item, lab_members):
-    metadata = []
-    if len(item["date"]) > 4:
-        start = date.fromisoformat(item["date"])
-        timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
-        if end_date := item.get("end_date"):
-            end = date.fromisoformat(end_date)
-            first_day = f"{start.day}" if start.month == end.month else f"{start.day} {start:%b}"
-            timing = (
-                f'<time datetime="{start.isoformat()}">{first_day}</time>–'
-                f'<time datetime="{end.isoformat()}">{end.day} {end:%b}</time> (conference dates)'
-            )
-        if date_note := item.get("date_note"):
-            timing += f" ({escape(date_note)})"
-        metadata.append(timing)
-    metadata.append(escape(item["format"]))
+def presentation_item(item, conference, lab_members):
+    start = date.fromisoformat(conference["start_date"])
+    timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
+    if end_date := conference.get("end_date"):
+        end = date.fromisoformat(end_date)
+        first_day = f"{start.day}" if start.month == end.month else f"{start.day} {start:%b}"
+        timing = (
+            f'<time datetime="{start.isoformat()}">{first_day}</time>–'
+            f'<time datetime="{end.isoformat()}">{end.day} {end:%b}</time>'
+        )
+    badges = " ".join(f'<span class="presentation-format">{escape(label)}</span>' for label in item["formats"])
 
     authors = []
     for name in item["authors"]:
@@ -330,10 +326,14 @@ def presentation_item(item, lab_members):
 
     return f"""
     <li class="presentation-item">
-      <p class="presentation-meta">{' · '.join(metadata)}</p>
+      <p class="presentation-meta">
+        <span class="presentation-date">{timing}</span>
+        <span class="presentation-formats">{badges}</span>
+        <span class="presentation-event">{escape(conference['name'])}</span>
+      </p>
       <h3>{escape(item['title'])}</h3>
       <p class="presentation-context">{byline}</p>
-      <p class="presentation-event">{escape(item['event'])}</p>
+      <p class="presentation-location">{escape(conference['location'])}</p>
     </li>
     """
 
@@ -343,10 +343,11 @@ def presentations_page():
     lab_members = {PROFESSOR["name"], *ADDITIONAL_PRESENTATION_MEMBERS}
     lab_members.update(person["name"].removeprefix("Dr. ") for group in PEOPLE_GROUPS for person in group["people"])
     lab_members.update(person["name"] for person in ALUMNI)
-    entries = sorted(PRESENTATIONS, key=lambda item: item["date"], reverse=True)
+    entries = [(PRESENTATION_CONFERENCES[item["conference"]], item) for item in PRESENTATIONS]
+    entries.sort(key=lambda entry: entry[0]["start_date"], reverse=True)
     sections = []
-    for year, items in groupby(entries, key=lambda item: item["date"][:4]):
-        records = "".join(presentation_item(item, lab_members) for item in items)
+    for year, items in groupby(entries, key=lambda entry: entry[0]["start_date"][:4]):
+        records = "".join(presentation_item(item, conference, lab_members) for conference, item in items)
         sections.append(f"""
         <section class="presentation-year" aria-labelledby="presentations-{year}">
           <h2 id="presentations-{year}">{year}</h2>

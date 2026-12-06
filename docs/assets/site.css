@@ -502,11 +502,24 @@ h3 { font-size: 1.45rem; }
 .presentation-year h2 { font-size: clamp(1.65rem, 3vw, 2.6rem); font-variant-numeric: tabular-nums; }
 .presentation-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .presentation-item { padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-.presentation-item h3 { margin-top: .3rem; font-size: clamp(1.2rem, 2.4vw, 1.75rem); }
-.presentation-meta { color: var(--accent); font-size: .9rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.presentation-item h3 { margin-top: .42rem; font-size: clamp(1.2rem, 2.4vw, 1.75rem); }
+.presentation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem .65rem; }
+.presentation-date { color: var(--accent); font-size: .9rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.presentation-formats { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
+.presentation-format {
+  padding: .11rem .58rem;
+  border: 1px solid #c5ddd8;
+  border-radius: 999px;
+  background: #eef7f5;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.presentation-event { min-width: 0; color: var(--muted); font-size: .9rem; line-height: 1.4; }
 .presentation-context { margin-top: .4rem; color: var(--muted); }
 .presentation-context strong { color: var(--ink); font-weight: 650; }
-.presentation-event { margin-top: .25rem; color: var(--muted); font-size: .92rem; }
+.presentation-location { margin-top: .25rem; color: var(--muted); font-size: .92rem; }
 .news-item { display: grid; grid-template-columns: 8rem 1fr; gap: .25rem 1rem; align-items: baseline; }
 .news-disclosure > summary { display: block; cursor: pointer; }
 .news-disclosure > summary::-webkit-details-marker { display: none; }
