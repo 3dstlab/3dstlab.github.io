@@ -150,11 +150,11 @@ def portrait_filename(person):
 
 def member_metadata(person):
     items = []
-    if group := person.get("research_group"):
-        items.append(f'<span class="member-group-badge">{escape(group)}</span>')
     if email := person.get("email"):
         address = escape(email)
         items.append(f'<a class="member-email" href="mailto:{address}">{address}</a>')
+    if group := person.get("research_group"):
+        items.append(f'<span class="member-group-badge">{escape(group)}</span>')
     return f'<div class="member-meta">{"".join(items)}</div>' if items else ""
 
 
