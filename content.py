@@ -571,6 +571,102 @@ PRESENTATIONS = [
         "format": "Symposium talk",
     },
     {
+        "date": "2025-11-19",
+        "title": "Quasi-symmetric magnetic perturbation for robust tokamak operation",
+        "authors": ["Sungjun Han", "Gwang-Geun Seo", "Jisung Kang", "Seahyun Jo", "Jong-Kyu Park"],
+        "event": (
+            "67th Annual Meeting of the American Physical Society Division of Plasma Physics, "
+            "Long Beach Convention Center, Long Beach, California, USA"
+        ),
+        "format": "Poster",
+    },
+    {
+        "date": "2025-11-17",
+        "title": "Sensitivity of quasisymmetry in flexible stellarator optimization",
+        "authors": [
+            "Jong-Kyu Park",
+            "Taegeun Jeong",
+            "Junyoung Jang",
+            "Seungho Lee",
+            "Jonghyeon Ko",
+            "Seahyun Jo",
+            "D. Panici",
+            "R. Gaur",
+            "H. Liu",
+            "C. Zhu",
+            "S. Satake",
+            "N. Ferraro",
+            "E. Kolemen",
+        ],
+        "event": (
+            "67th Annual Meeting of the American Physical Society Division of Plasma Physics, "
+            "Long Beach Convention Center, Long Beach, California, USA"
+        ),
+        "format": "Poster",
+    },
+    {
+        "date": "2025-11-17",
+        "title": "Kinetic MHD Stability of Low-n Modes in Negative Triangularity Plasmas",
+        "authors": ["Sunjae Lee", "Jaebeom Cho", "Oak Nelson", "Carlos Paz-Soldan", "Jong-Kyu Park"],
+        "event": (
+            "67th Annual Meeting of the American Physical Society Division of Plasma Physics, "
+            "Long Beach Convention Center, Long Beach, California, USA"
+        ),
+        "format": "Poster",
+    },
+    {
+        "date": "2025-10-18",
+        "title": "Accessing Stable Operational Windows in K-DEMO: A Stability Assessment Workflow for Conceptual Pilot Plant Design",
+        "authors": ["Jaemyoung Lee", "Jaebeom Cho", "M. S. Cha", "S. J. Hahn", "C. Hansen"],
+        "event": (
+            "30th International Atomic Energy Agency Fusion Energy Conference, "
+            "Tianfu International Convention Center, Chengdu, China"
+        ),
+        "format": "Poster",
+    },
+    {
+        "date": "2025-10-15",
+        "title": "New Understanding of Resonant Layer Response via Extended MHD",
+        "authors": ["Jong-Kyu Park", "Yeongsun Lee", "J. Waybright", "N. C. Logan"],
+        "author_note": (
+            "(in collaboration with the International Tokamak Physics Activity Topical Group on MHD, "
+            "Disruptions and Control)"
+        ),
+        "event": (
+            "30th International Atomic Energy Agency Fusion Energy Conference, "
+            "Tianfu International Convention Center, Chengdu, China"
+        ),
+        "format": "Oral talk",
+    },
+    {
+        "date": "2025-07-25",
+        "title": "Quasi-symmetric optimization of 3D magnetic perturbations",
+        "authors": [
+            "Jong-Kyu Park",
+            "Gwang-Geun Seo",
+            "Sungjun Han",
+            "Seahyun Jo",
+            "Junyoung Jang",
+            "SeongMoo Yang",
+        ],
+        "event": "29th Workshop on MHD Stability Control, Princeton University, Princeton, New Jersey, USA",
+        "format": "Oral talk",
+    },
+    {
+        "date": "2025-07-24",
+        "title": "Kinetic stability of negative-triangularity plasmas",
+        "authors": ["Sunjae Lee", "Jaebeom Cho", "O. Nelson", "C. Paz-Soldan", "Jong-Kyu Park"],
+        "event": "29th Workshop on MHD Stability Control, Princeton University, Princeton, New Jersey, USA",
+        "format": "Poster",
+    },
+    {
+        "date": "2025-07-23",
+        "title": "Effect of binary nature of inelastic collisions on primary generation of runaway electrons in tokamak",
+        "authors": ["Yeongsun Lee", "Pavel Aleynikov", "Jong-Kyu Park"],
+        "event": "Theory and Simulation of Disruptions Workshop, Princeton University, Princeton, New Jersey, USA",
+        "format": "Oral talk",
+    },
+    {
         "date": "2025-07-03",
         "date_note": "ITER International School",
         "title": "Development of an IMAS-Compliant Integrated Data Analysis Platform for VEST Tokamak",
