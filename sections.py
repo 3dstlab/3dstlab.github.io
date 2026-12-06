@@ -502,15 +502,20 @@ def member_page(person, roster_section):
         for number, paper in enumerate(PUBLICATIONS, start=1)
         if (author_credit := paper.get("member_authors", {}).get(person["slug"]))
     )
-    publication_content = (
-        f'<div class="publication-list">{papers}</div>' if papers
-        else '<p class="member-profile-note">No publications listed in the lab catalog.</p>'
-    )
+    work_sections = []
+    if papers:
+        work_sections.append(f"""
+        <section class="page-section" aria-labelledby="member-publications">
+          <h2 id="member-publications">{publications_heading}</h2>
+          <div class="publication-list">{papers}</div>
+        </section>""")
     presentations = [item for item in PRESENTATIONS if author in item["authors"]]
-    presentation_content = (
-        presentation_archive(presentations, profile_author=author) if presentations
-        else '<p class="member-profile-note">No presentations listed in the lab catalog.</p>'
-    )
+    if presentations:
+        work_sections.append(f"""
+        <section class="page-section" aria-labelledby="member-presentations">
+          <h2 id="member-presentations">{presentations_heading}</h2>
+          {presentation_archive(presentations, profile_author=author)}
+        </section>""")
     identity = f"""
     <header class="interior-hero member-hero">
       <div class="shell member-intro">
@@ -529,21 +534,15 @@ def member_page(person, roster_section):
       <div class="member-profile-column">
         {profile_details}
       </div>"""
-    content = f"""
+    content = details_column
+    if work_sections:
+        content = f"""
     <div class="{profile_class}">{details_column}
-      <div class="member-profile-column">
-        <section class="page-section" aria-labelledby="member-publications">
-          <h2 id="member-publications">{publications_heading}</h2>
-          {publication_content}
-        </section>
-        <section class="page-section" aria-labelledby="member-presentations">
-          <h2 id="member-presentations">{presentations_heading}</h2>
-          {presentation_content}
-        </section>
+      <div class="member-profile-column">{"".join(work_sections)}
       </div>
     </div>
     """
-    return description, identity + body(content)
+    return description, identity + (body(content) if content else "")
 
 
 def news_gallery(gallery):
