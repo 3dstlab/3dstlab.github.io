@@ -289,6 +289,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Dr. Yeongsun Lee",
                 "slug": "yeongsun-lee",
+                "interest": "Runaway electrons and resonant layer response",
                 "email": "leeys1996@snu.ac.kr",
                 "photo": "yeongsun_lee.webp",
                 "education": [
@@ -304,6 +305,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Hong-Sik Yun",
                 "slug": "hong-sik-yun",
+                "interest": "3D MHD, IMAS, and spherical tokamaks",
                 "research_group": "reactor-design",
                 "email": "peppertonic18@snu.ac.kr",
                 "photo": "hongsik_yun.webp",
@@ -315,6 +317,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Seahyun Jo",
                 "slug": "seahyun-jo",
+                "interest": "MHD and computational physics",
                 "research_group": "3d-physics",
                 "email": "goraering@snu.ac.kr",
                 "photo": "seahyun_jo.webp",
@@ -326,6 +329,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Sungjun Han",
                 "slug": "sungjun-han",
+                "interest": "Transport in KSTAR with 3D field perturbations",
                 "research_group": "3d-physics",
                 "email": "terahan00@snu.ac.kr",
                 "photo": "sungjun_han.webp",
@@ -337,6 +341,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jaebeom Cho",
                 "slug": "jaebeom-cho",
+                "interest": "Tokamak equilibrium and reactor design",
                 "research_group": "reactor-design",
                 "email": "aspire1019@snu.ac.kr",
                 "photo": "jaebeom_cho.webp",
@@ -348,6 +353,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Junyoung Jang",
                 "slug": "junyoung-jang",
+                "interest": "3D plasma instabilities",
                 "research_group": "stellarator",
                 "email": "jy021125@snu.ac.kr",
                 "photo": "junyoung_jang.webp",
@@ -359,6 +365,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Seungho Lee",
                 "slug": "seungho-lee",
+                "interest": "Stellarator neoclassical transport",
                 "research_group": "stellarator",
                 "email": "dltmdgh0423@snu.ac.kr",
                 "photo": "seungho_lee.webp",
@@ -370,6 +377,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jaemyoung Lee",
                 "slug": "jaemyoung-lee",
+                "interest": "Resistive instabilities",
                 "research_group": "tokamak",
                 "email": "jmlmir@snu.ac.kr",
                 "photo": "jaymyoung_lee.webp",
@@ -386,6 +394,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Gwang-Geun Seo",
                 "slug": "gwang-geun-seo",
+                "interest": "3D MHD, error field correction, and commercial fusion",
                 "research_group": "3d-physics",
                 "email": "tjrhkdrms@snu.ac.kr",
                 "photo": "gwanggeun_seo.webp",
@@ -397,6 +406,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Hyun-Su Kim",
                 "slug": "hyun-su-kim",
+                "interest": "Vertical displacement and runaway current during disruptions",
                 "research_group": "tokamak",
                 "email": "kimhs1197@snu.ac.kr",
                 "photo": "hyunsu_kim.webp",
@@ -408,6 +418,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jungbien Moon",
                 "slug": "jungbien-moon",
+                "interest": "Plasma guiding-center simulation",
                 "research_group": "stellarator",
                 "email": "rjrj524@snu.ac.kr",
                 "photo": "jungbien_moon.webp",
@@ -419,6 +430,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Tchanou Park",
                 "slug": "tchanou-park",
+                "interest": "3D beam tracing and wave–particle interactions",
                 "research_group": "stellarator",
                 "email": "ignatius@snu.ac.kr",
                 "photo": "tchanou_park.webp",
@@ -430,6 +442,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jonghyeon Ko",
                 "slug": "jonghyeon-ko",
+                "interest": "Flexible stellarator configurations and coil design",
                 "research_group": "stellarator",
                 "email": "rhwhdgus@snu.ac.kr",
                 "photo": "jonghyeon_ko_new.webp",
@@ -441,6 +454,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Gwangmin Koh",
                 "slug": "gwangmin-koh",
+                "interest": "Stellarator–tokamak hybrids and coil optimization",
                 "research_group": "tokamak",
                 "email": "kmkm2201@snu.ac.kr",
                 "photo": "gwangmin_koh.webp",
@@ -449,6 +463,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jaehyun Kwak",
                 "slug": "jaehyun-kwak",
+                "interest": "Tearing mode instabilities",
                 "email": "jhkwag@snu.ac.kr",
                 "photo": "jaehyun_kwag.webp",
                 "education": [("B.S. studies in Physics", "Seoul National University", "Started 2021")],
@@ -456,6 +471,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Dokyung Kim",
                 "slug": "dokyung-kim",
+                "interest": "MHD and computational physics",
                 "photo": "dokyung_kim.webp",
                 "education": [("B.S. studies in Physics", "Ulsan National Institute of Science and Technology", "Started 2023")],
             },
@@ -467,6 +483,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Yeram Kwon",
                 "slug": "yeram-kwon",
+                "interest": "Computational plasma physics and stellarator optimization",
                 "research_group": "stellarator",
                 "email": "yeramkwon@snu.ac.kr",
                 "photo": "yeram_kwon.webp",
@@ -475,6 +492,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Sangwon Kim",
                 "slug": "sangwon-kim",
+                "interest": "RMP Coil Optimization for ELM Suppression",
                 "research_group": "3d-physics",
                 "photo": "sangwon_kim.webp",
             },
