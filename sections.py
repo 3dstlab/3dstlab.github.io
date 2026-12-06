@@ -20,6 +20,7 @@ ARCHIVE_SLUG = "archives"
 PRESENTATIONS_SLUG = "presentations"
 TEAM_SLUG = "team"
 RESEARCH_AREAS = {area["id"]: area for area in RESEARCH}
+PROFESSOR_PUBLICATION_NAMES = (PROFESSOR["name"], "J.-K. Park")
 TEAM_PROFILES = [
     (person, section)
     for section, groups in (("members", PEOPLE_GROUPS), ("alumni", ALUMNI_GROUPS))
@@ -253,7 +254,7 @@ def professor_page():
     """
     awards = "".join(professor_award(award) for award in PROFESSOR["awards"])
     papers = "".join(
-        publication_card(number, paper, heading_level=3, highlighted_authors=(PROFESSOR["name"], "J.-K. Park"))
+        publication_card(number, paper, heading_level=3, highlighted_authors=PROFESSOR_PUBLICATION_NAMES)
         for number, paper in enumerate(PROFESSOR["selected_publications"], start=1)
     )
     content = f"""
@@ -334,9 +335,14 @@ def publication_archive(publications, *, member_slug=None):
     is_profile = member_slug is not None
     entries = []
     for number, paper in enumerate(publications, start=1):
-        author_credit = paper.get("member_authors", {}).get(member_slug)
-        if not is_profile or author_credit:
-            entries.append((number, paper, author_credit))
+        member_credits = paper.get("member_authors", {})
+        if not is_profile:
+            highlighted_authors = (*member_credits.values(), *PROFESSOR_PUBLICATION_NAMES)
+        elif author_credit := member_credits.get(member_slug):
+            highlighted_authors = (author_credit,)
+        else:
+            continue
+        entries.append((number, paper, highlighted_authors))
     if is_profile and not entries:
         return ""
 
@@ -349,9 +355,9 @@ def publication_archive(publications, *, member_slug=None):
         papers = "".join(
             publication_card(
                 number, paper, heading_level=year_heading_level + 1,
-                highlighted_authors=(author_credit,) if author_credit else (),
+                highlighted_authors=highlighted_authors,
             )
-            for number, paper, author_credit in items
+            for number, paper, highlighted_authors in items
         )
         years.append(f"""
         <details class="publication-year-disclosure" id="publications-{escape(year)}"{year_attributes}>
