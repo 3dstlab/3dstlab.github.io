@@ -473,6 +473,7 @@ h3 { font-size: 1.45rem; }
 .person h3, .person h4 { font-size: 1.14rem; margin: 0 0 .3rem; overflow-wrap: anywhere; }
 .person p { color: var(--muted); line-height: 1.45; }
 .member-meta { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; }
+.person-copy > .member-meta { margin-top: 1.1rem; }
 .member-email { color: var(--accent); font-size: .92rem; line-height: 1.4; overflow-wrap: anywhere; text-underline-offset: .2em; }
 .member-email:hover { text-decoration-thickness: 2px; }
 
