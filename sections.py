@@ -19,6 +19,7 @@ from content import (
 ARCHIVE_SLUG = "archives"
 PRESENTATIONS_SLUG = "presentations"
 TEAM_SLUG = "team"
+RESEARCH_AREAS = {area["id"]: area for area in RESEARCH}
 TEAM_PROFILES = [
     (person, section)
     for section, groups in (("members", PEOPLE_GROUPS), ("alumni", ALUMNI_GROUPS))
@@ -148,13 +149,21 @@ def portrait_filename(person):
     return person.get("photo") or ALUMNI_PHOTOS.get(person["slug"])
 
 
-def member_metadata(person):
+def member_metadata(person, *, research_prefix=None):
     items = []
     if email := person.get("email"):
         address = escape(email)
         items.append(f'<a class="member-email" href="mailto:{address}">{address}</a>')
     if group := person.get("research_group"):
-        items.append(f'<span class="member-group-badge">{escape(group)}</span>')
+        area = RESEARCH_AREAS[group]
+        label = escape(area["group_label"])
+        if research_prefix is None:
+            items.append(f'<span class="member-group-badge">{label}</span>')
+        else:
+            items.append(
+                f'<a class="member-group-badge" href="{research_prefix}research/{escape(group)}/" '
+                f'title="{escape(area["title"])}">{label}</a>'
+            )
     return f'<div class="member-meta">{"".join(items)}</div>' if items else ""
 
 
@@ -527,7 +536,7 @@ def member_page(person, roster_section):
       <div class="shell member-intro">
         <div>
           <a class="member-back" href="../#{roster_section}">← Team</a>
-          <h1>{escape(name)}</h1>{degree_summary}{member_metadata(person)}
+          <h1>{escape(name)}</h1>{degree_summary}{member_metadata(person, research_prefix='../../')}
         </div>
         <img class="member-portrait" src="../../assets/portraits/{photo}" width="540" height="405"
              alt="" decoding="async">

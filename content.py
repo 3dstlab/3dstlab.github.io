@@ -3,6 +3,7 @@
 RESEARCH = [
     {
         "id": "stellarator",
+        "group_label": "Stellarator",
         "title": "Stellarator Optimization & Analysis",
         "summary": "Optimize three-dimensional magnetic configurations and coils, then test how well they confine plasma.",
         "overview": (
@@ -41,6 +42,7 @@ RESEARCH = [
     },
     {
         "id": "3d-physics",
+        "group_label": "3D Tokamak",
         "title": "3D Tokamak Physics",
         "summary": "Investigate how non-axisymmetric fields change plasma equilibrium, stability, and transport.",
         "overview": (
@@ -81,6 +83,7 @@ RESEARCH = [
     },
     {
         "id": "reactor-design",
+        "group_label": "Design",
         "title": "Fusion Reactor Design",
         "summary": "Connect plasma physics with engineering design through integrated modeling and experimental data.",
         "overview": (
@@ -124,6 +127,7 @@ RESEARCH = [
     },
     {
         "id": "tokamak",
+        "group_label": "Stability & Disruption",
         "title": "Tokamak Stability & Disruption",
         "summary": "Study the instabilities that limit tokamak operation and the physics that can inform disruption mitigation.",
         "overview": (
@@ -300,6 +304,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Hong-Sik Yun",
                 "slug": "hong-sik-yun",
+                "research_group": "reactor-design",
                 "email": "peppertonic18@snu.ac.kr",
                 "photo": "hongsik_yun.webp",
                 "education": [
@@ -310,6 +315,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Seahyun Jo",
                 "slug": "seahyun-jo",
+                "research_group": "3d-physics",
                 "email": "goraering@snu.ac.kr",
                 "photo": "seahyun_jo.webp",
                 "education": [
@@ -320,6 +326,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Sungjun Han",
                 "slug": "sungjun-han",
+                "research_group": "3d-physics",
                 "email": "terahan00@snu.ac.kr",
                 "photo": "sungjun_han.webp",
                 "education": [
@@ -330,6 +337,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jaebeom Cho",
                 "slug": "jaebeom-cho",
+                "research_group": "reactor-design",
                 "email": "aspire1019@snu.ac.kr",
                 "photo": "jaebeom_cho.webp",
                 "education": [
@@ -340,6 +348,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Junyoung Jang",
                 "slug": "junyoung-jang",
+                "research_group": "stellarator",
                 "email": "jy021125@snu.ac.kr",
                 "photo": "junyoung_jang.webp",
                 "education": [
@@ -350,7 +359,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Seungho Lee",
                 "slug": "seungho-lee",
-                "research_group": "Stellarator",
+                "research_group": "stellarator",
                 "email": "dltmdgh0423@snu.ac.kr",
                 "photo": "seungho_lee.webp",
                 "education": [
@@ -361,6 +370,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jaemyoung Lee",
                 "slug": "jaemyoung-lee",
+                "research_group": "tokamak",
                 "email": "jmlmir@snu.ac.kr",
                 "photo": "jaymyoung_lee.webp",
                 "education": [
@@ -376,6 +386,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Gwang-Geun Seo",
                 "slug": "gwang-geun-seo",
+                "research_group": "3d-physics",
                 "email": "tjrhkdrms@snu.ac.kr",
                 "photo": "gwanggeun_seo.webp",
                 "education": [
@@ -386,6 +397,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Hyun-Su Kim",
                 "slug": "hyun-su-kim",
+                "research_group": "tokamak",
                 "email": "kimhs1197@snu.ac.kr",
                 "photo": "hyunsu_kim.webp",
                 "education": [
@@ -396,6 +408,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jungbien Moon",
                 "slug": "jungbien-moon",
+                "research_group": "stellarator",
                 "email": "rjrj524@snu.ac.kr",
                 "photo": "jungbien_moon.webp",
                 "education": [
@@ -406,6 +419,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Tchanou Park",
                 "slug": "tchanou-park",
+                "research_group": "stellarator",
                 "email": "ignatius@snu.ac.kr",
                 "photo": "tchanou_park.webp",
                 "education": [
@@ -416,6 +430,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jonghyeon Ko",
                 "slug": "jonghyeon-ko",
+                "research_group": "stellarator",
                 "email": "rhwhdgus@snu.ac.kr",
                 "photo": "jonghyeon_ko_new.webp",
                 "education": [
@@ -426,6 +441,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Gwangmin Koh",
                 "slug": "gwangmin-koh",
+                "research_group": "tokamak",
                 "email": "kmkm2201@snu.ac.kr",
                 "photo": "gwangmin_koh.webp",
                 "education": [("B.S. studies in Nuclear Engineering", "Seoul National University", "Started 2023")],
@@ -451,6 +467,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Yeram Kwon",
                 "slug": "yeram-kwon",
+                "research_group": "stellarator",
                 "email": "yeramkwon@snu.ac.kr",
                 "photo": "yeram_kwon.webp",
                 "education": [("B.S. program in Nuclear Engineering", "Seoul National University", "Since 2024")],
@@ -458,6 +475,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Sangwon Kim",
                 "slug": "sangwon-kim",
+                "research_group": "3d-physics",
                 "photo": "sangwon_kim.webp",
             },
         ],
