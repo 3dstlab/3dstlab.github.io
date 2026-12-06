@@ -148,28 +148,37 @@ def portrait_filename(person):
     return person.get("photo") or ALUMNI_PHOTOS.get(person["slug"])
 
 
+def member_metadata(person):
+    items = []
+    if group := person.get("research_group"):
+        items.append(f'<span class="member-group-badge">{escape(group)}</span>')
+    if email := person.get("email"):
+        address = escape(email)
+        items.append(f'<a class="member-email" href="mailto:{address}">{address}</a>')
+    return f'<div class="member-meta">{"".join(items)}</div>' if items else ""
+
+
 def people_grid(people):
     cards = []
     for person in people:
         name = escape(person["name"])
         slug = escape(person["slug"])
         role = person.get("role") or person.get("degree_summary")
-        detail = person.get("interest") or person.get("current_institution")
+        detail = person.get("thesis_summary") or person.get("current_institution")
         photo = quote(portrait_filename(person) or "placeholder.webp")
         role_text = f'<p class="person-role">{escape(role)}</p>' if role else ""
-        detail_text = f'<p class="person-interest">{escape(detail)}</p>' if detail else ""
+        detail_text = f"<p>{escape(detail)}</p>" if detail else ""
         cards.append(f"""
         <li class="person">
-          <a class="person-link" href="./{slug}/" aria-labelledby="person-{slug}">
-            <img class="person-photo" src="../assets/portraits/{photo}" width="540" height="405"
-                 alt="" loading="lazy" decoding="async">
-            <div class="person-copy">
-              <h4 id="person-{slug}">{name}</h4>
-              {role_text}
-              {detail_text}
-            </div>
-            <span class="person-arrow" aria-hidden="true">→</span>
-          </a>
+          <img class="person-photo" src="../assets/portraits/{photo}" width="540" height="405"
+               alt="" loading="lazy" decoding="async">
+          <div class="person-copy">
+            <h4 id="person-{slug}"><a class="person-link" href="./{slug}/">{name}</a></h4>
+            {member_metadata(person)}
+            {role_text}
+            {detail_text}
+          </div>
+          <span class="person-arrow" aria-hidden="true">→</span>
         </li>
         """)
     return '<ul class="people-grid">' + "".join(cards) + "</ul>"
@@ -483,7 +492,7 @@ def member_page(person, roster_section):
                 degree_summary += f"<br>{escape(note)}"
             degree_summary = f'\n          <p class="lede member-degree">{degree_summary}</p>'
     else:
-        description = f"Research interests, education, publications, and presentations for {name} at the 3DST Laboratory."
+        description = f"Profile, education, publications, and presentations for {name} at the 3DST Laboratory."
         publications_heading, presentations_heading = "Publications", "Presentations"
         education = "".join(
             f'<li><strong>{escape(program)}</strong><span>{escape(institution)}</span>'
@@ -495,11 +504,7 @@ def member_page(person, roster_section):
             f'<ul class="member-education">{education}</ul>' if education
             else '<p class="member-profile-note">Education details pending.</p>'
         )
-        profile_details = f"""<section class="page-section" aria-labelledby="member-interests">
-          <h2 id="member-interests">Research Interests</h2>
-          <p class="member-profile-note">{escape(person['interest'])}</p>
-        </section>
-        <section class="page-section" aria-labelledby="member-education">
+        profile_details = f"""<section class="page-section" aria-labelledby="member-education">
           <h2 id="member-education">Education</h2>
           {education_content}
         </section>"""
@@ -522,7 +527,7 @@ def member_page(person, roster_section):
       <div class="shell member-intro">
         <div>
           <a class="member-back" href="../#{roster_section}">← Team</a>
-          <h1>{escape(name)}</h1>{degree_summary}
+          <h1>{escape(name)}</h1>{degree_summary}{member_metadata(person)}
         </div>
         <img class="member-portrait" src="../../assets/portraits/{photo}" width="540" height="405"
              alt="" decoding="async">
