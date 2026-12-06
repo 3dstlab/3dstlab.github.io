@@ -725,6 +725,12 @@ PRESENTATION_CONFERENCES = {
         "start_date": "2024-09-09",
         "end_date": "2024-09-13",
     },
+    "ifpc-2024": {
+        "name": "3rd International Fusion and Plasma Conference",
+        "location": "Seoul, South Korea",
+        "start_date": "2024-06-24",
+        "end_date": "2024-06-28",
+    },
 }
 
 PRESENTATIONS = [
@@ -1201,6 +1207,19 @@ PRESENTATIONS = [
             "Jong-Kyu Park",
         ],
         "formats": ["Poster"],
+    },
+    {
+        "conference": "ifpc-2024",
+        "title": "Investigating Basic Profiles and Equilibria for K-DEMO",
+        "authors": [
+            "Jaebeom Cho",
+            "Jaemyoung Lee",
+            "Min-Soo Cha",
+            "Christopher Hansen",
+            "Sungjun Han",
+            "Jong-Kyu Park",
+        ],
+        "formats": ["Presentation"],
     },
 ]
 
