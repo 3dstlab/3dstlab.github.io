@@ -2,7 +2,7 @@ const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#main-nav");
 
 if (menu && nav) {
-  const mobile = window.matchMedia("(max-width: 900px)");
+  const mobile = window.matchMedia("(max-width: 1000px)");
 
   function setMenu(open) {
     menu.setAttribute("aria-expanded", String(open));

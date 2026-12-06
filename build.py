@@ -15,6 +15,7 @@ NAVIGATION = (
     ("publications", "Publications"),
     (PRESENTATIONS_SLUG, "Presentations"),
     (ARCHIVE_SLUG, "Archive"),
+    ("contact", "Contact"),
 )
 LAB = "3-Dimensional Stellarator and Tokamak Laboratory"
 

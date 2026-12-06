@@ -568,14 +568,16 @@ h3 { font-size: 1.45rem; }
   .tile-copy { min-height: 3.8rem; }
   .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 900px) {
-  .shell { width: calc(100% - 3.5rem); }
+@media (max-width: 1000px) {
   .header-row { min-height: 4.3rem; flex-wrap: wrap; gap: 0 1rem; padding-block: .7rem; }
   .header-row > .brand { flex: 1; min-width: 0; }
   .menu-toggle { display: inline-flex; flex: none; }
   .main-nav { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-top: .45rem; }
   .main-nav a { border-top: 1px solid #263644; padding: .6rem 0; }
   .main-nav a:first-child { margin-top: .55rem; }
+}
+@media (max-width: 900px) {
+  .shell { width: calc(100% - 3.5rem); }
   .hero::before {
     background: linear-gradient(180deg, #070c1445 0%, transparent 28%, #070c1430 46%, #070c14cd 72%, #070c14ef 100%);
   }
