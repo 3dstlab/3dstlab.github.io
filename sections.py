@@ -217,7 +217,7 @@ def professor_page():
     """
     awards = "".join(professor_award(award) for award in PROFESSOR["awards"])
     papers = "".join(
-        publication_card(number, paper, heading_level=3)
+        publication_card(number, paper, heading_level=3, highlighted_authors=(PROFESSOR["name"], "J.-K. Park"))
         for number, paper in enumerate(PROFESSOR["selected_publications"], start=1)
     )
     content = f"""
@@ -273,15 +273,16 @@ def professor_award(award):
     """
 
 
-def publication_card(number, publication, *, heading_level=2, highlighted_author=None):
+def publication_card(number, publication, *, heading_level=2, highlighted_authors=()):
     citation = publication.get("citation")
     if citation is None:
         citation = f"{publication['year']} · {publication['journal']}"
     authors = []
     for name in publication["authors"].split(", "):
-        if name.removeprefix("and ") == highlighted_author:
+        credit = name.removeprefix("and ")
+        if credit in highlighted_authors:
             conjunction = "and " if name.startswith("and ") else ""
-            authors.append(f"{conjunction}<strong>{escape(highlighted_author)}</strong>")
+            authors.append(f"{conjunction}<strong>{escape(credit)}</strong>")
         else:
             authors.append(escape(name))
     return f"""
@@ -434,7 +435,7 @@ def member_page(person, roster_section):
         else '<p class="member-profile-note">Education details pending.</p>'
     )
     papers = "".join(
-        publication_card(number, paper, heading_level=3, highlighted_author=author_credit)
+        publication_card(number, paper, heading_level=3, highlighted_authors=(author_credit,))
         for number, paper in enumerate(PUBLICATIONS, start=1)
         if (author_credit := paper.get("member_authors", {}).get(person["slug"]))
     )
