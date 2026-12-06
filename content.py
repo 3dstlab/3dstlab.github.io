@@ -494,6 +494,7 @@ PEOPLE_GROUPS = [
                 "slug": "sangwon-kim",
                 "interest": "RMP Coil Optimization for ELM Suppression",
                 "research_group": "3d-physics",
+                "email": "karimm1122@snu.ac.kr",
                 "photo": "sangwon_kim.webp",
             },
         ],
