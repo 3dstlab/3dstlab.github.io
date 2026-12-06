@@ -37,10 +37,9 @@ if (menu && nav) {
 
 const heroVideo = document.querySelector(".hero-video");
 const heroVideoSurface = document.querySelector(".hero-video-surface");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (heroVideo && heroVideoSurface) {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
   function syncVideoSurface() {
     heroVideoSurface.setAttribute("aria-label", heroVideo.paused ? "Play background video" : "Pause background video");
   }
@@ -66,6 +65,31 @@ if (heroVideo && heroVideoSurface) {
   if (!reducedMotion.matches && !navigator.connection?.saveData) {
     heroVideo.play().catch(syncVideoSurface);
   }
+}
+
+if (document.body.classList.contains("home-page") && !reducedMotion.matches &&
+    "IntersectionObserver" in window && typeof Element.prototype.animate === "function") {
+  const homeSections = document.querySelectorAll(".research-grid, .about-grid");
+  const enter = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (reducedMotion.matches || target.matches(":focus-within")) continue;
+      target.animate(
+        [{ opacity: 0.82, transform: "translateY(9px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 460, easing: "cubic-bezier(.22, 1, .36, 1)" },
+      );
+    }
+  }, { rootMargin: "0px 0px 16px" });
+
+  for (const section of homeSections) enter.observe(section);
+  reducedMotion.addEventListener("change", ({ matches }) => {
+    if (!matches) return;
+    enter.disconnect();
+    for (const section of homeSections) {
+      for (const animation of section.getAnimations()) animation.cancel();
+    }
+  });
 }
 
 const search = document.querySelector("[data-publication-search]");
