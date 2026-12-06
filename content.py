@@ -496,6 +496,7 @@ PEOPLE_GROUPS = [
                 "research_group": "3d-physics",
                 "email": "karimm1122@snu.ac.kr",
                 "photo": "sangwon_kim.webp",
+                "education": [("B.S. program in Nuclear Engineering", "Seoul National University", "Since 2024")],
             },
         ],
     },
