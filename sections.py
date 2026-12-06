@@ -306,7 +306,7 @@ def publications_page():
     return description, intro("Publications", "Research output", description) + body(content)
 
 
-def presentation_item(item, conference, lab_members, *, heading_level):
+def presentation_item(item, conference, lab_members, *, heading_level, author_links):
     start = date.fromisoformat(conference["start_date"])
     timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
     if end_date := conference.get("end_date"):
@@ -321,6 +321,8 @@ def presentation_item(item, conference, lab_members, *, heading_level):
     authors = []
     for name in item["authors"]:
         author = escape(name)
+        if href := author_links.get(name):
+            author = f'<a class="presentation-author-link" href="{escape(href)}">{author}</a>'
         if name in lab_members:
             author = f"<strong>{author}</strong>"
         authors.append(author)
@@ -345,15 +347,16 @@ def presentation_item(item, conference, lab_members, *, heading_level):
     """
 
 
-def presentation_archive(presentations, *, year_heading_level=2):
+def presentation_archive(presentations, *, year_heading_level=2, author_links=None):
     lab_members = {PROFESSOR["name"], *ADDITIONAL_PRESENTATION_MEMBERS}
     lab_members.update(person["name"].removeprefix("Dr. ") for person, _ in TEAM_PROFILES)
+    links = author_links or {}
     entries = [(PRESENTATION_CONFERENCES[item["conference"]], item) for item in presentations]
     entries.sort(key=lambda entry: entry[0]["start_date"], reverse=True)
     sections = []
     for year, items in groupby(entries, key=lambda entry: entry[0]["start_date"][:4]):
         records = "".join(
-            presentation_item(item, conference, lab_members, heading_level=year_heading_level + 1)
+            presentation_item(item, conference, lab_members, heading_level=year_heading_level + 1, author_links=links)
             for conference, item in items
         )
         sections.append(f"""
@@ -367,7 +370,13 @@ def presentation_archive(presentations, *, year_heading_level=2):
 
 def presentations_page():
     description = "Selected research presentations by the 3DST Laboratory at conferences and symposia."
-    return description, intro("Presentations", "Talks and posters", description) + body(presentation_archive(PRESENTATIONS))
+    author_links = {
+        person["name"].removeprefix("Dr. "): f"../{TEAM_SLUG}/{person['slug']}/"
+        for person, _ in TEAM_PROFILES
+    }
+    author_links[PROFESSOR["name"]] = "../professor/"
+    content = presentation_archive(PRESENTATIONS, author_links=author_links)
+    return description, intro("Presentations", "Talks and posters", description) + body(content)
 
 
 def member_page(person, roster_section):
