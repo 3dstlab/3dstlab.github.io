@@ -477,6 +477,7 @@ h3 { font-size: 1.45rem; }
 }
 .member-back { display: inline-block; margin-bottom: .85rem; color: var(--aqua); text-underline-offset: .2em; }
 .member-hero h1 { font-size: clamp(2rem, 6vw, 4.8rem); overflow-wrap: anywhere; }
+.member-degree { margin-top: .65rem; font-size: clamp(.9rem, 2vw, 1.05rem); }
 .member-portrait {
   width: 100%;
   height: auto;
@@ -528,43 +529,48 @@ h3 { font-size: 1.45rem; }
 .publication-item p, .news-item p { margin-top: .45rem; color: var(--muted); }
 .publication-byline strong { color: var(--ink); font-weight: 650; }
 .publication-meta, .news-date { color: var(--accent) !important; font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-.presentation-tabs {
-  display: inline-flex;
-  gap: .22rem;
-  margin-bottom: clamp(1.4rem, 3vw, 2rem);
-  padding: .22rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
+.presentation-index { display: grid; gap: .9rem; max-width: 65rem; }
+.presentation-year-disclosure { border: 1px solid var(--line); border-radius: .4rem; }
+.presentation-index details > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .85rem;
+  list-style: none;
+  cursor: pointer;
+}
+.presentation-index details > summary::-webkit-details-marker { display: none; }
+.presentation-index details > summary::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  margin-inline-end: .25rem;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.presentation-index details[open] > summary::after { transform: translateY(-.12rem) rotate(45deg); }
+.presentation-index details > summary:hover { color: var(--accent); }
+.presentation-index details > summary:focus-visible { outline-offset: -.2rem; }
+.presentation-disclosure-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; }
+.presentation-disclosure-heading > span { min-width: 0; overflow-wrap: anywhere; }
+.presentation-disclosure-count, .presentation-disclosure-location {
+  color: var(--muted);
+  font: 500 .85rem/1.35 var(--body-font);
+  letter-spacing: normal;
+}
+.presentation-year-disclosure > summary {
+  padding: .9rem clamp(.85rem, 2.5vw, 1.35rem);
+  border-radius: .35rem;
   background: var(--page);
 }
-.presentation-tabs button {
-  min-height: 2.5rem;
-  padding: .4rem .85rem;
-  border: 1px solid transparent;
-  border-radius: .25rem;
-  background: transparent;
-  color: var(--muted);
-  font-size: .94rem;
-  font-weight: 650;
-}
-.presentation-tabs button[aria-selected="true"] { border-color: #bdd8d3; background: #fff; color: var(--accent); }
-.presentation-tabs button:hover { color: var(--accent); }
-.presentation-conference-view { max-width: 65rem; }
-.presentation-conference-controls { display: grid; gap: .35rem; max-width: 42rem; margin-bottom: 1.25rem; }
-.presentation-conference-controls label { font-weight: 650; }
-.presentation-conference-controls select {
-  width: 100%;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: .52rem .65rem;
-  border: 1px solid #879b9e;
-  border-radius: .25rem;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  text-overflow: ellipsis;
-}
-.presentation-conference-count { color: var(--muted); font-size: .9rem; }
+.presentation-year-disclosure[open] > summary { border-bottom: 1px solid var(--line); border-radius: .35rem .35rem 0 0; }
+.presentation-year-disclosure > summary h2 { font-size: clamp(1.55rem, 3vw, 2rem); font-variant-numeric: tabular-nums; }
+.presentation-conference-list { padding: .2rem clamp(.85rem, 2.5vw, 1.35rem); }
+.presentation-conference-disclosure + .presentation-conference-disclosure { border-top: 1px solid var(--line); }
+.presentation-conference-disclosure > summary { padding: .85rem .1rem; }
+.presentation-conference-disclosure > summary h3 { font-size: clamp(1.03rem, 1.8vw, 1.32rem); }
+.presentation-conference-disclosure > .presentation-list > :last-child { border-bottom: 0; }
 .presentation-archive { display: grid; gap: clamp(2rem, 5vw, 3.75rem); max-width: 65rem; }
 .presentation-year {
   display: grid;

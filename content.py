@@ -465,16 +465,41 @@ PEOPLE_GROUPS = [
     },
 ]
 
-ALUMNI = [
+ALUMNI_GROUPS = [
     {
-        "name": "Taegeun Jeong",
-        "slug": "taegeun-jeong",
-        "role": "M.S., 2026 · Ph.D. student at the University of Wisconsin–Madison",
-        "interest": "M.S. thesis on a flexible stellarator with multiple optimized equilibria",
-        "photo": "taegeun_jeong.webp",
-        "current_institution": "University of Wisconsin–Madison",
-        "current_position": "Ph.D. student",
-        "thesis": "Design study of a flexible stellarator with multiple optimized equilibria",
+        "title": "M.S.",
+        "people": [
+            {
+                "name": "Taegeun Jeong",
+                "slug": "taegeun-jeong",
+                "role": "M.S., 2026 · Ph.D. student at the University of Wisconsin–Madison",
+                "interest": "M.S. thesis on a flexible stellarator with multiple optimized equilibria",
+                "photo": "taegeun_jeong.webp",
+                "current_institution": "University of Wisconsin–Madison",
+                "current_position": "Ph.D. student",
+                "thesis": "Design study of a flexible stellarator with multiple optimized equilibria",
+            },
+        ],
+    },
+    {
+        "title": "Undergrad",
+        "people": [
+            {
+                "name": "Sunjae Lee",
+                "slug": "sunjae-lee",
+                "degree_summary": "B.S., 2026 · Seoul National University, College of Liberal Studies",
+                "degree_note": "Double major in Physics and Computer Science",
+                "current_institution": "Columbia University",
+                "current_position": "Ph.D. student, Department of Applied Physics and Applied Mathematics (APAM)",
+            },
+            {
+                "name": "Junsang Hwang",
+                "slug": "junsang-hwang",
+                "degree_summary": "B.S. in Physics, 2025 · Seoul National University",
+                "current_institution": "Princeton University · Princeton Plasma Physics Laboratory (PPPL)",
+                "current_position": "Ph.D. student in Plasma Physics",
+            },
+        ],
     },
 ]
 
@@ -613,8 +638,6 @@ NEWS = [
         "summary": "The award was presented at the third International Fusion and Plasma Conference in Seoul, South Korea.",
     },
 ]
-
-ADDITIONAL_PRESENTATION_MEMBERS = {"Sunjae Lee", "Junsang Hwang"}
 
 PRESENTATION_CONFERENCES = {
     "aps-dpp-2026": {
@@ -1263,6 +1286,7 @@ PUBLICATIONS = [
         ),
         "member_authors": {
             "hong-sik-yun": "Hong-Sik Yun",
+            "sunjae-lee": "Sunjae Lee",
             "jaemyoung-lee": "Jae-Myoung Lee",
             "gwang-geun-seo": "Gwang-Geun Seo",
         },
@@ -1277,5 +1301,16 @@ PUBLICATIONS = [
         "year": "2025",
         "journal": "Physics of Plasmas",
         "source": "https://pubs.aip.org/aip/pop/article/32/9/094501/3363941/Investigation-of-resonant-layer-response-in",
+    },
+    {
+        "title": "Real-time organic scintillator neutron spectrum unfolding using a deep learning approach and data generated from TRIASSIC and MCNP",
+        "authors": (
+            "Beomkyu Kwon, Junsang Hwang, Jaehyo Kim, Ill-Hyuk Han, Soobin Lim, Rin Choi, "
+            "Mun Seong Cheon, Yong-Su Na, Jong-Kyu Park, and Geehyun Kim"
+        ),
+        "member_authors": {"junsang-hwang": "Junsang Hwang"},
+        "year": "2026",
+        "journal": "Nuclear Engineering and Technology",
+        "source": "https://doi.org/10.1016/j.net.2025.104035",
     },
 ]

@@ -1,11 +1,11 @@
 from datetime import date
 from html import escape
 from itertools import groupby
+from pathlib import Path
 from urllib.parse import quote
 
 from content import (
-    ADDITIONAL_PRESENTATION_MEMBERS,
-    ALUMNI,
+    ALUMNI_GROUPS,
     NEWS,
     PEOPLE_GROUPS,
     PRESENTATION_CONFERENCES,
@@ -20,8 +20,16 @@ ARCHIVE_SLUG = "archives"
 PRESENTATIONS_SLUG = "presentations"
 TEAM_SLUG = "team"
 TEAM_PROFILES = [
-    (person, "members") for group in PEOPLE_GROUPS for person in group["people"]
-] + [(person, "alumni") for person in ALUMNI]
+    (person, section)
+    for section, groups in (("members", PEOPLE_GROUPS), ("alumni", ALUMNI_GROUPS))
+    for group in groups
+    for person in group["people"]
+]
+ALUMNI_PHOTOS = {
+    path.stem.casefold().replace("_", "-").replace(" ", "-"): f"alumni/{path.name}"
+    for path in sorted((Path(__file__).parent / "docs/assets/portraits/alumni").glob("*"))
+    if path.is_file() and path.suffix.lower() in {".avif", ".jpeg", ".jpg", ".png", ".webp"}
+}
 
 
 def intro(title, eyebrow, description, *, portrait="", details=""):
@@ -136,25 +144,29 @@ def professor_portrait():
     )
 
 
-def people_grid(people, name_level):
+def portrait_filename(person):
+    return person.get("photo") or ALUMNI_PHOTOS.get(person["slug"])
+
+
+def people_grid(people):
     cards = []
     for person in people:
         name = escape(person["name"])
         slug = escape(person["slug"])
-        role = person.get("role")
-        interest = person.get("interest")
-        photo = quote(person.get("photo") or "placeholder.webp", safe="")
+        role = person.get("role") or person.get("degree_summary")
+        detail = person.get("interest") or person.get("current_institution")
+        photo = quote(portrait_filename(person) or "placeholder.webp")
         role_text = f'<p class="person-role">{escape(role)}</p>' if role else ""
-        interest_text = f'<p class="person-interest">{escape(interest)}</p>' if interest else ""
+        detail_text = f'<p class="person-interest">{escape(detail)}</p>' if detail else ""
         cards.append(f"""
         <li class="person">
           <a class="person-link" href="./{slug}/" aria-labelledby="person-{slug}">
             <img class="person-photo" src="../assets/portraits/{photo}" width="540" height="405"
                  alt="" loading="lazy" decoding="async">
             <div class="person-copy">
-              <h{name_level} id="person-{slug}">{name}</h{name_level}>
+              <h4 id="person-{slug}">{name}</h4>
               {role_text}
-              {interest_text}
+              {detail_text}
             </div>
             <span class="person-arrow" aria-hidden="true">→</span>
           </a>
@@ -163,22 +175,25 @@ def people_grid(people, name_level):
     return '<ul class="people-grid">' + "".join(cards) + "</ul>"
 
 
+def people_groups(groups):
+    return "".join(
+        f"""
+        <div class="people-group">
+          <h3>{escape(group['title'])}</h3>
+          {people_grid(group['people'])}
+        </div>
+        """
+        for group in groups
+    )
+
+
 def team_page():
     description = "Meet the researchers advancing three-dimensional plasma physics at 3DST."
     anchors = [("members", "Members"), ("alumni", "Alumni")]
     photo_note = (
         '<p class="roster-note">A sample image marks profiles without a photo.</p>'
-        if any(not person.get("photo") for person, _ in TEAM_PROFILES)
+        if any(not portrait_filename(person) for person, _ in TEAM_PROFILES)
         else ""
-    )
-    groups = "".join(
-        f"""
-        <div class="people-group">
-          <h3>{escape(group['title'])}</h3>
-          {people_grid(group['people'], 4)}
-        </div>
-        """
-        for group in PEOPLE_GROUPS
     )
     content = f"""
     <div class="section-stack">
@@ -186,11 +201,11 @@ def team_page():
         {anchor_nav('Roster sections', anchors)}
         <h2 id="members-title">Members</h2>
         {photo_note}
-        {groups}
+        {people_groups(PEOPLE_GROUPS)}
       </section>
       <section class="page-section" id="alumni" aria-labelledby="alumni-title">
         <h2 id="alumni-title">Alumni</h2>
-        {people_grid(ALUMNI, 3)}
+        {people_groups(ALUMNI_GROUPS)}
       </section>
     </div>
     """
@@ -342,7 +357,7 @@ def presentation_item(item, conference, highlighted_authors, *, heading_level, a
         byline += f" {escape(note)}"
 
     return f"""
-    <li class="presentation-item" data-presentation-conference="{escape(item['conference'])}">
+    <li class="presentation-item">
       <p class="presentation-meta">
         <span class="presentation-date">{timing}</span>
         <span class="presentation-formats">{badges}</span>
@@ -359,7 +374,7 @@ def presentation_item(item, conference, highlighted_authors, *, heading_level, a
 def presentation_archive(presentations, *, author_links=None, profile_author=None):
     links = author_links or {}
     is_profile = profile_author is not None
-    highlighted_authors = {profile_author} if is_profile else {*links, *ADDITIONAL_PRESENTATION_MEMBERS}
+    highlighted_authors = {profile_author} if is_profile else set(links)
     year_heading_level = 3 if is_profile else 2
     entries = [(PRESENTATION_CONFERENCES[item["conference"]], item) for item in presentations]
     entries.sort(key=lambda entry: entry[0]["start_date"], reverse=True)
@@ -388,43 +403,66 @@ def presentations_page():
         for person, _ in TEAM_PROFILES
     }
     author_links[PROFESSOR["name"]] = "../professor/"
-    used_conferences = {item["conference"] for item in PRESENTATIONS}
-    conferences = sorted(
-        ((key, conference) for key, conference in PRESENTATION_CONFERENCES.items() if key in used_conferences),
+    highlighted_authors = set(author_links)
+    talks_by_conference = {}
+    for item in PRESENTATIONS:
+        talks_by_conference.setdefault(item["conference"], []).append(item)
+
+    ordered_conferences = sorted(
+        ((key, PRESENTATION_CONFERENCES[key]) for key in talks_by_conference),
         key=lambda entry: entry[1]["start_date"], reverse=True,
     )
-    options = "\n".join(
-        f'<option value="{escape(key)}">{conference["start_date"][:4]} · {escape(conference["name"])}</option>'
-        for key, conference in conferences
-    )
-    content = f"""
-    <div class="presentation-browser" data-presentation-browser>
-      <div class="presentation-tabs" role="tablist" aria-label="Presentation view" data-presentation-tabs hidden>
-        <button type="button" role="tab" id="presentation-tab-year" aria-controls="presentation-by-year" aria-selected="true">By year</button>
-        <button type="button" role="tab" id="presentation-tab-conference" aria-controls="presentation-by-conference" aria-selected="false" tabindex="-1">By conference</button>
-      </div>
-      <div id="presentation-by-year" role="tabpanel" aria-labelledby="presentation-tab-year" tabindex="0">
-        {presentation_archive(PRESENTATIONS, author_links=author_links)}
-      </div>
-      <div class="presentation-conference-view" id="presentation-by-conference" role="tabpanel" aria-labelledby="presentation-tab-conference" tabindex="0" hidden>
-        <div class="presentation-conference-controls">
-          <label for="presentation-conference-select">Conference</label>
-          <select id="presentation-conference-select" data-presentation-conference-select>{options}</select>
-          <p class="presentation-conference-count" role="status" data-presentation-conference-count></p>
-        </div>
-        <ul class="presentation-list" data-presentation-conference-results></ul>
-      </div>
-    </div>
-    """
+    years = []
+    for year, entries in groupby(ordered_conferences, key=lambda entry: entry[1]["start_date"][:4]):
+        conferences = []
+        for key, conference in entries:
+            talks = talks_by_conference[key]
+            records = "".join(
+                presentation_item(
+                    item, conference, highlighted_authors,
+                    heading_level=4, author_links=author_links, highlight_group=True,
+                )
+                for item in talks
+            )
+            presentation_count = f"{len(talks)} {'presentation' if len(talks) == 1 else 'presentations'}"
+            conferences.append(f"""
+            <details class="presentation-conference-disclosure">
+              <summary>
+                <h3 class="presentation-disclosure-heading">
+                  <span>{escape(conference['name'])} <span class="presentation-disclosure-location">·&nbsp;{escape(conference['location'])}</span></span>
+                  <span class="presentation-disclosure-count">{presentation_count}</span>
+                </h3>
+              </summary>
+              <ul class="presentation-list">{records}</ul>
+            </details>
+            """)
+
+        conference_count = f"{len(conferences)} {'conference' if len(conferences) == 1 else 'conferences'}"
+        years.append(f"""
+        <details class="presentation-year-disclosure" id="presentations-{year}">
+          <summary>
+            <h2 class="presentation-disclosure-heading">
+              <span>{year}</span>
+              <span class="presentation-disclosure-count">{conference_count}</span>
+            </h2>
+          </summary>
+          <div class="presentation-conference-list">{"".join(conferences)}</div>
+        </details>
+        """)
+
+    content = f'<div class="presentation-index">{"".join(years)}</div>'
     return description, intro("Presentations", "Talks and posters", description) + body(content)
 
 
 def member_page(person, roster_section):
     name = person["name"]
     author = name.removeprefix("Dr. ")
-    photo = quote(person.get("photo") or "placeholder.webp", safe="")
+    photo = quote(portrait_filename(person) or "placeholder.webp")
+    degree_summary = ""
     if roster_section == "alumni":
-        description = f"Current institution, thesis, research publications, and conference presentations for {name}, a 3DST graduate."
+        thesis = person.get("thesis")
+        thesis_subject = "thesis, " if thesis else ""
+        description = f"Current institution, {thesis_subject}research publications, and conference presentations for {name}, a 3DST graduate."
         publications_heading, presentations_heading = "Research Publications", "Conference Presentations"
         institution = escape(person["current_institution"])
         if position := person.get("current_position"):
@@ -432,11 +470,18 @@ def member_page(person, roster_section):
         profile_details = f"""<section class="page-section" aria-labelledby="alumni-institution">
           <h2 id="alumni-institution">Current Institution</h2>
           <p class="member-profile-note">{institution}</p>
-        </section>
+        </section>"""
+        if thesis:
+            profile_details += f"""
         <section class="page-section" aria-labelledby="alumni-thesis">
           <h2 id="alumni-thesis">Thesis</h2>
-          <p class="member-profile-note">{escape(person['thesis'])}</p>
+          <p class="member-profile-note">{escape(thesis)}</p>
         </section>"""
+        if degree := person.get("degree_summary"):
+            degree_summary = escape(degree)
+            if note := person.get("degree_note"):
+                degree_summary += f"<br>{escape(note)}"
+            degree_summary = f'\n          <p class="lede member-degree">{degree_summary}</p>'
     else:
         description = f"Research interests, education, publications, and presentations for {name} at the 3DST Laboratory."
         publications_heading, presentations_heading = "Publications", "Presentations"
@@ -477,7 +522,7 @@ def member_page(person, roster_section):
       <div class="shell member-intro">
         <div>
           <a class="member-back" href="../#{roster_section}">← Team</a>
-          <h1>{escape(name)}</h1>
+          <h1>{escape(name)}</h1>{degree_summary}
         </div>
         <img class="member-portrait" src="../../assets/portraits/{photo}" width="540" height="405"
              alt="" decoding="async">
