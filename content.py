@@ -385,6 +385,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Kim Sangwon",
                 "interest": "RMP Coil Optimization for ELM Suppression",
+                "photo": "sangwon_kim.webp",
             },
         ],
     },
