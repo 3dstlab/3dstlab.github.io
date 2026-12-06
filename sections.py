@@ -1,11 +1,13 @@
 from datetime import date
 from html import escape
+from itertools import groupby
 from urllib.parse import quote
 
-from content import ALUMNI, NEWS, PEOPLE_GROUPS, PROFESSOR, PUBLICATIONS, RESEARCH
+from content import ALUMNI, NEWS, PEOPLE_GROUPS, PRESENTATIONS, PROFESSOR, PUBLICATIONS, RESEARCH
 
 
 ARCHIVE_SLUG = "archives"
+PRESENTATIONS_SLUG = "presentations"
 TEAM_SLUG = "team"
 
 
@@ -288,6 +290,49 @@ def publications_page():
     return description, intro("Publications", "Research output", description) + body(content)
 
 
+def presentation_item(item):
+    start = date.fromisoformat(item["date"])
+    timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
+    if end_date := item.get("end_date"):
+        end = date.fromisoformat(end_date)
+        first_day = f"{start.day}" if start.month == end.month else f"{start.day} {start:%b}"
+        timing = (
+            f'<time datetime="{start.isoformat()}">{first_day}</time>–'
+            f'<time datetime="{end.isoformat()}">{end.day} {end:%b}</time> (conference dates)'
+        )
+    links = []
+    if source := item.get("source"):
+        label, url = source
+        links.append(f'<a class="text-link" href="{escape(url)}">{escape(label)}</a>')
+    if archive_date := item.get("archive_date"):
+        links.append(f'<a class="text-link" href="../{ARCHIVE_SLUG}/#news-{escape(archive_date)}">Archive photos</a>')
+    resources = f'<div class="presentation-links">{"".join(links)}</div>' if links else ""
+    return f"""
+    <li class="presentation-item">
+      <p class="presentation-meta">{timing} · {escape(item['format'])}</p>
+      <h3>{escape(item['title'])}</h3>
+      <p class="presentation-context"><strong>{escape(item['presenter'])}</strong> · {escape(item['event'])}</p>
+      {resources}
+    </li>
+    """
+
+
+def presentations_page():
+    description = "Selected research presentations by the 3DST Laboratory at conferences and symposia."
+    entries = sorted(PRESENTATIONS, key=lambda item: item["date"], reverse=True)
+    sections = []
+    for year, items in groupby(entries, key=lambda item: item["date"][:4]):
+        records = "".join(presentation_item(item) for item in items)
+        sections.append(f"""
+        <section class="presentation-year" aria-labelledby="presentations-{year}">
+          <h2 id="presentations-{year}">{year}</h2>
+          <ul class="presentation-list">{records}</ul>
+        </section>
+        """)
+    content = f'<div class="presentation-archive">{"".join(sections)}</div>'
+    return description, intro("Presentations", "Talks and posters", description) + body(content)
+
+
 def news_gallery(gallery):
     photos = []
     for filename, alt, width, height in gallery["photos"]:
@@ -385,6 +430,7 @@ SECTIONS = [
     (TEAM_SLUG, "Team", *team_page()),
     ("professor", "Professor Jong-Kyu Park", *professor_page()),
     ("publications", "Publications", *publications_page()),
+    (PRESENTATIONS_SLUG, "Presentations", *presentations_page()),
     (ARCHIVE_SLUG, "Archive", *news_page()),
     ("contact", "Contact", *contact_page()),
 ]

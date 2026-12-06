@@ -3,7 +3,7 @@ from html import escape
 from pathlib import Path
 
 from content import NEWS, PUBLICATIONS, RESEARCH
-from sections import ARCHIVE_SLUG, SECTIONS, TEAM_SLUG
+from sections import ARCHIVE_SLUG, PRESENTATIONS_SLUG, SECTIONS, TEAM_SLUG
 
 
 ROOT = Path(__file__).resolve().parent
@@ -13,8 +13,8 @@ NAVIGATION = (
     ("professor", "Professor"),
     (TEAM_SLUG, "Team"),
     ("publications", "Publications"),
+    (PRESENTATIONS_SLUG, "Presentations"),
     (ARCHIVE_SLUG, "Archive"),
-    ("contact", "Contact"),
 )
 LAB = "3-Dimensional Stellarator and Tokamak Laboratory"
 
@@ -25,8 +25,7 @@ def header(prefix, page):
         current = ' aria-current="page"' if page == slug else ""
         if page.startswith(f"{slug}/"):
             current = ' aria-current="location"'
-        style = ' class="nav-contact"' if slug == "contact" else ""
-        links.append(f'<a href="{prefix}{slug}/"{style}{current}>{label}</a>')
+        links.append(f'<a href="{prefix}{slug}/"{current}>{label}</a>')
 
     return f"""
     <a class="skip-link" href="#main-content">Skip to content</a>

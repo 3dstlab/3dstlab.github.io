@@ -531,6 +531,67 @@ NEWS = [
     },
 ]
 
+PRESENTATIONS = [
+    {
+        "date": "2026-10-15",
+        "title": "Generalization of Greene’s Local Ballooning Perturbation Theory to Arbitrary Straight-Field-Line Coordinates",
+        "presenter": "Jaemyoung Lee",
+        "event": "AAPPS-DPP 2026, Busan, South Korea",
+        "format": "Poster MF1P-10",
+        "source": ("Abstract (PDF)", "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5560.pdf"),
+        "archive_date": "2026-10-16",
+    },
+    {
+        "date": "2026-10-15",
+        "title": (
+            "Integrated Data Platform for the University-Scale Tokamak VEST: Coupling Experiments, "
+            "Modeling, and Data Science with IMAS ontology"
+        ),
+        "presenter": "Hong-Sik Yun",
+        "event": "AAPPS-DPP 2026, Busan, South Korea",
+        "format": "Poster MF1P-20",
+        "source": ("Abstract (PDF)", "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5579.pdf"),
+        "archive_date": "2026-10-16",
+    },
+    {
+        "date": "2026-10-15",
+        "title": "Intrinsic Error Field Diagnosis in KSTAR via Cross-Geometry Compass Scans and Rotating-RMP Validation",
+        "presenter": "Gwang-Geun Seo",
+        "event": "AAPPS-DPP 2026, Busan, South Korea",
+        "format": "Poster MF3P-20",
+        "source": ("Abstract (PDF)", "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5491.pdf"),
+        "archive_date": "2026-10-16",
+    },
+    {
+        "date": "2026-09-29",
+        "title": "Runaway electrons during tokamak startup",
+        "presenter": "Yeongsun Lee",
+        "event": "Sang Hee Hong Early-Career Research Award Symposium, Seoul, South Korea",
+        "format": "Symposium talk",
+        "source": ("Symposium program", "https://nucleng.snu.ac.kr/community/notice?md=v&bbsidx=24022"),
+        "archive_date": "2026-09-29",
+    },
+    {
+        "date": "2025-07-03",
+        "title": "Development of an Integrated Data Analysis Platform for the VEST Tokamak",
+        "presenter": "Hong-Sik Yun",
+        "event": "14th ITER International School, Aix-en-Provence, France",
+        "format": "Poster",
+        "source": ("ITER event report", "https://www.iter.org/node/20687/integrated-modelling-magnetic-fusion-plasmas"),
+        "archive_date": "2025-07-04",
+    },
+    {
+        "date": "2025-06-09",
+        "end_date": "2025-06-13",
+        "title": "Global Neoclassical Transport Analysis in Various Stellarator Configurations Using FORTEC-3D",
+        "presenter": "Seungho Lee",
+        "event": "4th International Fusion and Plasma Conference, Daejeon, South Korea",
+        "format": "Poster ThP-025",
+        "source": ("Conference announcement", "https://jobs.iterkorea.org/board.es?act=view&bid=0026&list_no=14161&mid=a20402000000"),
+        "archive_date": "2025-06-13",
+    },
+]
+
 PUBLICATIONS = [
     {
         "title": "Revised error field assessment in KSTAR with profile diagnostics of resonant field penetration",
