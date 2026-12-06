@@ -3,7 +3,16 @@ from html import escape
 from itertools import groupby
 from urllib.parse import quote
 
-from content import ALUMNI, NEWS, PEOPLE_GROUPS, PRESENTATIONS, PROFESSOR, PUBLICATIONS, RESEARCH
+from content import (
+    ADDITIONAL_PRESENTATION_MEMBERS,
+    ALUMNI,
+    NEWS,
+    PEOPLE_GROUPS,
+    PRESENTATIONS,
+    PROFESSOR,
+    PUBLICATIONS,
+    RESEARCH,
+)
 
 
 ARCHIVE_SLUG = "archives"
@@ -290,39 +299,52 @@ def publications_page():
     return description, intro("Publications", "Research output", description) + body(content)
 
 
-def presentation_item(item):
-    start = date.fromisoformat(item["date"])
-    timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
-    if end_date := item.get("end_date"):
-        end = date.fromisoformat(end_date)
-        first_day = f"{start.day}" if start.month == end.month else f"{start.day} {start:%b}"
-        timing = (
-            f'<time datetime="{start.isoformat()}">{first_day}</time>–'
-            f'<time datetime="{end.isoformat()}">{end.day} {end:%b}</time> (conference dates)'
-        )
-    links = []
-    if source := item.get("source"):
-        label, url = source
-        links.append(f'<a class="text-link" href="{escape(url)}">{escape(label)}</a>')
-    if archive_date := item.get("archive_date"):
-        links.append(f'<a class="text-link" href="../{ARCHIVE_SLUG}/#news-{escape(archive_date)}">Archive photos</a>')
-    resources = f'<div class="presentation-links">{"".join(links)}</div>' if links else ""
+def presentation_item(item, lab_members):
+    metadata = []
+    if len(item["date"]) > 4:
+        start = date.fromisoformat(item["date"])
+        timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
+        if end_date := item.get("end_date"):
+            end = date.fromisoformat(end_date)
+            first_day = f"{start.day}" if start.month == end.month else f"{start.day} {start:%b}"
+            timing = (
+                f'<time datetime="{start.isoformat()}">{first_day}</time>–'
+                f'<time datetime="{end.isoformat()}">{end.day} {end:%b}</time> (conference dates)'
+            )
+        metadata.append(timing)
+    metadata.append(escape(item["format"]))
+
+    authors = []
+    for name, marker in item["authors"]:
+        author = escape(name)
+        if name in lab_members:
+            author = f"<strong>{author}</strong>"
+        if marker:
+            author += f"<sup>{escape(marker)}</sup>"
+        authors.append(author)
+    byline = ", ".join(authors)
+    if note := item.get("author_note"):
+        byline += f" {escape(note)}"
+
     return f"""
     <li class="presentation-item">
-      <p class="presentation-meta">{timing} · {escape(item['format'])}</p>
+      <p class="presentation-meta">{' · '.join(metadata)}</p>
       <h3>{escape(item['title'])}</h3>
-      <p class="presentation-context"><strong>{escape(item['presenter'])}</strong> · {escape(item['event'])}</p>
-      {resources}
+      <p class="presentation-context">{byline}</p>
+      <p class="presentation-event">{escape(item['event'])}</p>
     </li>
     """
 
 
 def presentations_page():
     description = "Selected research presentations by the 3DST Laboratory at conferences and symposia."
+    lab_members = {PROFESSOR["name"], *ADDITIONAL_PRESENTATION_MEMBERS}
+    lab_members.update(person["name"].removeprefix("Dr. ") for group in PEOPLE_GROUPS for person in group["people"])
+    lab_members.update(person["name"] for person in ALUMNI)
     entries = sorted(PRESENTATIONS, key=lambda item: item["date"], reverse=True)
     sections = []
     for year, items in groupby(entries, key=lambda item: item["date"][:4]):
-        records = "".join(presentation_item(item) for item in items)
+        records = "".join(presentation_item(item, lab_members) for item in items)
         sections.append(f"""
         <section class="presentation-year" aria-labelledby="presentations-{year}">
           <h2 id="presentations-{year}">{year}</h2>

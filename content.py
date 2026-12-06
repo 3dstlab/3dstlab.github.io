@@ -536,15 +536,15 @@ NEWS = [
     },
 ]
 
+ADDITIONAL_PRESENTATION_MEMBERS = {"Sunjae Lee", "Junsang Hwang"}
+
 PRESENTATIONS = [
     {
         "date": "2026-10-15",
         "title": "Generalization of Greene’s Local Ballooning Perturbation Theory to Arbitrary Straight-Field-Line Coordinates",
-        "presenter": "Jaemyoung Lee",
+        "authors": [("Jaemyoung Lee", "")],
         "event": "AAPPS-DPP 2026, Busan, South Korea",
         "format": "Poster MF1P-10",
-        "source": ("Abstract (PDF)", "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5560.pdf"),
-        "archive_date": "2026-10-16",
     },
     {
         "date": "2026-10-15",
@@ -552,48 +552,100 @@ PRESENTATIONS = [
             "Integrated Data Platform for the University-Scale Tokamak VEST: Coupling Experiments, "
             "Modeling, and Data Science with IMAS ontology"
         ),
-        "presenter": "Hong-Sik Yun",
+        "authors": [("Hong-Sik Yun", "")],
         "event": "AAPPS-DPP 2026, Busan, South Korea",
         "format": "Poster MF1P-20",
-        "source": ("Abstract (PDF)", "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5579.pdf"),
-        "archive_date": "2026-10-16",
     },
     {
         "date": "2026-10-15",
         "title": "Intrinsic Error Field Diagnosis in KSTAR via Cross-Geometry Compass Scans and Rotating-RMP Validation",
-        "presenter": "Gwang-Geun Seo",
+        "authors": [("Gwang-Geun Seo", "")],
         "event": "AAPPS-DPP 2026, Busan, South Korea",
         "format": "Poster MF3P-20",
-        "source": ("Abstract (PDF)", "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5491.pdf"),
-        "archive_date": "2026-10-16",
     },
     {
         "date": "2026-09-29",
         "title": "Runaway electrons during tokamak startup",
-        "presenter": "Yeongsun Lee",
+        "authors": [("Yeongsun Lee", "")],
         "event": "Sang Hee Hong Early-Career Research Award Symposium, Seoul, South Korea",
         "format": "Symposium talk",
-        "source": ("Symposium program", "https://nucleng.snu.ac.kr/community/notice?md=v&bbsidx=24022"),
-        "archive_date": "2026-09-29",
     },
     {
         "date": "2025-07-03",
         "title": "Development of an Integrated Data Analysis Platform for the VEST Tokamak",
-        "presenter": "Hong-Sik Yun",
+        "authors": [("Hong-Sik Yun", "")],
         "event": "14th ITER International School, Aix-en-Provence, France",
         "format": "Poster",
-        "source": ("ITER event report", "https://www.iter.org/node/20687/integrated-modelling-magnetic-fusion-plasmas"),
-        "archive_date": "2025-07-04",
     },
     {
         "date": "2025-06-09",
         "end_date": "2025-06-13",
         "title": "Global Neoclassical Transport Analysis in Various Stellarator Configurations Using FORTEC-3D",
-        "presenter": "Seungho Lee",
+        "authors": [("Seungho Lee", "")],
         "event": "4th International Fusion and Plasma Conference, Daejeon, South Korea",
         "format": "Poster ThP-025",
-        "source": ("Conference announcement", "https://jobs.iterkorea.org/board.es?act=view&bid=0026&list_no=14161&mid=a20402000000"),
-        "archive_date": "2025-06-13",
+    },
+    {
+        "date": "2025",
+        "title": "Stellarator Coil Optimization through Automated Hyperparameter Tuning",
+        "authors": [("Jonghyeon Ko", "1"), ("Taegeun Jeong", "1"), ("Jong-Kyu Park", "1")],
+        "event": "KPS Spring Meeting",
+        "format": "Poster",
+    },
+    {
+        "date": "2025",
+        "title": (
+            "Understanding of Magnetic Island Formation due to Resonant Magnetic Perturbations "
+            "with Nonlinear MHD Simulation"
+        ),
+        "authors": [
+            ("Seahyun Jo", "1"),
+            ("Andreas Kleiner", "2"),
+            ("Sungjun Han", "1"),
+            ("Gunyoung Park", "3"),
+            ("Jong-Kyu Park", "1*"),
+        ],
+        "event": "KPS Spring Meeting",
+        "format": "Poster",
+    },
+    {
+        "date": "2025",
+        "title": "Development of an Integrated Data Analysis Platform for VEST (Versatile Experiment Spherical Torus) Tokamak",
+        "authors": [
+            ("Sunjae Lee", "1"),
+            ("Hong-Sik Yun", "2"),
+            ("TERZOLO Laurent", "3"),
+            ("Gunwoo NAM", "2"),
+            ("Gwang-Geun Seo", "2"),
+            ("Jaemyoung Lee", "2"),
+            ("Jong-Kyu Park", "2*"),
+        ],
+        "event": "KPS Spring Meeting",
+        "format": "Poster",
+    },
+    {
+        "date": "2025",
+        "title": "Leveraging Quasi-symmetry between Tokamaks and Stellarators",
+        "authors": [("Jong-Kyu Park", "")],
+        "author_note": "on behalf of 3DST group in SNU and KSTAR",
+        "event": "KPS Spring Meeting",
+        "format": "Oral talk",
+    },
+    {
+        "date": "2024",
+        "title": "Optimizing Multiple Quasi-Symmetries in a Single Stellarator Device",
+        "authors": [
+            ("Taegeun Jeong", "1"),
+            ("Junyoung Jang", "1"),
+            ("Jaebeom Cho", "1"),
+            ("D. Panici", "2"),
+            ("Rahul Gaur", "2"),
+            ("R. Conlin", "3"),
+            ("Caoxiang Zhu", "4"),
+            ("Jong-Kyu Park", "1"),
+        ],
+        "event": "24th International Stellarator Heliotron Workshop",
+        "format": "Poster",
     },
 ]
 

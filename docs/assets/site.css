@@ -506,7 +506,7 @@ h3 { font-size: 1.45rem; }
 .presentation-meta { color: var(--accent); font-size: .9rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .presentation-context { margin-top: .4rem; color: var(--muted); }
 .presentation-context strong { color: var(--ink); font-weight: 650; }
-.presentation-links { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: .55rem; font-size: .92rem; }
+.presentation-event { margin-top: .25rem; color: var(--muted); font-size: .92rem; }
 .news-item { display: grid; grid-template-columns: 8rem 1fr; gap: .25rem 1rem; align-items: baseline; }
 .news-disclosure > summary { display: block; cursor: pointer; }
 .news-disclosure > summary::-webkit-details-marker { display: none; }
