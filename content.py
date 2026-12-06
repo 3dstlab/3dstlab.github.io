@@ -284,8 +284,13 @@ PEOPLE_GROUPS = [
         "people": [
             {
                 "name": "Dr. Yeongsun Lee",
+                "slug": "yeongsun-lee",
                 "interest": "Runaway electrons and resonant layer response",
                 "photo": "yeongsun_lee.webp",
+                "education": [
+                    ("Ph.D. in Nuclear Engineering", "Seoul National University", "2025"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2020"),
+                ],
             },
         ],
     },
@@ -294,38 +299,73 @@ PEOPLE_GROUPS = [
         "people": [
             {
                 "name": "Hong-Sik Yun",
+                "slug": "hong-sik-yun",
                 "interest": "3D MHD, IMAS, and spherical tokamaks",
                 "photo": "hongsik_yun.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2023"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2023"),
+                ],
             },
             {
                 "name": "Seahyun Jo",
+                "slug": "seahyun-jo",
                 "interest": "MHD and computational physics",
                 "photo": "seahyun_jo.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2025"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2025"),
+                ],
             },
             {
                 "name": "Sungjun Han",
+                "slug": "sungjun-han",
                 "interest": "Transport in KSTAR with 3D field perturbations",
                 "photo": "sungjun_han.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2025"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2025"),
+                ],
             },
             {
                 "name": "Jaebeom Cho",
+                "slug": "jaebeom-cho",
                 "interest": "Tokamak equilibrium and reactor design",
                 "photo": "jaebeom_cho.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2025"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2025"),
+                ],
             },
             {
                 "name": "Junyoung Jang",
+                "slug": "junyoung-jang",
                 "interest": "3D plasma instabilities",
                 "photo": "junyoung_jang.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2025"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2025"),
+                ],
             },
             {
                 "name": "Seungho Lee",
+                "slug": "seungho-lee",
                 "interest": "Stellarator neoclassical transport",
                 "photo": "seungho_lee.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2025"),
+                    ("B.S. in Mechanical Engineering", "Seoul National University", "2025"),
+                ],
             },
             {
                 "name": "Jaemyoung Lee",
+                "slug": "jaemyoung-lee",
                 "interest": "Resistive instabilities",
                 "photo": "jaymyoung_lee.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2025"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2025"),
+                ],
             },
         ],
     },
@@ -334,43 +374,74 @@ PEOPLE_GROUPS = [
         "people": [
             {
                 "name": "Gwang-Geun Seo",
+                "slug": "gwang-geun-seo",
                 "interest": "3D MHD, error field correction, and commercial fusion",
                 "photo": "gwanggeun_seo.webp",
+                "education": [
+                    ("M.S. program in Nuclear Engineering", "Seoul National University", "Since 2025"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2025"),
+                ],
             },
             {
                 "name": "Hyun-Su Kim",
+                "slug": "hyun-su-kim",
                 "interest": "Vertical displacement and runaway current during disruptions",
                 "photo": "hyunsu_kim.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2026"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2026"),
+                ],
             },
             {
                 "name": "Jungbien Moon",
+                "slug": "jungbien-moon",
                 "interest": "Plasma guiding-center simulation",
                 "photo": "jungbien_moon.webp",
+                "education": [
+                    ("M.S. program in Nuclear Engineering", "Seoul National University", "Since 2026"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2026"),
+                ],
             },
             {
                 "name": "Tchanou Park",
+                "slug": "tchanou-park",
                 "interest": "3D beam tracing and wave–particle interactions",
                 "photo": "tchanou_park.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2026"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2026"),
+                ],
             },
             {
                 "name": "Jonghyeon Ko",
+                "slug": "jonghyeon-ko",
                 "interest": "Flexible stellarator configurations and coil design",
                 "photo": "jonghyeon_ko.webp",
+                "education": [
+                    ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2026"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "2026"),
+                ],
             },
             {
                 "name": "Gwangmin Koh",
+                "slug": "gwangmin-koh",
                 "interest": "Stellarator–tokamak hybrids and coil optimization",
                 "photo": "gwangmin_koh.webp",
+                "education": [("B.S. studies in Nuclear Engineering", "Seoul National University", "Started 2023")],
             },
             {
                 "name": "Jaehyun Kwak",
+                "slug": "jaehyun-kwak",
                 "interest": "Tearing mode instabilities",
                 "photo": "jaehyun_kwag.webp",
+                "education": [("B.S. studies in Physics", "Seoul National University", "Started 2021")],
             },
             {
                 "name": "Dokyung Kim",
+                "slug": "dokyung-kim",
                 "interest": "MHD and computational physics",
                 "photo": "dokyung_kim.webp",
+                "education": [("B.S. studies in Physics", "Ulsan National Institute of Science and Technology", "Started 2023")],
             },
         ],
     },
@@ -379,11 +450,14 @@ PEOPLE_GROUPS = [
         "people": [
             {
                 "name": "Yeram Kwon",
+                "slug": "yeram-kwon",
                 "interest": "Computational plasma physics and stellarator optimization",
                 "photo": "yeram_kwon.webp",
+                "education": [("B.S. program in Nuclear Engineering", "Seoul National University", "Since 2024")],
             },
             {
                 "name": "Sangwon Kim",
+                "slug": "sangwon-kim",
                 "interest": "RMP Coil Optimization for ELM Suppression",
                 "photo": "sangwon_kim.webp",
             },
@@ -394,9 +468,14 @@ PEOPLE_GROUPS = [
 ALUMNI = [
     {
         "name": "Taegeun Jeong",
+        "slug": "taegeun-jeong",
         "role": "M.S., 2026 · Ph.D. student at the University of Wisconsin–Madison",
         "interest": "M.S. thesis on a flexible stellarator with multiple optimized equilibria",
         "photo": "taegeun_jeong.webp",
+        "education": [
+            ("Ph.D. program", "University of Wisconsin–Madison", ""),
+            ("Integrated B.S.–M.S. in Nuclear Engineering", "Seoul National University", "2026"),
+        ],
     },
 ]
 
@@ -1129,6 +1208,7 @@ PUBLICATIONS = [
     {
         "title": "Revised error field assessment in KSTAR with profile diagnostics of resonant field penetration",
         "authors": "Gwang-Geun Seo, Seongjun Han, J. Kim, Yeongsun Lee, S. M. Yang, J. W. Juhn, and Jong-Kyu Park",
+        "member_slugs": ["gwang-geun-seo", "sungjun-han", "yeongsun-lee"],
         "year": "2026",
         "journal": "Nuclear Fusion",
         "source": "https://doi.org/10.1088/1741-4326/aeac69",
@@ -1136,6 +1216,7 @@ PUBLICATIONS = [
     {
         "title": "Robustness of quasi-symmetry along parametric boundary variation",
         "authors": "T. Jeong, J. Jang, D. Panici, R. Gaur, H. Liu, R. Conlin, C. Zhu, E. Kolemen, and J.-K. Park",
+        "member_slugs": ["taegeun-jeong", "junyoung-jang"],
         "year": "2025",
         "journal": "Plasma Physics and Controlled Fusion",
         "source": "https://doi.org/10.1088/1361-6587/adf6e1",
@@ -1146,6 +1227,7 @@ PUBLICATIONS = [
             "Hong-Sik Yun, Sunjae Lee, Laurent Jung, Jae-Myoung Lee, Gunwoo Nam, Gwang-Geun Seo, "
             "Jongmin Lee, Y. S. Hwang, Jong-Kyu Park, and the VEST Team"
         ),
+        "member_slugs": ["hong-sik-yun", "jaemyoung-lee", "gwang-geun-seo"],
         "year": "2025",
         "journal": "Plasma Physics and Controlled Fusion",
         "source": "https://doi.org/10.1088/1361-6587/ae1b6a",
@@ -1153,6 +1235,7 @@ PUBLICATIONS = [
     {
         "title": "Investigation of resonant layer response in electron viscosity regime",
         "authors": "Yeongsun Lee, Jace Waybright, and Jong-Kyu Park",
+        "member_slugs": ["yeongsun-lee"],
         "year": "2025",
         "journal": "Physics of Plasmas",
         "source": "https://pubs.aip.org/aip/pop/article/32/9/094501/3363941/Investigation-of-resonant-layer-response-in",

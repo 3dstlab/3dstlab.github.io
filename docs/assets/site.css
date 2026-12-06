@@ -448,20 +448,55 @@ h3 { font-size: 1.45rem; }
   margin: 0;
   list-style: none;
 }
-.person {
+.person { min-width: 0; }
+.person-link {
   display: grid;
-  grid-template-columns: clamp(4.2rem, 7vw, 6rem) minmax(0, 1fr);
+  grid-template-columns: clamp(4.2rem, 7vw, 6rem) minmax(0, 1fr) auto;
   align-items: start;
-  gap: .9rem;
-  min-width: 0;
+  gap: .75rem;
+  height: 100%;
   padding: .85rem;
   border: 1px solid var(--line);
   border-radius: .3rem;
+  text-decoration: none;
 }
+.person-link:hover { border-color: #98b9b4; background: var(--page); }
+.person-link:hover :is(h3, h4) { color: var(--accent); }
+.person-arrow { color: var(--accent); line-height: 1.45; }
 .person-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .2rem; background: var(--night); }
 .person-copy { padding-block: .2rem; }
-.person h3, .person h4 { font-size: 1.14rem; margin: 0 0 .3rem; }
+.person h3, .person h4 { font-size: 1.14rem; margin: 0 0 .3rem; overflow-wrap: anywhere; }
 .person p { color: var(--muted); line-height: 1.45; }
+
+.member-hero { padding-block: clamp(1.75rem, 4vw, 3.65rem); }
+.member-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(6rem, 17vw, 12.5rem);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.member-back { display: inline-block; margin-bottom: .85rem; color: var(--aqua); text-underline-offset: .2em; }
+.member-hero h1 { font-size: clamp(2rem, 6vw, 4.8rem); overflow-wrap: anywhere; }
+.member-portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid #52636f;
+  border-radius: .3rem;
+}
+.member-profile {
+  display: grid;
+  grid-template-columns: minmax(13rem, .32fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.member-profile-column { display: grid; align-content: start; gap: clamp(2rem, 4vw, 3.3rem); min-width: 0; }
+.member-profile-note { color: var(--muted); }
+.member-education { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.member-education li { padding-block: .7rem; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.member-education span { display: block; color: var(--muted); font-size: .93rem; }
+.member-education .member-education-period { margin-top: .15rem; color: var(--accent); font-size: .85rem; }
+.member-profile .presentation-archive { gap: 1.75rem; }
 
 .publication-search { max-width: 44rem; }
 .publication-search label { display: block; margin-bottom: .4rem; font-weight: 700; }
@@ -499,10 +534,10 @@ h3 { font-size: 1.45rem; }
   gap: clamp(.9rem, 3vw, 2rem);
   align-items: start;
 }
-.presentation-year h2 { font-size: clamp(1.65rem, 3vw, 2.6rem); font-variant-numeric: tabular-nums; }
+.presentation-year > :is(h2, h3) { font-size: clamp(1.65rem, 3vw, 2.6rem); font-variant-numeric: tabular-nums; }
 .presentation-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .presentation-item { padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-.presentation-item h3 { margin-top: .42rem; font-size: clamp(1.2rem, 2.4vw, 1.75rem); }
+.presentation-item > :is(h3, h4) { margin-top: .42rem; font-size: clamp(1.2rem, 2.4vw, 1.75rem); }
 .presentation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem .65rem; }
 .presentation-date { color: var(--accent); font-size: .9rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .presentation-formats { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
@@ -613,7 +648,7 @@ h3 { font-size: 1.45rem; }
   .hero-description { margin-top: 1.05rem; }
   .primary-button { margin-top: 1.25rem; }
   .research-grid { margin-top: 1.4rem; }
-  .about-grid, .updates-grid, .contact-grid, .professor-layout { grid-template-columns: 1fr; }
+  .about-grid, .updates-grid, .contact-grid, .professor-layout, .member-profile { grid-template-columns: 1fr; }
   .about-emblem { width: min(100%, 15rem); }
   .professor-intro {
     grid-template-columns: minmax(0, 1fr) clamp(4.75rem, 24vw, 10rem);
@@ -623,6 +658,8 @@ h3 { font-size: 1.45rem; }
   .professor-hero h1 { font-size: clamp(1.9rem, 8.6vw, 4.4rem); }
   .professor-hero .eyebrow { margin-bottom: .65rem; }
   .professor-hero .lede { margin-top: .75rem; }
+  .member-intro { grid-template-columns: minmax(0, 1fr) clamp(4.75rem, 26vw, 8rem); }
+  .member-hero h1 { font-size: clamp(1.8rem, 7vw, 3rem); }
   .footer-inner { flex-direction: column; }
   .detail-card { grid-template-columns: 1fr; }
   .topic-layout { grid-template-columns: 1fr; grid-template-areas: "artwork" "sections"; }
