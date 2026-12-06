@@ -845,7 +845,18 @@ PRESENTATIONS = [
             "Integrated Data Platform for the University-Scale Tokamak VEST: Coupling Experiments, "
             "Modeling, and Data Science with IMAS ontology"
         ),
-        "authors": ["Hong-Sik Yun"],
+        "authors": [
+            "Hong-Sik Yun",
+            "Sunjae Lee",
+            "Laurent Terzolo",
+            "Gun-woo Nam",
+            "Jongmin Lee",
+            "Dae-Won Ok",
+            "Eunwoo Lee",
+            "Y. S. Hwang",
+            "VEST Team",
+            "Jong-Kyu Park",
+        ],
         "formats": ["Poster", "Oral"],
     },
     {
