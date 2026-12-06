@@ -311,16 +311,16 @@ def presentation_item(item, lab_members):
                 f'<time datetime="{start.isoformat()}">{first_day}</time>–'
                 f'<time datetime="{end.isoformat()}">{end.day} {end:%b}</time> (conference dates)'
             )
+        if date_note := item.get("date_note"):
+            timing += f" ({escape(date_note)})"
         metadata.append(timing)
     metadata.append(escape(item["format"]))
 
     authors = []
-    for name, marker in item["authors"]:
+    for name in item["authors"]:
         author = escape(name)
         if name in lab_members:
             author = f"<strong>{author}</strong>"
-        if marker:
-            author += f"<sup>{escape(marker)}</sup>"
         authors.append(author)
     byline = ", ".join(authors)
     if note := item.get("author_note"):
