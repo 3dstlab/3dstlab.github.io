@@ -383,7 +383,7 @@ PEOPLE_GROUPS = [
                 "photo": "yeram_kwon.webp",
             },
             {
-                "name": "Kim Sangwon",
+                "name": "Sangwon Kim",
                 "interest": "RMP Coil Optimization for ELM Suppression",
                 "photo": "sangwon_kim.webp",
             },
