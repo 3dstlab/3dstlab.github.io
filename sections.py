@@ -21,6 +21,7 @@ PRESENTATIONS_SLUG = "presentations"
 TEAM_SLUG = "team"
 RESEARCH_AREAS = {area["id"]: area for area in RESEARCH}
 PROFESSOR_PUBLICATION_NAMES = (PROFESSOR["name"], "J.-K. Park")
+PRESENTATION_FORMAT_ORDER = {"Oral": 0, "Poster": 1}
 TEAM_PROFILES = [
     (person, section)
     for section, groups in (("members", PEOPLE_GROUPS), ("alumni", ALUMNI_GROUPS))
@@ -396,6 +397,16 @@ def publications_page():
     return description, intro("Publications", "Research output", description) + body(content)
 
 
+def presentation_format_rank(label):
+    return PRESENTATION_FORMAT_ORDER.get(label, len(PRESENTATION_FORMAT_ORDER))
+
+
+def presentation_sort_key(item):
+    given_name, _, surname = item["authors"][0].casefold().rpartition(" ")
+    format_rank = min(map(presentation_format_rank, item["formats"]), default=len(PRESENTATION_FORMAT_ORDER))
+    return format_rank, surname, given_name
+
+
 def presentation_item(item, conference, highlighted_authors, *, heading_level, author_links, highlight_group):
     start = date.fromisoformat(conference["start_date"])
     timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
@@ -406,7 +417,10 @@ def presentation_item(item, conference, highlighted_authors, *, heading_level, a
             f'<time datetime="{start.isoformat()}">{first_day}</time>–'
             f'<time datetime="{end.isoformat()}">{end.day} {end:%b}</time>'
         )
-    badges = " ".join(f'<span class="presentation-format">{escape(label)}</span>' for label in item["formats"])
+    badges = " ".join(
+        f'<span class="presentation-format">{escape(label)}</span>'
+        for label in sorted(item["formats"], key=presentation_format_rank)
+    )
 
     authors = []
     for name in item["authors"]:
@@ -462,7 +476,7 @@ def presentation_archive(presentations, *, author_links=None, profile_author=Non
                     heading_level=conference_heading_level + 1,
                     author_links=links, highlight_group=not is_profile,
                 )
-                for item in talks_by_conference[key]
+                for item in sorted(talks_by_conference[key], key=presentation_sort_key)
             )
             conferences.append(f"""
             <details class="presentation-conference-disclosure">
