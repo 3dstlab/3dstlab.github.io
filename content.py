@@ -472,10 +472,9 @@ ALUMNI = [
         "role": "M.S., 2026 · Ph.D. student at the University of Wisconsin–Madison",
         "interest": "M.S. thesis on a flexible stellarator with multiple optimized equilibria",
         "photo": "taegeun_jeong.webp",
-        "education": [
-            ("Ph.D. program", "University of Wisconsin–Madison", ""),
-            ("Integrated B.S.–M.S. in Nuclear Engineering", "Seoul National University", "2026"),
-        ],
+        "current_institution": "University of Wisconsin–Madison",
+        "current_position": "Ph.D. student",
+        "thesis": "Design study of a flexible stellarator with multiple optimized equilibria",
     },
 ]
 

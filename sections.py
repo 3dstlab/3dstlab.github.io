@@ -423,17 +423,41 @@ def member_page(person, roster_section):
     name = person["name"]
     author = name.removeprefix("Dr. ")
     photo = quote(person.get("photo") or "placeholder.webp", safe="")
-    description = f"Research interests, education, publications, and presentations for {name} at the 3DST Laboratory."
-    education = "".join(
-        f'<li><strong>{escape(program)}</strong><span>{escape(institution)}</span>'
-        + (f'<span class="member-education-period">{escape(period)}</span>' if period else "")
-        + "</li>"
-        for program, institution, period in person.get("education", [])
-    )
-    education_content = (
-        f'<ul class="member-education">{education}</ul>' if education
-        else '<p class="member-profile-note">Education details pending.</p>'
-    )
+    if roster_section == "alumni":
+        description = f"Current institution, thesis, research publications, and conference presentations for {name}, a 3DST graduate."
+        publications_heading, presentations_heading = "Research Publications", "Conference Presentations"
+        institution = escape(person["current_institution"])
+        if position := person.get("current_position"):
+            institution += f"<br>{escape(position)}"
+        profile_details = f"""<section class="page-section" aria-labelledby="alumni-institution">
+          <h2 id="alumni-institution">Current Institution</h2>
+          <p class="member-profile-note">{institution}</p>
+        </section>
+        <section class="page-section" aria-labelledby="alumni-thesis">
+          <h2 id="alumni-thesis">Thesis</h2>
+          <p class="member-profile-note">{escape(person['thesis'])}</p>
+        </section>"""
+    else:
+        description = f"Research interests, education, publications, and presentations for {name} at the 3DST Laboratory."
+        publications_heading, presentations_heading = "Publications", "Presentations"
+        education = "".join(
+            f'<li><strong>{escape(program)}</strong><span>{escape(institution)}</span>'
+            + (f'<span class="member-education-period">{escape(period)}</span>' if period else "")
+            + "</li>"
+            for program, institution, period in person.get("education", [])
+        )
+        education_content = (
+            f'<ul class="member-education">{education}</ul>' if education
+            else '<p class="member-profile-note">Education details pending.</p>'
+        )
+        profile_details = f"""<section class="page-section" aria-labelledby="member-interests">
+          <h2 id="member-interests">Research Interests</h2>
+          <p class="member-profile-note">{escape(person['interest'])}</p>
+        </section>
+        <section class="page-section" aria-labelledby="member-education">
+          <h2 id="member-education">Education</h2>
+          {education_content}
+        </section>"""
     papers = "".join(
         publication_card(number, paper, heading_level=3, highlighted_authors=(author_credit,))
         for number, paper in enumerate(PUBLICATIONS, start=1)
@@ -463,22 +487,15 @@ def member_page(person, roster_section):
     content = f"""
     <div class="member-profile">
       <div class="member-profile-column">
-        <section class="page-section" aria-labelledby="member-interests">
-          <h2 id="member-interests">Research Interests</h2>
-          <p class="member-profile-note">{escape(person['interest'])}</p>
-        </section>
-        <section class="page-section" aria-labelledby="member-education">
-          <h2 id="member-education">Education</h2>
-          {education_content}
-        </section>
+        {profile_details}
       </div>
       <div class="member-profile-column">
         <section class="page-section" aria-labelledby="member-publications">
-          <h2 id="member-publications">Publications</h2>
+          <h2 id="member-publications">{publications_heading}</h2>
           {publication_content}
         </section>
         <section class="page-section" aria-labelledby="member-presentations">
-          <h2 id="member-presentations">Presentations</h2>
+          <h2 id="member-presentations">{presentations_heading}</h2>
           {presentation_content}
         </section>
       </div>
