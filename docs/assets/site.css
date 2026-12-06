@@ -540,19 +540,22 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
 .publication-list, .news-list { max-width: 65rem; margin-block: 1.2rem 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .publication-item, .news-item { padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
 .publication-item :is(h2, h3), .news-item h2 { font-size: clamp(1.3rem, 2.5vw, 1.85rem); }
-.publication-item :is(h2, h3) a, .news-item h2 a { text-decoration-thickness: 1px; text-underline-offset: .14em; }
-.publication-item :is(h2, h3) a:hover, .news-item h2 a:hover { color: var(--accent); }
+.publication-item :is(h2, h3, h4) a, .news-item h2 a { text-decoration-thickness: 1px; text-underline-offset: .14em; }
+.publication-item :is(h2, h3, h4) a:hover, .news-item h2 a:hover { color: var(--accent); }
 .publication-item p, .news-item p { margin-top: .45rem; color: var(--muted); }
 .publication-byline strong { color: var(--ink); font-weight: 650; }
 .publication-meta, .news-date { color: var(--accent) !important; font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-.presentation-index { display: grid; gap: .9rem; max-width: 65rem; font-family: system-ui, sans-serif; }
-.presentation-year-disclosure {
+.publication-search + .publication-index { margin-top: 1.2rem; }
+.publication-year-list > .publication-item:last-child { border-bottom: 0; }
+.publication-year-list .publication-meta { margin-top: 0; }
+:is(.publication-index, .presentation-index) { display: grid; gap: .9rem; max-width: 65rem; font-family: system-ui, sans-serif; }
+:is(.publication-year-disclosure, .presentation-year-disclosure) {
   --year-padding: clamp(.85rem, 2.5vw, 1.35rem);
   --level-indent: clamp(.55rem, 1.7vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: .4rem;
 }
-.presentation-index details > summary {
+:is(.publication-index, .presentation-index) details > summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -560,8 +563,8 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
   list-style: none;
   cursor: pointer;
 }
-.presentation-index details > summary::-webkit-details-marker { display: none; }
-.presentation-index details > summary::after {
+:is(.publication-index, .presentation-index) details > summary::-webkit-details-marker { display: none; }
+:is(.publication-index, .presentation-index) details > summary::after {
   content: "";
   width: .55rem;
   height: .55rem;
@@ -570,9 +573,9 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(-45deg);
 }
-.presentation-index details[open] > summary::after { transform: translateY(-.12rem) rotate(45deg); }
-.presentation-index details > summary:hover { color: var(--accent); }
-.presentation-index details > summary:focus-visible { outline-offset: -.2rem; }
+:is(.publication-index, .presentation-index) details[open] > summary::after { transform: translateY(-.12rem) rotate(45deg); }
+:is(.publication-index, .presentation-index) details > summary:hover { color: var(--accent); }
+:is(.publication-index, .presentation-index) details > summary:focus-visible { outline-offset: -.2rem; }
 .presentation-disclosure-location {
   color: var(--muted);
   font-size: .9rem;
@@ -580,13 +583,13 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
   line-height: 1.5;
   letter-spacing: normal;
 }
-.presentation-year-disclosure > summary {
+:is(.publication-year-disclosure, .presentation-year-disclosure) > summary {
   padding: .9rem var(--year-padding);
   border-radius: .35rem;
   background: var(--page);
 }
-.presentation-year-disclosure[open] > summary { border-bottom: 1px solid var(--line); border-radius: .35rem .35rem 0 0; }
-.presentation-year-disclosure > summary > :is(h2, h3) {
+:is(.publication-year-disclosure, .presentation-year-disclosure)[open] > summary { border-bottom: 1px solid var(--line); border-radius: .35rem .35rem 0 0; }
+:is(.publication-year-disclosure, .presentation-year-disclosure) > summary > :is(h2, h3) {
   font-family: inherit;
   font-size: clamp(1.55rem, 3vw, 2rem);
   font-weight: 700;
@@ -594,7 +597,7 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
   line-height: 1.2;
   letter-spacing: -.025em;
 }
-.presentation-conference-list {
+:is(.publication-year-list, .presentation-conference-list) {
   margin-inline-start: var(--year-padding);
   padding-block: .2rem;
   padding-inline: var(--level-indent) var(--year-padding);
@@ -633,11 +636,12 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
 }
 .presentation-event { min-width: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .presentation-location { white-space: nowrap; }
-.presentation-context { max-width: 78ch; margin-top: .5rem; color: var(--muted); font-size: .96rem; line-height: 1.65; }
+.publication-index .publication-byline, .presentation-context { max-width: 78ch; margin-top: .5rem; color: var(--muted); font-size: .96rem; line-height: 1.65; }
 .presentation-context strong { color: var(--ink); font-weight: 650; }
 .presentation-author-link { text-decoration-thickness: 1px; text-decoration-color: #8aa6a1; text-underline-offset: .17em; }
 .presentation-author-link:hover { color: var(--accent); text-decoration-color: currentColor; }
-.presentation-title {
+.presentation-title,
+.publication-index .publication-item :is(h3, h4) {
   max-width: 62ch;
   margin: .55rem 0 0;
   font-family: inherit;

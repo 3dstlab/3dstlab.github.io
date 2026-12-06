@@ -70,12 +70,17 @@ if (heroVideo && heroVideoSurface) {
 
 const search = document.querySelector("[data-publication-search]");
 const publicationForm = document.querySelector("[data-publication-form]");
+const publicationList = document.querySelector("[data-publication-list]");
 
-if (search && publicationForm) {
+if (search && publicationForm && publicationList) {
   const reset = publicationForm.querySelector("[data-publication-reset]");
-  const entries = [...document.querySelectorAll("[data-publication-entry]")];
+  const entrySelector = "[data-publication-entry]";
+  const yearSelector = "details[data-publication-year]";
+  const entries = [...publicationList.querySelectorAll(entrySelector)];
+  const years = [...publicationList.querySelectorAll(yearSelector)];
   const count = document.querySelector("[data-publication-count]");
   const empty = document.querySelector("[data-publication-empty]");
+  let openYearsBeforeSearch = null;
 
   function normalized(value) {
     return value.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "");
@@ -84,21 +89,57 @@ if (search && publicationForm) {
   const indexed = entries.map((entry) => ({
     entry,
     text: normalized(entry.textContent),
+    year: entry.closest(yearSelector),
   }));
 
   function filterPublications() {
     const terms = normalized(search.value).trim().split(/\s+/).filter(Boolean);
+    const filtering = terms.length > 0;
+    if (filtering && !openYearsBeforeSearch) {
+      openYearsBeforeSearch = new Set(years.filter((year) => year.open));
+    }
+
+    const matchingYears = new Set();
     let visible = 0;
 
-    for (const { entry, text } of indexed) {
+    for (const { entry, text, year } of indexed) {
       const matches = terms.every((term) => text.includes(term));
       entry.hidden = !matches;
       visible += Number(matches);
+      if (matches) matchingYears.add(year);
     }
 
+    for (const year of years) {
+      const matches = matchingYears.has(year);
+      year.hidden = filtering && !matches;
+      if (filtering) {
+        year.open = matches;
+      } else if (openYearsBeforeSearch) {
+        year.open = openYearsBeforeSearch.has(year);
+      }
+    }
+
+    if (!filtering) openYearsBeforeSearch = null;
     count.textContent = `${visible} ${visible === 1 ? "publication" : "publications"}`;
     empty.hidden = visible !== 0;
     reset.disabled = search.value.length === 0;
+  }
+
+  function openLinkedPublication() {
+    const hash = location.hash;
+    const item = document.getElementById(hash.slice(1));
+    if (!item?.matches(entrySelector) || !publicationList.contains(item)) return;
+
+    const year = item.closest(yearSelector);
+    if (item.hidden || year?.hidden) {
+      search.value = "";
+      filterPublications();
+    }
+    if (year) year.open = true;
+
+    requestAnimationFrame(() => {
+      if (location.hash === hash) item.scrollIntoView({ block: "start" });
+    });
   }
 
   publicationForm.addEventListener("submit", (event) => event.preventDefault());
@@ -110,6 +151,8 @@ if (search && publicationForm) {
   });
   publicationForm.hidden = false;
   filterPublications();
+  openLinkedPublication();
+  window.addEventListener("hashchange", openLinkedPublication);
 }
 
 if (document.querySelector(".news-list")) {

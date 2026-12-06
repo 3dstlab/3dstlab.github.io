@@ -330,9 +330,40 @@ def publication_card(number, publication, *, heading_level=2, highlighted_author
     """
 
 
+def publication_archive(publications, *, member_slug=None):
+    is_profile = member_slug is not None
+    entries = []
+    for number, paper in enumerate(publications, start=1):
+        author_credit = paper.get("member_authors", {}).get(member_slug)
+        if not is_profile or author_credit:
+            entries.append((number, paper, author_credit))
+    if is_profile and not entries:
+        return ""
+
+    year_heading_level = 3 if is_profile else 2
+    list_attributes = '' if is_profile else ' id="publication-results" data-publication-list'
+    year_attributes = '' if is_profile else ' data-publication-year'
+    entries.sort(key=lambda entry: entry[1]["year"], reverse=True)
+    years = []
+    for year, items in groupby(entries, key=lambda entry: entry[1]["year"]):
+        papers = "".join(
+            publication_card(
+                number, paper, heading_level=year_heading_level + 1,
+                highlighted_authors=(author_credit,) if author_credit else (),
+            )
+            for number, paper, author_credit in items
+        )
+        years.append(f"""
+        <details class="publication-year-disclosure" id="publications-{escape(year)}"{year_attributes}>
+          <summary><h{year_heading_level}>{escape(year)}</h{year_heading_level}></summary>
+          <div class="publication-year-list">{papers}</div>
+        </details>
+        """)
+    return f'<div class="publication-index"{list_attributes}>{"".join(years)}</div>'
+
+
 def publications_page():
     description = "Browse selected papers from the laboratory on plasma physics and fusion research."
-    papers = "".join(publication_card(number, paper) for number, paper in enumerate(PUBLICATIONS, start=1))
     count = len(PUBLICATIONS)
     content = f"""
     <form class="publication-search" role="search" aria-label="Search publications" data-publication-form hidden>
@@ -344,7 +375,7 @@ def publications_page():
       </div>
       <p class="publication-count" data-publication-count aria-live="polite">{count} publications</p>
     </form>
-    <div class="publication-list" id="publication-results" data-publication-list>{papers}</div>
+    {publication_archive(PUBLICATIONS)}
     <p class="interior-note" data-publication-empty hidden>No publications match your search.</p>
     """
     return description, intro("Publications", "Research output", description) + body(content)
@@ -497,17 +528,13 @@ def member_page(person, roster_section):
           <h2 id="member-education">Education</h2>
           {education_content}
         </section>"""
-    papers = "".join(
-        publication_card(number, paper, heading_level=3, highlighted_authors=(author_credit,))
-        for number, paper in enumerate(PUBLICATIONS, start=1)
-        if (author_credit := paper.get("member_authors", {}).get(person["slug"]))
-    )
+    papers = publication_archive(PUBLICATIONS, member_slug=person["slug"])
     work_sections = []
     if papers:
         work_sections.append(f"""
         <section class="page-section" aria-labelledby="member-publications">
           <h2 id="member-publications">{publications_heading}</h2>
-          <div class="publication-list">{papers}</div>
+          {papers}
         </section>""")
     presentations = [item for item in PRESENTATIONS if author in item["authors"]]
     if presentations:
