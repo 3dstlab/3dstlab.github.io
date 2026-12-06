@@ -744,6 +744,12 @@ PRESENTATION_CONFERENCES = {
         "start_date": "2025-10-13",
         "end_date": "2025-10-18",
     },
+    "aapps-dpp-2025": {
+        "name": "9th Asia-Pacific Conference on Plasma Physics",
+        "location": "Fukuoka, Japan",
+        "start_date": "2025-09-21",
+        "end_date": "2025-09-26",
+    },
     "mhd-stability-2025": {
         "name": "29th Workshop on MHD Stability Control",
         "location": "Princeton, USA",
@@ -1112,6 +1118,15 @@ PRESENTATIONS = [
             "Disruptions and Control)"
         ),
         "formats": ["Poster", "Oral"],
+    },
+    {
+        "conference": "aapps-dpp-2025",
+        "title": (
+            "Investigation of Radial Electric Field Effects on Global Neoclassical Transport and "
+            "Neoclassical Viscosity Torque in Three-Dimensional Magnetic fields"
+        ),
+        "authors": ["Seungho Lee", "Shinsuke Satake", "Jong-Kyu Park"],
+        "formats": ["Poster"],
     },
     {
         "conference": "mhd-stability-2025",

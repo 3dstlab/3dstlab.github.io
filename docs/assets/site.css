@@ -650,8 +650,8 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
 .presentation-location { white-space: nowrap; }
 .publication-index .publication-byline, .presentation-context { max-width: 78ch; margin-top: .5rem; color: var(--muted); font-size: .96rem; line-height: 1.65; }
 .presentation-context strong { color: var(--ink); font-weight: 650; }
-.presentation-author-link { text-decoration-thickness: 1px; text-decoration-color: #8aa6a1; text-underline-offset: .17em; }
-.presentation-author-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+:is(.publication-author-link, .presentation-author-link) { text-decoration-thickness: 1px; text-decoration-color: #8aa6a1; text-underline-offset: .17em; }
+:is(.publication-author-link, .presentation-author-link):hover { color: var(--accent); text-decoration-color: currentColor; }
 .presentation-title,
 .publication-index .publication-item :is(h3, h4) {
   max-width: 62ch;

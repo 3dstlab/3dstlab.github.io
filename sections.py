@@ -310,18 +310,22 @@ def professor_award(award):
     """
 
 
-def publication_card(number, publication, *, heading_level=2, highlighted_authors=()):
+def publication_card(number, publication, *, heading_level=2, highlighted_authors=(), author_links=None):
     citation = publication.get("citation")
     if citation is None:
         citation = f"{publication['year']} · {publication['journal']}"
     authors = []
+    links = author_links or {}
     for name in publication["authors"].split(", "):
         credit = name.removeprefix("and ")
-        if credit in highlighted_authors:
-            conjunction = "and " if name.startswith("and ") else ""
-            authors.append(f"{conjunction}<strong>{escape(credit)}</strong>")
-        else:
-            authors.append(escape(name))
+        author = escape(credit)
+        href = links.get(credit)
+        if href:
+            author = f'<a class="publication-author-link" href="{escape(href)}">{author}</a>'
+        if href or credit in highlighted_authors:
+            author = f"<strong>{author}</strong>"
+        conjunction = "and " if name.startswith("and ") else ""
+        authors.append(f"{conjunction}{author}")
     return f"""
     <article class="publication-item" id="paper-{number}" data-publication-entry>
       <p class="publication-meta">{escape(citation)}</p>
@@ -331,18 +335,22 @@ def publication_card(number, publication, *, heading_level=2, highlighted_author
     """
 
 
+def publication_author_links(paper):
+    links = {
+        credit: f"../{TEAM_SLUG}/{slug}/"
+        for slug, credit in paper.get("member_authors", {}).items()
+    }
+    links.update(dict.fromkeys(PROFESSOR_PUBLICATION_NAMES, "../professor/"))
+    return links
+
+
 def publication_archive(publications, *, member_slug=None):
     is_profile = member_slug is not None
     entries = []
     for number, paper in enumerate(publications, start=1):
-        member_credits = paper.get("member_authors", {})
-        if not is_profile:
-            highlighted_authors = (*member_credits.values(), *PROFESSOR_PUBLICATION_NAMES)
-        elif author_credit := member_credits.get(member_slug):
-            highlighted_authors = (author_credit,)
-        else:
-            continue
-        entries.append((number, paper, highlighted_authors))
+        author_credit = paper.get("member_authors", {}).get(member_slug)
+        if not is_profile or author_credit:
+            entries.append((number, paper, author_credit))
     if is_profile and not entries:
         return ""
 
@@ -355,9 +363,10 @@ def publication_archive(publications, *, member_slug=None):
         papers = "".join(
             publication_card(
                 number, paper, heading_level=year_heading_level + 1,
-                highlighted_authors=highlighted_authors,
+                highlighted_authors=(author_credit,) if author_credit else (),
+                author_links=None if is_profile else publication_author_links(paper),
             )
-            for number, paper, highlighted_authors in items
+            for number, paper, author_credit in items
         )
         years.append(f"""
         <details class="publication-year-disclosure" id="publications-{escape(year)}"{year_attributes}>
