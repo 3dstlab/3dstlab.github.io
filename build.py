@@ -26,7 +26,8 @@ def header(prefix, page):
         current = ' aria-current="page"' if page == slug else ""
         if page.startswith(f"{slug}/"):
             current = ' aria-current="location"'
-        links.append(f'<a href="{prefix}{slug}/"{current}>{label}</a>')
+        style = ' class="nav-contact"' if slug == "contact" else ""
+        links.append(f'<a href="{prefix}{slug}/"{style}{current}>{label}</a>')
 
     return f"""
     <a class="skip-link" href="#main-content">Skip to content</a>

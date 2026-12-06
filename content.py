@@ -382,6 +382,10 @@ PEOPLE_GROUPS = [
                 "interest": "Computational plasma physics and stellarator optimization",
                 "photo": "yeram_kwon.webp",
             },
+            {
+                "name": "Kim Sangwon",
+                "interest": "RMP Coil Optimization for ELM Suppression",
+            },
         ],
     },
 ]
