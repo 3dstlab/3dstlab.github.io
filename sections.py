@@ -149,19 +149,22 @@ def portrait_filename(person):
     return person.get("photo") or ALUMNI_PHOTOS.get(person["slug"])
 
 
-def member_metadata(person, *, research_prefix=None):
+def member_metadata(person, *, profile_prefix=None):
     items = []
     if email := person.get("email"):
         address = escape(email)
-        items.append(f'<a class="member-email" href="mailto:{address}">{address}</a>')
+        if profile_prefix is None:
+            items.append(f'<span class="member-email">{address}</span>')
+        else:
+            items.append(f'<a class="member-email" href="mailto:{address}">{address}</a>')
     if group := person.get("research_group"):
         area = RESEARCH_AREAS[group]
         label = escape(area["group_label"])
-        if research_prefix is None:
+        if profile_prefix is None:
             items.append(f'<span class="member-group-badge">{label}</span>')
         else:
             items.append(
-                f'<a class="member-group-badge" href="{research_prefix}research/{escape(group)}/" '
+                f'<a class="member-group-badge" href="{profile_prefix}research/{escape(group)}/" '
                 f'title="{escape(area["title"])}">{label}</a>'
             )
     return f'<div class="member-meta">{"".join(items)}</div>' if items else ""
@@ -513,7 +516,7 @@ def member_page(person, roster_section):
       <div class="shell member-intro">
         <div>
           <a class="member-back" href="../#{roster_section}">← Team</a>
-          <h1>{escape(name)}</h1>{profile_summary}{member_metadata(person, research_prefix='../../')}
+          <h1>{escape(name)}</h1>{profile_summary}{member_metadata(person, profile_prefix='../../')}
         </div>
         <img class="member-portrait" src="../../assets/portraits/{photo}" width="540" height="405"
              alt="" decoding="async">
