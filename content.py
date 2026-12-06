@@ -1219,13 +1219,13 @@ PRESENTATIONS = [
             "Sungjun Han",
             "Jong-Kyu Park",
         ],
-        "formats": ["Presentation"],
+        "formats": ["Poster"],
     },
     {
         "conference": "ifpc-2024",
         "title": "Analytic Representation of Fusion Yield and Its Application",
         "authors": ["Junsang Hwang", "Jong-Kyu Park"],
-        "formats": ["Presentation"],
+        "formats": ["Poster"],
     },
     {
         "conference": "ifpc-2024",
