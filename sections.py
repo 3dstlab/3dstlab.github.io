@@ -383,47 +383,20 @@ def presentation_item(item, conference, highlighted_authors, *, heading_level, a
           <span class="presentation-conference">{escape(conference['name'])}</span> ·&nbsp;<span class="presentation-location">{escape(conference['location'])}</span>
         </span>
       </p>
-      <h{heading_level}>{escape(item['title'])}</h{heading_level}>
+      <h{heading_level} class="presentation-title">{escape(item['title'])}</h{heading_level}>
       <p class="presentation-context">{byline}</p>
     </li>
     """
 
 
 def presentation_archive(presentations, *, author_links=None, profile_author=None):
-    links = author_links or {}
     is_profile = profile_author is not None
+    links = {} if is_profile else author_links or {}
     highlighted_authors = {profile_author} if is_profile else set(links)
     year_heading_level = 3 if is_profile else 2
-    entries = [(PRESENTATION_CONFERENCES[item["conference"]], item) for item in presentations]
-    entries.sort(key=lambda entry: entry[0]["start_date"], reverse=True)
-    sections = []
-    for year, items in groupby(entries, key=lambda entry: entry[0]["start_date"][:4]):
-        records = "".join(
-            presentation_item(
-                item, conference, highlighted_authors,
-                heading_level=year_heading_level + 1, author_links=links, highlight_group=not is_profile,
-            )
-            for conference, item in items
-        )
-        sections.append(f"""
-        <section class="presentation-year" aria-labelledby="presentations-{year}">
-          <h{year_heading_level} id="presentations-{year}">{year}</h{year_heading_level}>
-          <ul class="presentation-list">{records}</ul>
-        </section>
-        """)
-    return f'<div class="presentation-archive">{"".join(sections)}</div>'
-
-
-def presentations_page():
-    description = "Selected research presentations by the 3DST Laboratory at conferences and symposia."
-    author_links = {
-        person["name"].removeprefix("Dr. "): f"../{TEAM_SLUG}/{person['slug']}/"
-        for person, _ in TEAM_PROFILES
-    }
-    author_links[PROFESSOR["name"]] = "../professor/"
-    highlighted_authors = set(author_links)
+    conference_heading_level = year_heading_level + 1
     talks_by_conference = {}
-    for item in PRESENTATIONS:
+    for item in presentations:
         talks_by_conference.setdefault(item["conference"], []).append(item)
 
     ordered_conferences = sorted(
@@ -434,20 +407,20 @@ def presentations_page():
     for year, entries in groupby(ordered_conferences, key=lambda entry: entry[1]["start_date"][:4]):
         conferences = []
         for key, conference in entries:
-            talks = talks_by_conference[key]
             records = "".join(
                 presentation_item(
                     item, conference, highlighted_authors,
-                    heading_level=4, author_links=author_links, highlight_group=True,
+                    heading_level=conference_heading_level + 1,
+                    author_links=links, highlight_group=not is_profile,
                 )
-                for item in talks
+                for item in talks_by_conference[key]
             )
             conferences.append(f"""
             <details class="presentation-conference-disclosure">
               <summary>
-                <h3>
+                <h{conference_heading_level}>
                   {escape(conference['name'])} <span class="presentation-disclosure-location">·&nbsp;{escape(conference['location'])}</span>
-                </h3>
+                </h{conference_heading_level}>
               </summary>
               <ul class="presentation-list">{records}</ul>
             </details>
@@ -456,13 +429,23 @@ def presentations_page():
         years.append(f"""
         <details class="presentation-year-disclosure" id="presentations-{year}">
           <summary>
-            <h2>{year}</h2>
+            <h{year_heading_level}>{year}</h{year_heading_level}>
           </summary>
           <div class="presentation-conference-list">{"".join(conferences)}</div>
         </details>
         """)
 
-    content = f'<div class="presentation-index">{"".join(years)}</div>'
+    return f'<div class="presentation-index">{"".join(years)}</div>'
+
+
+def presentations_page():
+    description = "Selected research presentations by the 3DST Laboratory at conferences and symposia."
+    author_links = {
+        person["name"].removeprefix("Dr. "): f"../{TEAM_SLUG}/{person['slug']}/"
+        for person, _ in TEAM_PROFILES
+    }
+    author_links[PROFESSOR["name"]] = "../professor/"
+    content = presentation_archive(PRESENTATIONS, author_links=author_links)
     return description, intro("Presentations", "Talks and posters", description) + body(content)
 
 
@@ -470,30 +453,26 @@ def member_page(person, roster_section):
     name = person["name"]
     author = name.removeprefix("Dr. ")
     photo = quote(portrait_filename(person) or "placeholder.webp")
-    degree_summary = ""
+    profile_summary = ""
+    profile_details = ""
+    profile_class = "member-profile"
     if roster_section == "alumni":
+        profile_class += " alumni-profile"
         thesis = person.get("thesis")
         thesis_subject = "thesis, " if thesis else ""
         description = f"Current institution, {thesis_subject}research publications, and conference presentations for {name}, a 3DST graduate."
         publications_heading, presentations_heading = "Research Publications", "Conference Presentations"
-        institution = escape(person["current_institution"])
-        if position := person.get("current_position"):
-            institution += f"<br>{escape(position)}"
-        profile_details = f"""<section class="page-section" aria-labelledby="alumni-institution">
-          <h2 id="alumni-institution">Current Institution</h2>
-          <p class="member-profile-note">{institution}</p>
-        </section>"""
+        degree = person.get("profile_degree", person["roster_degree"])
+        profile_summary = f"""
+          <div class="alumni-summary">
+            <p class="alumni-degree">{escape(degree)}</p>
+            <p>{escape(person['current_affiliation'])}</p>
+          </div>"""
         if thesis:
-            profile_details += f"""
-        <section class="page-section" aria-labelledby="alumni-thesis">
+            profile_details = f"""<section class="page-section" aria-labelledby="alumni-thesis">
           <h2 id="alumni-thesis">Thesis</h2>
-          <p class="member-profile-note">{escape(thesis)}</p>
+          <p class="alumni-thesis-title">{escape(thesis)}</p>
         </section>"""
-        if degree := person.get("degree_summary"):
-            degree_summary = escape(degree)
-            if note := person.get("degree_note"):
-                degree_summary += f"<br>{escape(note)}"
-            degree_summary = f'\n          <p class="lede member-degree">{degree_summary}</p>'
     else:
         description = f"Research interests, education, publications, and presentations for {name} at the 3DST Laboratory."
         publications_heading, presentations_heading = "Publications", "Presentations"
@@ -534,18 +513,21 @@ def member_page(person, roster_section):
       <div class="shell member-intro">
         <div>
           <a class="member-back" href="../#{roster_section}">← Team</a>
-          <h1>{escape(name)}</h1>{degree_summary}{member_metadata(person, research_prefix='../../')}
+          <h1>{escape(name)}</h1>{profile_summary}{member_metadata(person, research_prefix='../../')}
         </div>
         <img class="member-portrait" src="../../assets/portraits/{photo}" width="540" height="405"
              alt="" decoding="async">
       </div>
     </header>
     """
-    content = f"""
-    <div class="member-profile">
+    details_column = ""
+    if profile_details:
+        details_column = f"""
       <div class="member-profile-column">
         {profile_details}
-      </div>
+      </div>"""
+    content = f"""
+    <div class="{profile_class}">{details_column}
       <div class="member-profile-column">
         <section class="page-section" aria-labelledby="member-publications">
           <h2 id="member-publications">{publications_heading}</h2>

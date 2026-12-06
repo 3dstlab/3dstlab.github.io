@@ -511,8 +511,10 @@ ALUMNI_GROUPS = [
                 "roster_degree": "M.S. in Nuclear Engineering, 2026, SNU",
                 "roster_position": "Currently in the Ph.D. program at UW–Madison",
                 "photo": "taegeun_jeong.webp",
-                "current_institution": "University of Wisconsin–Madison",
-                "current_position": "Ph.D. student",
+                "current_affiliation": (
+                    "Currently a Ph.D. student at the University of Wisconsin–Madison, "
+                    "Department of Nuclear Engineering and Engineering Physics"
+                ),
                 "thesis": "Design study of a flexible stellarator with multiple optimized equilibria",
             },
         ],
@@ -525,19 +527,21 @@ ALUMNI_GROUPS = [
                 "slug": "sunjae-lee",
                 "roster_degree": "B.S. in Physics and Computer Science, 2026, SNU",
                 "roster_position": "Currently in the Ph.D. program at Columbia (APAM)",
-                "degree_summary": "B.S., 2026 · Seoul National University, College of Liberal Studies",
-                "degree_note": "Double major in Physics and Computer Science",
-                "current_institution": "Columbia University",
-                "current_position": "Ph.D. student, Department of Applied Physics and Applied Mathematics (APAM)",
+                "profile_degree": "B.S. in Physics and Computer Science, 2026, SNU (College of Liberal Studies)",
+                "current_affiliation": (
+                    "Currently a Ph.D. student at Columbia University, "
+                    "Department of Applied Physics and Applied Mathematics (APAM)"
+                ),
             },
             {
                 "name": "Junsang Hwang",
                 "slug": "junsang-hwang",
                 "roster_degree": "B.S. in Physics, 2025, SNU",
                 "roster_position": "Currently in the Ph.D. program at Princeton (PPPL)",
-                "degree_summary": "B.S. in Physics, 2025 · Seoul National University",
-                "current_institution": "Princeton University · Princeton Plasma Physics Laboratory (PPPL)",
-                "current_position": "Ph.D. student in Plasma Physics",
+                "current_affiliation": (
+                    "Currently a Ph.D. student in the Program in Plasma Physics at Princeton University, "
+                    "based at Princeton Plasma Physics Laboratory (PPPL)"
+                ),
             },
         ],
     },
