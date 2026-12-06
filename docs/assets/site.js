@@ -112,6 +112,87 @@ if (search && publicationForm) {
   filterPublications();
 }
 
+const presentationBrowser = document.querySelector("[data-presentation-browser]");
+
+if (presentationBrowser) {
+  const tablist = presentationBrowser.querySelector("[data-presentation-tabs]");
+  const yearTab = tablist?.querySelector("#presentation-tab-year");
+  const conferenceTab = tablist?.querySelector("#presentation-tab-conference");
+  const yearPanel = presentationBrowser.querySelector("#presentation-by-year");
+  const conferencePanel = presentationBrowser.querySelector("#presentation-by-conference");
+  const conferenceSelect = conferencePanel?.querySelector("[data-presentation-conference-select]");
+  const conferenceResults = conferencePanel?.querySelector("[data-presentation-conference-results]");
+  const conferenceCount = conferencePanel?.querySelector("[data-presentation-conference-count]");
+
+  if (yearTab && conferenceTab && yearPanel && conferenceSelect && conferenceResults && conferenceCount) {
+    const tabs = [yearTab, conferenceTab];
+    const presentations = [...yearPanel.querySelectorAll(".presentation-item[data-presentation-conference]")];
+
+    function filterPresentations() {
+      if (conferencePanel.hidden) return;
+
+      const conference = conferenceSelect.value;
+      const matches = presentations.filter((item) => item.dataset.presentationConference === conference);
+      conferenceResults.replaceChildren(...matches.map((item) => item.cloneNode(true)));
+      conferenceCount.textContent = `${matches.length} ${matches.length === 1 ? "presentation" : "presentations"}`;
+    }
+
+    function activateTab(activeTab) {
+      const showConference = activeTab === conferenceTab;
+      for (const tab of tabs) {
+        const selected = tab === activeTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      }
+
+      yearPanel.hidden = showConference;
+      conferencePanel.hidden = !showConference;
+      if (showConference) {
+        filterPresentations();
+      } else {
+        conferenceResults.replaceChildren();
+      }
+    }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener("click", () => {
+        activateTab(tab);
+        tab.focus();
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+        let nextTab;
+        switch (event.key) {
+          case "ArrowLeft":
+            nextTab = tabs[(index + tabs.length - 1) % tabs.length];
+            break;
+          case "ArrowRight":
+            nextTab = tabs[(index + 1) % tabs.length];
+            break;
+          case "Home":
+            nextTab = yearTab;
+            break;
+          case "End":
+            nextTab = conferenceTab;
+            break;
+          default:
+            return;
+        }
+
+        event.preventDefault();
+        activateTab(nextTab);
+        nextTab.focus();
+      });
+    }
+
+    conferenceSelect.selectedIndex = 0;
+    conferenceSelect.addEventListener("change", filterPresentations);
+    activateTab(yearTab);
+    tablist.hidden = false;
+  }
+}
+
 if (document.querySelector(".news-list")) {
   function openLinkedNews() {
     const item = document.getElementById(location.hash.slice(1));

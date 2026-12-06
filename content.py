@@ -1208,7 +1208,11 @@ PUBLICATIONS = [
     {
         "title": "Revised error field assessment in KSTAR with profile diagnostics of resonant field penetration",
         "authors": "Gwang-Geun Seo, Seongjun Han, J. Kim, Yeongsun Lee, S. M. Yang, J. W. Juhn, and Jong-Kyu Park",
-        "member_slugs": ["gwang-geun-seo", "sungjun-han", "yeongsun-lee"],
+        "member_authors": {
+            "gwang-geun-seo": "Gwang-Geun Seo",
+            "sungjun-han": "Seongjun Han",
+            "yeongsun-lee": "Yeongsun Lee",
+        },
         "year": "2026",
         "journal": "Nuclear Fusion",
         "source": "https://doi.org/10.1088/1741-4326/aeac69",
@@ -1216,7 +1220,7 @@ PUBLICATIONS = [
     {
         "title": "Robustness of quasi-symmetry along parametric boundary variation",
         "authors": "T. Jeong, J. Jang, D. Panici, R. Gaur, H. Liu, R. Conlin, C. Zhu, E. Kolemen, and J.-K. Park",
-        "member_slugs": ["taegeun-jeong", "junyoung-jang"],
+        "member_authors": {"taegeun-jeong": "T. Jeong", "junyoung-jang": "J. Jang"},
         "year": "2025",
         "journal": "Plasma Physics and Controlled Fusion",
         "source": "https://doi.org/10.1088/1361-6587/adf6e1",
@@ -1227,7 +1231,11 @@ PUBLICATIONS = [
             "Hong-Sik Yun, Sunjae Lee, Laurent Jung, Jae-Myoung Lee, Gunwoo Nam, Gwang-Geun Seo, "
             "Jongmin Lee, Y. S. Hwang, Jong-Kyu Park, and the VEST Team"
         ),
-        "member_slugs": ["hong-sik-yun", "jaemyoung-lee", "gwang-geun-seo"],
+        "member_authors": {
+            "hong-sik-yun": "Hong-Sik Yun",
+            "jaemyoung-lee": "Jae-Myoung Lee",
+            "gwang-geun-seo": "Gwang-Geun Seo",
+        },
         "year": "2025",
         "journal": "Plasma Physics and Controlled Fusion",
         "source": "https://doi.org/10.1088/1361-6587/ae1b6a",
@@ -1235,7 +1243,7 @@ PUBLICATIONS = [
     {
         "title": "Investigation of resonant layer response in electron viscosity regime",
         "authors": "Yeongsun Lee, Jace Waybright, and Jong-Kyu Park",
-        "member_slugs": ["yeongsun-lee"],
+        "member_authors": {"yeongsun-lee": "Yeongsun Lee"},
         "year": "2025",
         "journal": "Physics of Plasmas",
         "source": "https://pubs.aip.org/aip/pop/article/32/9/094501/3363941/Investigation-of-resonant-layer-response-in",

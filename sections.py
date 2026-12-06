@@ -273,15 +273,22 @@ def professor_award(award):
     """
 
 
-def publication_card(number, publication, *, heading_level=2):
+def publication_card(number, publication, *, heading_level=2, highlighted_author=None):
     citation = publication.get("citation")
     if citation is None:
         citation = f"{publication['year']} · {publication['journal']}"
+    authors = []
+    for name in publication["authors"].split(", "):
+        if name.removeprefix("and ") == highlighted_author:
+            conjunction = "and " if name.startswith("and ") else ""
+            authors.append(f"{conjunction}<strong>{escape(highlighted_author)}</strong>")
+        else:
+            authors.append(escape(name))
     return f"""
     <article class="publication-item" id="paper-{number}" data-publication-entry>
       <p class="publication-meta">{escape(citation)}</p>
       <h{heading_level}><a href="{escape(publication['source'])}">{escape(publication['title'])}</a></h{heading_level}>
-      <p>{escape(publication['authors'])}</p>
+      <p class="publication-byline">{', '.join(authors)}</p>
     </article>
     """
 
@@ -306,7 +313,7 @@ def publications_page():
     return description, intro("Publications", "Research output", description) + body(content)
 
 
-def presentation_item(item, conference, lab_members, *, heading_level, author_links):
+def presentation_item(item, conference, highlighted_authors, *, heading_level, author_links, highlight_group):
     start = date.fromisoformat(conference["start_date"])
     timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
     if end_date := conference.get("end_date"):
@@ -323,17 +330,18 @@ def presentation_item(item, conference, lab_members, *, heading_level, author_li
         author = escape(name)
         if href := author_links.get(name):
             author = f'<a class="presentation-author-link" href="{escape(href)}">{author}</a>'
-        if name in lab_members:
+        if name in highlighted_authors:
             author = f"<strong>{author}</strong>"
         authors.append(author)
     byline = ", ".join(authors)
     if group := item.get("represented_group"):
-        byline += f" <strong>on behalf of {escape(group)}</strong>"
+        group_credit = f"on behalf of {escape(group)}"
+        byline += f" <strong>{group_credit}</strong>" if highlight_group else f" {group_credit}"
     if note := item.get("author_note"):
         byline += f" {escape(note)}"
 
     return f"""
-    <li class="presentation-item">
+    <li class="presentation-item" data-presentation-conference="{escape(item['conference'])}">
       <p class="presentation-meta">
         <span class="presentation-date">{timing}</span>
         <span class="presentation-formats">{badges}</span>
@@ -347,16 +355,20 @@ def presentation_item(item, conference, lab_members, *, heading_level, author_li
     """
 
 
-def presentation_archive(presentations, *, year_heading_level=2, author_links=None):
-    lab_members = {PROFESSOR["name"], *ADDITIONAL_PRESENTATION_MEMBERS}
-    lab_members.update(person["name"].removeprefix("Dr. ") for person, _ in TEAM_PROFILES)
+def presentation_archive(presentations, *, author_links=None, profile_author=None):
     links = author_links or {}
+    is_profile = profile_author is not None
+    highlighted_authors = {profile_author} if is_profile else {*links, *ADDITIONAL_PRESENTATION_MEMBERS}
+    year_heading_level = 3 if is_profile else 2
     entries = [(PRESENTATION_CONFERENCES[item["conference"]], item) for item in presentations]
     entries.sort(key=lambda entry: entry[0]["start_date"], reverse=True)
     sections = []
     for year, items in groupby(entries, key=lambda entry: entry[0]["start_date"][:4]):
         records = "".join(
-            presentation_item(item, conference, lab_members, heading_level=year_heading_level + 1, author_links=links)
+            presentation_item(
+                item, conference, highlighted_authors,
+                heading_level=year_heading_level + 1, author_links=links, highlight_group=not is_profile,
+            )
             for conference, item in items
         )
         sections.append(f"""
@@ -375,7 +387,34 @@ def presentations_page():
         for person, _ in TEAM_PROFILES
     }
     author_links[PROFESSOR["name"]] = "../professor/"
-    content = presentation_archive(PRESENTATIONS, author_links=author_links)
+    used_conferences = {item["conference"] for item in PRESENTATIONS}
+    conferences = sorted(
+        ((key, conference) for key, conference in PRESENTATION_CONFERENCES.items() if key in used_conferences),
+        key=lambda entry: entry[1]["start_date"], reverse=True,
+    )
+    options = "\n".join(
+        f'<option value="{escape(key)}">{conference["start_date"][:4]} · {escape(conference["name"])}</option>'
+        for key, conference in conferences
+    )
+    content = f"""
+    <div class="presentation-browser" data-presentation-browser>
+      <div class="presentation-tabs" role="tablist" aria-label="Presentation view" data-presentation-tabs hidden>
+        <button type="button" role="tab" id="presentation-tab-year" aria-controls="presentation-by-year" aria-selected="true">By year</button>
+        <button type="button" role="tab" id="presentation-tab-conference" aria-controls="presentation-by-conference" aria-selected="false" tabindex="-1">By conference</button>
+      </div>
+      <div id="presentation-by-year" role="tabpanel" aria-labelledby="presentation-tab-year" tabindex="0">
+        {presentation_archive(PRESENTATIONS, author_links=author_links)}
+      </div>
+      <div class="presentation-conference-view" id="presentation-by-conference" role="tabpanel" aria-labelledby="presentation-tab-conference" tabindex="0" hidden>
+        <div class="presentation-conference-controls">
+          <label for="presentation-conference-select">Conference</label>
+          <select id="presentation-conference-select" data-presentation-conference-select>{options}</select>
+          <p class="presentation-conference-count" role="status" data-presentation-conference-count></p>
+        </div>
+        <ul class="presentation-list" data-presentation-conference-results></ul>
+      </div>
+    </div>
+    """
     return description, intro("Presentations", "Talks and posters", description) + body(content)
 
 
@@ -395,9 +434,9 @@ def member_page(person, roster_section):
         else '<p class="member-profile-note">Education details pending.</p>'
     )
     papers = "".join(
-        publication_card(number, paper, heading_level=3)
+        publication_card(number, paper, heading_level=3, highlighted_author=author_credit)
         for number, paper in enumerate(PUBLICATIONS, start=1)
-        if person["slug"] in paper.get("member_slugs", ())
+        if (author_credit := paper.get("member_authors", {}).get(person["slug"]))
     )
     publication_content = (
         f'<div class="publication-list">{papers}</div>' if papers
@@ -405,7 +444,7 @@ def member_page(person, roster_section):
     )
     presentations = [item for item in PRESENTATIONS if author in item["authors"]]
     presentation_content = (
-        presentation_archive(presentations, year_heading_level=3) if presentations
+        presentation_archive(presentations, profile_author=author) if presentations
         else '<p class="member-profile-note">No presentations listed in the lab catalog.</p>'
     )
     identity = f"""

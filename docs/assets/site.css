@@ -526,7 +526,45 @@ h3 { font-size: 1.45rem; }
 .publication-item :is(h2, h3) a, .news-item h2 a { text-decoration-thickness: 1px; text-underline-offset: .14em; }
 .publication-item :is(h2, h3) a:hover, .news-item h2 a:hover { color: var(--accent); }
 .publication-item p, .news-item p { margin-top: .45rem; color: var(--muted); }
+.publication-byline strong { color: var(--ink); font-weight: 650; }
 .publication-meta, .news-date { color: var(--accent) !important; font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.presentation-tabs {
+  display: inline-flex;
+  gap: .22rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2rem);
+  padding: .22rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--page);
+}
+.presentation-tabs button {
+  min-height: 2.5rem;
+  padding: .4rem .85rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: .94rem;
+  font-weight: 650;
+}
+.presentation-tabs button[aria-selected="true"] { border-color: #bdd8d3; background: #fff; color: var(--accent); }
+.presentation-tabs button:hover { color: var(--accent); }
+.presentation-conference-view { max-width: 65rem; }
+.presentation-conference-controls { display: grid; gap: .35rem; max-width: 42rem; margin-bottom: 1.25rem; }
+.presentation-conference-controls label { font-weight: 650; }
+.presentation-conference-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .52rem .65rem;
+  border: 1px solid #879b9e;
+  border-radius: .25rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.presentation-conference-count { color: var(--muted); font-size: .9rem; }
 .presentation-archive { display: grid; gap: clamp(2rem, 5vw, 3.75rem); max-width: 65rem; }
 .presentation-year {
   display: grid;
