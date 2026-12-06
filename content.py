@@ -508,8 +508,8 @@ ALUMNI_GROUPS = [
             {
                 "name": "Taegeun Jeong",
                 "slug": "taegeun-jeong",
-                "role": "M.S., 2026 · Ph.D. student at the University of Wisconsin–Madison",
-                "thesis_summary": "M.S. thesis on a flexible stellarator with multiple optimized equilibria",
+                "roster_degree": "M.S. in Nuclear Engineering, 2026, SNU",
+                "roster_position": "Currently in the Ph.D. program at UW–Madison",
                 "photo": "taegeun_jeong.webp",
                 "current_institution": "University of Wisconsin–Madison",
                 "current_position": "Ph.D. student",
@@ -523,6 +523,8 @@ ALUMNI_GROUPS = [
             {
                 "name": "Sunjae Lee",
                 "slug": "sunjae-lee",
+                "roster_degree": "B.S. in Physics and Computer Science, 2026, SNU",
+                "roster_position": "Currently in the Ph.D. program at Columbia (APAM)",
                 "degree_summary": "B.S., 2026 · Seoul National University, College of Liberal Studies",
                 "degree_note": "Double major in Physics and Computer Science",
                 "current_institution": "Columbia University",
@@ -531,6 +533,8 @@ ALUMNI_GROUPS = [
             {
                 "name": "Junsang Hwang",
                 "slug": "junsang-hwang",
+                "roster_degree": "B.S. in Physics, 2025, SNU",
+                "roster_position": "Currently in the Ph.D. program at Princeton (PPPL)",
                 "degree_summary": "B.S. in Physics, 2025 · Seoul National University",
                 "current_institution": "Princeton University · Princeton Plasma Physics Laboratory (PPPL)",
                 "current_position": "Ph.D. student in Plasma Physics",

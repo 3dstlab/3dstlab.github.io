@@ -172,11 +172,11 @@ def people_grid(people):
     for person in people:
         name = escape(person["name"])
         slug = escape(person["slug"])
-        role = person.get("role") or person.get("degree_summary")
-        detail = person.get("thesis_summary") or person.get("current_institution")
+        degree = person.get("roster_degree")
+        position = person.get("roster_position")
         photo = quote(portrait_filename(person) or "placeholder.webp")
-        role_text = f'<p class="person-role">{escape(role)}</p>' if role else ""
-        detail_text = f"<p>{escape(detail)}</p>" if detail else ""
+        degree_text = f'<p class="person-role">{escape(degree)}</p>' if degree else ""
+        position_text = f"<p>{escape(position)}</p>" if position else ""
         cards.append(f"""
         <li class="person">
           <img class="person-photo" src="../assets/portraits/{photo}" width="540" height="405"
@@ -184,8 +184,8 @@ def people_grid(people):
           <div class="person-copy">
             <h4 id="person-{slug}"><a class="person-link" href="./{slug}/">{name}</a></h4>
             {member_metadata(person)}
-            {role_text}
-            {detail_text}
+            {degree_text}
+            {position_text}
           </div>
           <span class="person-arrow" aria-hidden="true">→</span>
         </li>
@@ -442,27 +442,21 @@ def presentations_page():
                 )
                 for item in talks
             )
-            presentation_count = f"{len(talks)} {'presentation' if len(talks) == 1 else 'presentations'}"
             conferences.append(f"""
             <details class="presentation-conference-disclosure">
               <summary>
-                <h3 class="presentation-disclosure-heading">
-                  <span>{escape(conference['name'])} <span class="presentation-disclosure-location">·&nbsp;{escape(conference['location'])}</span></span>
-                  <span class="presentation-disclosure-count">{presentation_count}</span>
+                <h3>
+                  {escape(conference['name'])} <span class="presentation-disclosure-location">·&nbsp;{escape(conference['location'])}</span>
                 </h3>
               </summary>
               <ul class="presentation-list">{records}</ul>
             </details>
             """)
 
-        conference_count = f"{len(conferences)} {'conference' if len(conferences) == 1 else 'conferences'}"
         years.append(f"""
         <details class="presentation-year-disclosure" id="presentations-{year}">
           <summary>
-            <h2 class="presentation-disclosure-heading">
-              <span>{year}</span>
-              <span class="presentation-disclosure-count">{conference_count}</span>
-            </h2>
+            <h2>{year}</h2>
           </summary>
           <div class="presentation-conference-list">{"".join(conferences)}</div>
         </details>
