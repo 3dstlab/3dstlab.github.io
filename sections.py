@@ -323,6 +323,8 @@ def presentation_item(item, lab_members):
             author = f"<strong>{author}</strong>"
         authors.append(author)
     byline = ", ".join(authors)
+    if group := item.get("represented_group"):
+        byline += f" <strong>on behalf of {escape(group)}</strong>"
     if note := item.get("author_note"):
         byline += f" {escape(note)}"
 

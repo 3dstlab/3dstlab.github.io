@@ -538,12 +538,65 @@ NEWS = [
 
 ADDITIONAL_PRESENTATION_MEMBERS = {"Sunjae Lee", "Junsang Hwang"}
 
+AMERICAN_PHYSICAL_SOCIETY_PLASMA_PHYSICS_2026 = (
+    "68th Annual Meeting of the American Physical Society Division of Plasma Physics, Hilton Chicago, Chicago, Illinois, USA"
+)
+ASIA_PACIFIC_PLASMA_PHYSICS_2026 = (
+    "10th Asia-Pacific Conference on Plasma Physics, "
+    "Busan Port International Exhibition & Convention Center, Busan, South Korea"
+)
+H_MODE_WORKSHOP_2026 = (
+    "20th International Workshop on H-mode Physics and Transport Barriers, "
+    "Seoul National University, Seoul, South Korea"
+)
+EUROPEAN_PLASMA_PHYSICS_2026 = (
+    "52nd European Physical Society Conference on Plasma Physics, "
+    "Edinburgh International Conference Centre, Edinburgh, United Kingdom"
+)
+STOCHASTICITY_WORKSHOP_2026 = (
+    "12th International Workshop on Stochasticity in Fusion Plasmas, Hiroshima University, Higashi-Hiroshima, Japan"
+)
+KOREAN_PHYSICAL_SOCIETY_SPRING_2026 = (
+    "Korean Physical Society Spring Meeting, Daejeon Convention Center Exhibition Hall 1, Daejeon, South Korea"
+)
+STELLARATOR_HELIOTRON_WORKSHOP_2026 = (
+    "25th International Stellarator–Heliotron Workshop, Córdoba Conference and Exhibition Centre, Córdoba, Spain"
+)
+
 PRESENTATIONS = [
+    {
+        "date": "2026-11-03",
+        "title": "Global Orbit and Electric Field Effects Across Collisional Regimes in Stellarator Neoclassical Transport",
+        "authors": ["Seungho Lee", "Shinsuke Satake", "Jong-Kyu Park"],
+        "event": AMERICAN_PHYSICAL_SOCIETY_PLASMA_PHYSICS_2026,
+        "format": "Poster",
+    },
+    {
+        "date": "2026-11-05",
+        "title": "Revised Intrinsic Error Field Assessment in KSTAR from Local Penetration Diagnostics",
+        "authors": [
+            "Gwang-Geun Seo",
+            "J. Kim",
+            "Yeongsun Lee",
+            "Sungjun Han",
+            "J. W. Juhn",
+            "S. M. Yang",
+            "H. Han",
+            "Y. M. Jeon",
+            "G. Y. Park",
+            "H.-S. Kim",
+            "E. M. Bursch",
+            "N. C. Logan",
+            "Jong-Kyu Park",
+        ],
+        "event": AMERICAN_PHYSICAL_SOCIETY_PLASMA_PHYSICS_2026,
+        "format": "Oral talk",
+    },
     {
         "date": "2026-10-15",
         "title": "Generalization of Greene’s Local Ballooning Perturbation Theory to Arbitrary Straight-Field-Line Coordinates",
-        "authors": ["Jaemyoung Lee"],
-        "event": "10th Asia-Pacific Conference on Plasma Physics, Busan, South Korea",
+        "authors": ["Jaemyoung Lee", "Jong-Kyu Park"],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
         "format": "Poster MF1P-10",
     },
     {
@@ -553,15 +606,110 @@ PRESENTATIONS = [
             "Modeling, and Data Science with IMAS ontology"
         ),
         "authors": ["Hong-Sik Yun"],
-        "event": "10th Asia-Pacific Conference on Plasma Physics, Busan, South Korea",
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
         "format": "Poster MF1P-20",
     },
     {
         "date": "2026-10-15",
         "title": "Intrinsic Error Field Diagnosis in KSTAR via Cross-Geometry Compass Scans and Rotating-RMP Validation",
         "authors": ["Gwang-Geun Seo"],
-        "event": "10th Asia-Pacific Conference on Plasma Physics, Busan, South Korea",
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
         "format": "Poster MF3P-20",
+    },
+    {
+        "date": "2026-10-12",
+        "title": "Intrinsic Error Field Diagnosis in KSTAR via Cross-Geometry Compass Scans and Rotating-RMP Validation",
+        "authors": [
+            "Gwang-Geun Seo",
+            "Yeongsun Lee",
+            "Sungjun Han",
+            "Jayhyun Kim",
+            "June-Woo Juhn",
+            "Seong-Moo Yang",
+            "Jong-Kyu Park",
+        ],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Oral talk MF3-1-O1",
+    },
+    {
+        "date": "2026-10-15",
+        "title": "Optimizing K-DEMO Scenarios with MHD Stability Assessment and 3D Field Control",
+        "authors": [
+            "Jaebeom Cho",
+            "Jaemyoung Lee",
+            "Seahyun Jo",
+            "Sungjun Han",
+            "Hyun-Su Kim",
+            "Jaemin Kwon",
+            "Bonggeun Hong",
+            "Christopher Hansen",
+            "Jong-Kyu Park",
+        ],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Oral talk MF1-8-O1",
+    },
+    {
+        "date": "2026-10-12",
+        "title": "Optimization of Core Configurations and Edge Magnetic Topology in a Flexible Stellarator",
+        "authors": ["Jonghyeon Ko", "Junyoung Jang", "Seungho Lee", "Jaebeom Cho", "Seahyun Jo", "Jong-Kyu Park"],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Oral talk MF1-2-O1",
+    },
+    {
+        "date": "2026-10-12",
+        "title": "Sensitivity of quasisymmetry on nonambipolar transport in flexible stellarators",
+        "authors": ["Jong-Kyu Park"],
+        "author_note": (
+            "on behalf of the Korean flexible stellarator project team and collaborators at Princeton University "
+            "and the National Institute for Fusion Science in Japan"
+        ),
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Invited oral talk MF1-2-I5",
+    },
+    {
+        "date": "2026-10-15",
+        "title": "Perturbed Equilibrium Approach for Stability in Stellarators",
+        "authors": ["Junyoung Jang", "Jacob Halpern", "Jaemyoung Lee", "Nikolas C. Logan", "Jong-Kyu Park"],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Poster MF1P-5",
+    },
+    {
+        "date": "2026-10-15",
+        "title": "Velocity-Space Dependence of Guiding Center Drift Geometry in Three-Dimensional Magnetic Fields",
+        "authors": ["Jungbien Moon", "Taegeun Jeong", "Jong-Kyu Park"],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Poster FP-2",
+    },
+    {
+        "date": "2026-10-15",
+        "title": "Robustness and Effects of Quasi-Symmetric Magnetic Perturbation in KSTAR",
+        "authors": [
+            "Sungjun Han",
+            "Gwang-Geun Seo",
+            "Yeongsun Lee",
+            "Seahyun Jo",
+            "Min-woo Kim",
+            "Gun-Yeong Park",
+            "Seong-Moo Yang",
+            "Jeongwon Lee",
+            "Jong-Kyu Park",
+        ],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Poster MF3P-2",
+    },
+    {
+        "date": "2026-10-15",
+        "title": "Runaway Electron Mitigation Scenario Development in Compact Pilot Device",
+        "authors": ["Hyun-Su Kim", "Yeongsun Lee", "Gwangmin Koh", "Chanyoung Lee", "Jayhyun Kim", "Jong-Kyu Park"],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Poster MF1P-14",
+    },
+    {
+        "date": "2026-10-15",
+        "title": "Development of a 3D Beam Tracing Code for Broad Physics Applications",
+        "authors": ["Tchanou Park", "Yeongsun Lee", "Jaebeom Cho", "Sungjun Han", "Jong-Kyu Park"],
+        "event": ASIA_PACIFIC_PLASMA_PHYSICS_2026,
+        "format": "Poster MF2P-13",
     },
     {
         "date": "2026-09-29",
@@ -569,6 +717,154 @@ PRESENTATIONS = [
         "authors": ["Yeongsun Lee"],
         "event": "Sang Hee Hong Early-Career Research Award Symposium, Seoul, South Korea",
         "format": "Symposium talk",
+    },
+    {
+        "date": "2026-09-10",
+        "title": "Extended Resonant Layer Responses to Non-Axisymmetric Magnetic Perturbations in Two-Fluid, Drift-MHD Regimes",
+        "authors": ["Yeongsun Lee", "Jace Waybright", "Yong-Su Na", "Jong-Kyu Park"],
+        "event": H_MODE_WORKSHOP_2026,
+        "format": "Poster",
+    },
+    {
+        "date": "2026-09-10",
+        "title": (
+            "Understanding 3D plasma response for ELM and error field control in "
+            "MAST-U Spherical Tokamak using a perturbed equilibrium approach"
+        ),
+        "authors": ["Hong-Sik Yun", "David A. Ryan", "Yeongsun Lee", "Lucy Kogan", "Cameron Olde", "Jong-Kyu Park"],
+        "event": H_MODE_WORKSHOP_2026,
+        "format": "Poster",
+    },
+    {
+        "date": "2026-09-10",
+        "title": "Extended validation of Quasi-Symmetric Magnetic Perturbations in KSTAR H-mode",
+        "authors": [
+            "Sungjun Han",
+            "Gwang-Geun Seo",
+            "Yeongsun Lee",
+            "Seahyun Jo",
+            "Min-woo Kim",
+            "Gun-Yeong Park",
+            "Seong-Moo Yang",
+            "Jeongwon Lee",
+            "Jong-Kyu Park",
+        ],
+        "event": H_MODE_WORKSHOP_2026,
+        "format": "Poster",
+    },
+    {
+        "date": "2026-07-02",
+        "title": "Torque-aware error field correction for ITER using quasi-symmetric magnetic perturbations",
+        "authors": ["Gwang-Geun Seo", "Sungjun Han", "M. Dubrov", "Jong-Kyu Park"],
+        "event": EUROPEAN_PLASMA_PHYSICS_2026,
+        "format": "Poster P3.1042",
+    },
+    {
+        "date": "2026-06-29",
+        "title": (
+            "Understanding 3D plasma response for ELM and error field control in "
+            "MAST-U Spherical Tokamak using a perturbed equilibrium approach"
+        ),
+        "authors": ["Hong-Sik Yun", "David A. Ryan", "Yeongsun Lee", "Lucy Kogan", "Cameron Olde", "Jong-Kyu Park"],
+        "event": EUROPEAN_PLASMA_PHYSICS_2026,
+        "format": "Poster P1.1230",
+    },
+    {
+        "date": "2026-06-02",
+        "title": "Analysis of K-DEMO MHD Instabilities and 3D Coil Design",
+        "authors": [
+            "Jaebeom Cho",
+            "Jaemyoung Lee",
+            "Seahyun Jo",
+            "Sungjun Han",
+            "Jaemin Kwon",
+            "Bonggeun Hong",
+            "Christopher Hansen",
+            "Jong-Kyu Park",
+        ],
+        "event": STOCHASTICITY_WORKSHOP_2026,
+        "format": "Poster",
+    },
+    {
+        "date": "2026-06-02",
+        "title": "Extended MHD Analysis of 3-D Field Optimization",
+        "authors": ["Seahyun Jo", "Sungjun Han", "Andreas Kleiner", "Taegeun Jeong", "Jaebeom Cho", "Jong-Kyu Park"],
+        "event": STOCHASTICITY_WORKSHOP_2026,
+        "format": "Poster",
+    },
+    {
+        "date": "2026-04-23",
+        "title": "Design study of a flexible stellarator with multiple optimized equilibria",
+        "authors": [
+            "Taegeun Jeong",
+            "Jonghyeon Ko",
+            "Junyoung Jang",
+            "Seungho Lee",
+            "Seahyun Jo",
+            "Hengqian Liu",
+            "Guodong Yu",
+            "Caoxiang Zhu",
+            "Jong-Kyu Park",
+        ],
+        "event": STELLARATOR_HELIOTRON_WORKSHOP_2026,
+        "format": "Poster P2.43",
+    },
+    {
+        "date": "2026-04-23",
+        "title": "Virtual Coil Winding Surface Reconstruction from Modular Coils",
+        "authors": ["Jonghyeon Ko", "Taegeun Jeong", "Jong-Kyu Park"],
+        "event": STELLARATOR_HELIOTRON_WORKSHOP_2026,
+        "format": "Poster P2.46",
+    },
+    {
+        "date": "2026-04-21",
+        "title": "Effect of Radial Electric Field on Neoclassical Transport and Viscosity Mode Spectra in Stellarators",
+        "authors": ["Seungho Lee", "Shinsuke Satake", "Jong-Kyu Park"],
+        "event": STELLARATOR_HELIOTRON_WORKSHOP_2026,
+        "format": "Poster P1.35",
+    },
+    {
+        "date": "2026-04-21",
+        "title": "Perturbed Equilibrium Approach for Stability in Stellarators",
+        "authors": ["Junyoung Jang", "Jaemyoung Lee", "Jong-Kyu Park"],
+        "event": STELLARATOR_HELIOTRON_WORKSHOP_2026,
+        "format": "Poster P1.14",
+    },
+    {
+        "date": "2026-04-21",
+        "end_date": "2026-04-24",
+        "title": (
+            "Radial Modification of Drift Surfaces of Passing Particles in Three-Dimensional Magnetic Fields "
+            "and Its Application to Coil–Plasma Geometry Analysis"
+        ),
+        "authors": ["Jungbien Moon", "Taegeun Jeong", "Jong-Kyu Park"],
+        "event": KOREAN_PHYSICAL_SOCIETY_SPRING_2026,
+        "format": "Poster",
+    },
+    {
+        "date": "2026-04-21",
+        "end_date": "2026-04-24",
+        "title": "Virial Analysis and Global Energy Confinement Scaling in the VEST Spherical Tokamak",
+        "authors": [
+            "Hong-Sik Yun",
+            "Sunjae Lee",
+            "Laurent Terzolo",
+            "Gunwoo Nam",
+            "Jongmin Lee",
+            "Y. S. Hwang",
+            "VEST Team",
+            "Jong-Kyu Park",
+        ],
+        "event": KOREAN_PHYSICAL_SOCIETY_SPRING_2026,
+        "format": "Poster",
+    },
+    {
+        "date": "2026-04-21",
+        "end_date": "2026-04-24",
+        "title": "MHD Stability and Disruption Analysis for Korean Compact Pilot Device",
+        "authors": ["Jong-Kyu Park", "Yeongsun Lee", "Jaebeom Cho", "Jaemyoung Lee", "Seahyun Jo", "Hyun-Su Kim"],
+        "event": KOREAN_PHYSICAL_SOCIETY_SPRING_2026,
+        "format": "Oral talk",
     },
     {
         "date": "2025-11-19",
@@ -790,7 +1086,8 @@ PRESENTATIONS = [
         "date": "2025",
         "title": "Leveraging Quasi-symmetry between Tokamaks and Stellarators",
         "authors": ["Jong-Kyu Park"],
-        "author_note": "on behalf of 3DST group in SNU and KSTAR",
+        "represented_group": "3DST group",
+        "author_note": "in SNU and KSTAR",
         "event": "Korean Physical Society Spring Meeting, Daejeon Convention Center, Daejeon, South Korea",
         "format": "Oral talk",
     },
