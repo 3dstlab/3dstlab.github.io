@@ -416,7 +416,7 @@ PEOPLE_GROUPS = [
                 "name": "Jonghyeon Ko",
                 "slug": "jonghyeon-ko",
                 "interest": "Flexible stellarator configurations and coil design",
-                "photo": "jonghyeon_ko.webp",
+                "photo": "jonghyeon_ko_new.webp",
                 "education": [
                     ("Integrated M.S.–Ph.D. program in Nuclear Engineering", "Seoul National University", "Since 2026"),
                     ("B.S. in Nuclear Engineering", "Seoul National University", "2026"),
