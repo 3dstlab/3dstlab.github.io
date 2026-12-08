@@ -502,6 +502,9 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
 .member-intro .member-meta { margin-top: .3rem; }
 .member-hero .member-email { color: var(--aqua); }
 .member-hero .member-meta a:focus-visible { outline-color: var(--aqua); }
+.member-profile-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .85rem; font-size: .92rem; }
+.member-profile-links a { color: var(--aqua); text-underline-offset: .2em; }
+.member-profile-links a:focus-visible { outline-color: var(--aqua); }
 .alumni-summary { max-width: 64ch; margin-top: .65rem; color: #bdcbd5; font-size: clamp(.9rem, 2vw, 1.05rem); line-height: 1.5; }
 .alumni-summary p + p { margin-top: .35rem; }
 .alumni-degree { color: var(--white); font-weight: 650; }
@@ -615,9 +618,12 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
   padding-inline: var(--level-indent) var(--year-padding);
   border-inline-start: 1px solid var(--line);
 }
-.presentation-conference-disclosure + .presentation-conference-disclosure { border-top: 1px solid var(--line); }
+.presentation-conference-disclosure + .presentation-conference-disclosure,
+.profile-conference + .profile-conference { border-top: 1px solid var(--line); }
 .presentation-conference-disclosure > summary { padding: .95rem .1rem; }
-.presentation-conference-disclosure > summary > :is(h3, h4) {
+.profile-conference > h4 { padding: .95rem .1rem; }
+.presentation-conference-disclosure > summary > :is(h3, h4),
+.profile-conference > h4 {
   font-family: inherit;
   font-size: clamp(1.05rem, 1.65vw, 1.25rem);
   font-weight: 600;
@@ -625,18 +631,18 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
   letter-spacing: -.01em;
   overflow-wrap: anywhere;
 }
-.presentation-conference-disclosure > .presentation-list {
+:is(.presentation-conference-disclosure, .profile-conference) > .presentation-list {
   margin-inline-start: .1rem;
   padding-inline-start: var(--level-indent);
   border-inline-start: 1px solid var(--line);
 }
-.presentation-conference-disclosure > .presentation-list > :last-child { border-bottom: 0; }
+:is(.presentation-conference-disclosure, .profile-conference) > .presentation-list > :last-child { border-bottom: 0; }
 .presentation-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .presentation-item { padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
 .presentation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem .65rem; }
 .presentation-date { color: var(--accent); font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .presentation-formats { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
-.presentation-format, .member-group-badge {
+.presentation-format, .member-group-badge, .first-author-badge {
   padding: .11rem .58rem;
   border: 1px solid #c5ddd8;
   border-radius: 999px;
@@ -646,6 +652,8 @@ a.member-group-badge:hover { background: #d8ede7; border-color: #82afa5; }
   font-weight: 650;
   line-height: 1.35;
 }
+.first-author-badge { display: inline-block; border-color: #ced9e5; background: #eef3f8; color: #3a4f69; white-space: nowrap; }
+.publication-meta .first-author-badge { margin-inline-start: .3rem; }
 .presentation-event { min-width: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .presentation-location { white-space: nowrap; }
 .publication-index .publication-byline, .presentation-context { max-width: 78ch; margin-top: .5rem; color: var(--muted); font-size: .96rem; line-height: 1.65; }

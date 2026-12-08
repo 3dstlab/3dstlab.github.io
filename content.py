@@ -289,6 +289,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Dr. Yeongsun Lee",
                 "slug": "yeongsun-lee",
+                "orcid": "https://orcid.org/0000-0003-4474-416X",
                 "interest": "Runaway electrons and resonant layer response",
                 "email": "leeys1996@snu.ac.kr",
                 "photo": "yeongsun_lee.webp",
@@ -305,6 +306,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Hong-Sik Yun",
                 "slug": "hong-sik-yun",
+                "orcid": "https://orcid.org/0009-0004-4693-1932",
                 "interest": "3D MHD, IMAS, and spherical tokamaks",
                 "research_group": "reactor-design",
                 "email": "peppertonic18@snu.ac.kr",
@@ -317,6 +319,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Seahyun Jo",
                 "slug": "seahyun-jo",
+                "orcid": "https://orcid.org/0009-0003-7673-107X",
                 "interest": "MHD and computational physics",
                 "research_group": "3d-physics",
                 "email": "goraering@snu.ac.kr",
@@ -329,6 +332,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Sungjun Han",
                 "slug": "sungjun-han",
+                "orcid": "https://orcid.org/0009-0005-2315-1324",
                 "interest": "Transport in KSTAR with 3D field perturbations",
                 "research_group": "3d-physics",
                 "email": "terahan00@snu.ac.kr",
@@ -353,6 +357,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Junyoung Jang",
                 "slug": "junyoung-jang",
+                "orcid": "https://orcid.org/0009-0009-1884-7625",
                 "interest": "3D plasma instabilities",
                 "research_group": "stellarator",
                 "email": "jy021125@snu.ac.kr",
@@ -365,6 +370,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Seungho Lee",
                 "slug": "seungho-lee",
+                "orcid": "https://orcid.org/0009-0000-8019-5669",
                 "interest": "Stellarator neoclassical transport",
                 "research_group": "stellarator",
                 "email": "dltmdgh0423@snu.ac.kr",
@@ -394,6 +400,8 @@ PEOPLE_GROUPS = [
             {
                 "name": "Gwang-Geun Seo",
                 "slug": "gwang-geun-seo",
+                "orcid": "https://orcid.org/0009-0006-9942-1201",
+                "scholar": "https://scholar.google.com/citations?user=KTO61GYAAAAJ",
                 "interest": "3D MHD, error field correction, and commercial fusion",
                 "research_group": "3d-physics",
                 "email": "tjrhkdrms@snu.ac.kr",
@@ -430,6 +438,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Tchanou Park",
                 "slug": "tchanou-park",
+                "orcid": "https://orcid.org/0009-0008-1471-2013",
                 "interest": "3D beam tracing and wave–particle interactions",
                 "research_group": "stellarator",
                 "email": "ignatius@snu.ac.kr",
@@ -442,6 +451,7 @@ PEOPLE_GROUPS = [
             {
                 "name": "Jonghyeon Ko",
                 "slug": "jonghyeon-ko",
+                "orcid": "https://orcid.org/0009-0003-0643-0116",
                 "interest": "Flexible stellarator configurations and coil design",
                 "research_group": "stellarator",
                 "email": "rhwhdgus@snu.ac.kr",
@@ -500,6 +510,19 @@ PEOPLE_GROUPS = [
             },
         ],
     },
+    {
+        "title": "Research Members",
+        "people": [
+            {
+                "name": "Jonghyuk Lee",
+                "slug": "jonghyuk-lee",
+                "interest": "Stellarator divertor optimization and edge physics",
+                "research_group": "stellarator",
+                "email": "qpprsun1234@snu.ac.kr",
+                "photo": "jonghyuk_lee.webp",
+            },
+        ],
+    },
 ]
 
 ALUMNI_GROUPS = [
@@ -509,6 +532,7 @@ ALUMNI_GROUPS = [
             {
                 "name": "Taegeun Jeong",
                 "slug": "taegeun-jeong",
+                "orcid": "https://orcid.org/0009-0003-8042-6940",
                 "roster_degree": "M.S. in Nuclear Engineering, 2026, SNU",
                 "roster_position": "Currently in the Ph.D. program at UW–Madison",
                 "photo": "taegeun_jeong.webp",
@@ -526,6 +550,7 @@ ALUMNI_GROUPS = [
             {
                 "name": "Sunjae Lee",
                 "slug": "sunjae-lee",
+                "orcid": "https://orcid.org/0009-0002-4015-578X",
                 "roster_degree": "B.S. in Physics and Computer Science, 2026, SNU",
                 "roster_position": "Currently in the Ph.D. program at Columbia (APAM)",
                 "profile_degree": "B.S. in Physics and Computer Science, 2026, SNU (College of Liberal Studies)",
@@ -537,6 +562,7 @@ ALUMNI_GROUPS = [
             {
                 "name": "Junsang Hwang",
                 "slug": "junsang-hwang",
+                "orcid": "https://orcid.org/0009-0002-5249-5407",
                 "roster_degree": "B.S. in Physics, 2025, SNU",
                 "roster_position": "Currently in the Ph.D. program at Princeton (PPPL)",
                 "current_affiliation": (

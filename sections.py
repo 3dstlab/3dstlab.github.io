@@ -22,6 +22,7 @@ TEAM_SLUG = "team"
 RESEARCH_AREAS = {area["id"]: area for area in RESEARCH}
 PROFESSOR_PUBLICATION_NAMES = (PROFESSOR["name"], "J.-K. Park")
 PRESENTATION_FORMAT_ORDER = {"Oral": 0, "Poster": 1}
+FIRST_AUTHOR_BADGE = '<span class="first-author-badge">First author</span>'
 TEAM_PROFILES = [
     (person, section)
     for section, groups in (("members", PEOPLE_GROUPS), ("alumni", ALUMNI_GROUPS))
@@ -172,6 +173,14 @@ def member_metadata(person, *, profile_prefix=None):
     return f'<div class="member-meta">{"".join(items)}</div>' if items else ""
 
 
+def member_profile_links(person):
+    links = []
+    for field, label in (("orcid", "ORCID"), ("scholar", "Google Scholar")):
+        if url := person.get(field):
+            links.append(f'<a href="{escape(url)}">{label}</a>')
+    return f'<div class="member-profile-links">{"".join(links)}</div>' if links else ""
+
+
 def people_grid(people):
     cards = []
     for person in people:
@@ -311,7 +320,7 @@ def professor_award(award):
     """
 
 
-def publication_card(number, publication, *, heading_level=2, highlighted_authors=(), author_links=None):
+def publication_card(number, publication, *, heading_level=2, highlighted_authors=(), author_links=None, first_author=False):
     citation = publication.get("citation")
     if citation is None:
         citation = f"{publication['year']} · {publication['journal']}"
@@ -327,9 +336,10 @@ def publication_card(number, publication, *, heading_level=2, highlighted_author
             author = f"<strong>{author}</strong>"
         conjunction = "and " if name.startswith("and ") else ""
         authors.append(f"{conjunction}{author}")
+    badge = f" {FIRST_AUTHOR_BADGE}" if first_author else ""
     return f"""
     <article class="publication-item" id="paper-{number}" data-publication-entry>
-      <p class="publication-meta">{escape(citation)}</p>
+      <p class="publication-meta">{escape(citation)}{badge}</p>
       <h{heading_level}><a href="{escape(publication['source'])}">{escape(publication['title'])}</a></h{heading_level}>
       <p class="publication-byline">{', '.join(authors)}</p>
     </article>
@@ -366,6 +376,7 @@ def publication_archive(publications, *, member_slug=None):
                 number, paper, heading_level=year_heading_level + 1,
                 highlighted_authors=(author_credit,) if author_credit else (),
                 author_links=None if is_profile else publication_author_links(paper),
+                first_author=is_profile and paper["authors"].split(", ", 1)[0] == author_credit,
             )
             for number, paper, author_credit in items
         )
@@ -407,7 +418,7 @@ def presentation_sort_key(item):
     return format_rank, surname, given_name
 
 
-def presentation_item(item, conference, highlighted_authors, *, heading_level, author_links, highlight_group):
+def presentation_date(conference):
     start = date.fromisoformat(conference["start_date"])
     timing = f'<time datetime="{start.isoformat()}">{start.day} {start:%b}</time>'
     if end_date := conference.get("end_date"):
@@ -417,10 +428,25 @@ def presentation_item(item, conference, highlighted_authors, *, heading_level, a
             f'<time datetime="{start.isoformat()}">{first_day}</time>–'
             f'<time datetime="{end.isoformat()}">{end.day} {end:%b}</time>'
         )
+    return timing
+
+
+def presentation_item(item, conference, highlighted_authors, *, heading_level, author_links, profile_author=None):
     badges = " ".join(
         f'<span class="presentation-format">{escape(label)}</span>'
         for label in sorted(item["formats"], key=presentation_format_rank)
     )
+    if profile_author == item["authors"][0]:
+        badges = f"{badges} {FIRST_AUTHOR_BADGE}"
+    formats = f'<span class="presentation-formats">{badges}</span>'
+    metadata = formats
+    if profile_author is None:
+        metadata = f"""
+        <span class="presentation-date">{presentation_date(conference)}</span>
+        {formats}
+        <span class="presentation-event">
+          <span class="presentation-conference">{escape(conference['name'])}</span> ·&nbsp;<span class="presentation-location">{escape(conference['location'])}</span>
+        </span>"""
 
     authors = []
     for name in item["authors"]:
@@ -433,19 +459,13 @@ def presentation_item(item, conference, highlighted_authors, *, heading_level, a
     byline = ", ".join(authors)
     if group := item.get("represented_group"):
         group_credit = f"on behalf of {escape(group)}"
-        byline += f" <strong>{group_credit}</strong>" if highlight_group else f" {group_credit}"
+        byline += f" <strong>{group_credit}</strong>" if profile_author is None else f" {group_credit}"
     if note := item.get("author_note"):
         byline += f" {escape(note)}"
 
     return f"""
     <li class="presentation-item">
-      <p class="presentation-meta">
-        <span class="presentation-date">{timing}</span>
-        <span class="presentation-formats">{badges}</span>
-        <span class="presentation-event">
-          <span class="presentation-conference">{escape(conference['name'])}</span> ·&nbsp;<span class="presentation-location">{escape(conference['location'])}</span>
-        </span>
-      </p>
+      <p class="presentation-meta">{metadata}</p>
       <h{heading_level} class="presentation-title">{escape(item['title'])}</h{heading_level}>
       <p class="presentation-context">{byline}</p>
     </li>
@@ -474,17 +494,31 @@ def presentation_archive(presentations, *, author_links=None, profile_author=Non
                 presentation_item(
                     item, conference, highlighted_authors,
                     heading_level=conference_heading_level + 1,
-                    author_links=links, highlight_group=not is_profile,
+                    author_links=links, profile_author=profile_author,
                 )
                 for item in sorted(talks_by_conference[key], key=presentation_sort_key)
             )
-            conferences.append(f"""
+            timing = (
+                f'<span class="presentation-disclosure-location">·&nbsp;'
+                f'<span class="presentation-date">{presentation_date(conference)}</span></span>'
+                if is_profile else ""
+            )
+            heading = f"""<h{conference_heading_level}>
+                {escape(conference['name'])}
+                <span class="presentation-disclosure-location">·&nbsp;{escape(conference['location'])}</span>
+                {timing}
+              </h{conference_heading_level}>"""
+            if is_profile:
+                conferences.append(f"""
+            <section class="profile-conference">
+              {heading}
+              <ul class="presentation-list">{records}</ul>
+            </section>
+            """)
+            else:
+                conferences.append(f"""
             <details class="presentation-conference-disclosure">
-              <summary>
-                <h{conference_heading_level}>
-                  {escape(conference['name'])} <span class="presentation-disclosure-location">·&nbsp;{escape(conference['location'])}</span>
-                </h{conference_heading_level}>
-              </summary>
+              <summary>{heading}</summary>
               <ul class="presentation-list">{records}</ul>
             </details>
             """)
@@ -578,6 +612,7 @@ def member_page(person, roster_section):
         <div>
           <a class="member-back" href="../#{roster_section}">← Team</a>
           <h1>{escape(name)}</h1>{profile_summary}{member_metadata(person, profile_prefix='../../')}
+          {member_profile_links(person)}
         </div>
         <img class="member-portrait" src="../../assets/portraits/{photo}" width="540" height="405"
              alt="" decoding="async">
