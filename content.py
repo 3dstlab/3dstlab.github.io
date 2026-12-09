@@ -583,7 +583,10 @@ NEWS = [
     {
         "date": "2026-10-16",
         "title": "Hong-Sik, Jaemyoung, and Gwang-Geun received Poster Prizes at AAPPS-DPP 2026",
-        "summary": "The prizes were presented on the final day of the conference in Busan, South Korea.",
+        "summary": (
+            "The prizes were presented on the final day of the conference in Busan, South Korea. "
+            "Well done, Hong-Sik, Jaemyoung, and Gwang-Geun!"
+        ),
         "gallery": {
             "photos": [
                 ("aapps-dpp-2026-award-group.webp", "Poster Prize recipients holding certificates on stage", 1920, 1440),
@@ -600,7 +603,8 @@ NEWS = [
             "University’s Department of Nuclear Engineering and supports the development of plasma science in Korea. "
             "It recognizes doctoral graduates of the university’s Energy Systems Engineering program for outstanding "
             "dissertations in plasma and fusion research. At the award symposium, Yeongsun presented research on "
-            "runaway electrons during tokamak startup."
+            "runaway electrons during tokamak startup. "
+            "Warm congratulations to Dr. Lee on this well-deserved recognition."
         ),
         "gallery": {
             "photos": [
@@ -634,12 +638,12 @@ NEWS = [
     },
     {
         "date": "2026-07-07",
-        "title": "First 3DST Lab Workshop on Daebudo",
+        "title": "1st 3DST Lab Workshop on Daebudo",
         "summary": "The lab gathered on Daebudo, South Korea, for a two-day workshop on July 7–8, 2026.",
         "gallery": {
             "aside_photo": ("daebudo-workshop-2026-catch.webp", "You made it, Jonghyeon!"),
             "photos": [
-                ("daebudo-workshop-2026-group.webp", "The 3DST group at its first lab workshop on Daebudo", 1920, 1080),
+                ("daebudo-workshop-2026-group.webp", "The 3DST group at its 1st lab workshop on Daebudo", 1920, 1080),
                 ("daebudo-workshop-2026-catch.webp", "Jonghyeon Ko holds up the fish he caught during the workshop", 1028, 1440),
             ],
         },
@@ -665,7 +669,7 @@ NEWS = [
     {
         "date": "2025-09-26",
         "title": "Seungho won a Best Poster Award at AAPPS-DPP",
-        "summary": "The award was presented at the AAPPS-DPP conference in Fukuoka, Japan.",
+        "summary": "The award was presented at the AAPPS-DPP conference in Fukuoka, Japan. Great work, Seungho!",
         "gallery": {
             "photos": [
                 ("aapps-dpp-2025-poster-award.webp", "Poster award recipients holding certificates on stage", 1920, 865),
@@ -675,7 +679,10 @@ NEWS = [
     {
         "date": "2025-09-22",
         "title": "Yeongsun received the Kunioki Mima U30 Award",
-        "summary": "AAPPS-DPP recognized Yeongsun in the magnetic fusion category in Fukuoka, Japan.",
+        "summary": (
+            "AAPPS-DPP recognized Yeongsun in the magnetic fusion category in Fukuoka, Japan. "
+            "Congratulations, Dr. Lee, on this achievement."
+        ),
         "gallery": {
             "photos": [
                 ("aapps-dpp-2025-mima-u30-award.webp", "The Kunioki Mima U30 Award being presented on stage", 1440, 1920),
@@ -685,7 +692,7 @@ NEWS = [
     {
         "date": "2025-07-04",
         "title": "Hong-Sik won Best Poster Award at the ITER School",
-        "summary": "The poster was recognized at the 2025 ITER School.",
+        "summary": "The poster was recognized at the 2025 ITER School. Well done, Hong-Sik!",
         "gallery": {
             "photos": [
                 ("iter-school-2025-poster-award.webp", "A speaker with a microphone at the ITER International School ceremony", 1920, 1081),
@@ -695,7 +702,7 @@ NEWS = [
     {
         "date": "2025-06-13",
         "title": "Seungho won a Best Poster Award at IFPC",
-        "summary": "The fourth International Fusion and Plasma Conference was held in Daejeon, South Korea.",
+        "summary": "The 4th International Fusion and Plasma Conference was held in Daejeon, South Korea. Well done, Seungho!",
         "gallery": {
             "photos": [
                 ("ifpc-2025-poster-award.webp", "The Best Poster Award presented on stage with Seungho’s poster title projected behind it", 1920, 1440),
@@ -705,7 +712,10 @@ NEWS = [
     {
         "date": "2025-06-10",
         "title": "Jong-Kyu Park received an Award of Appreciation at IFPC",
-        "summary": "Professor Park was recognized at the fourth IFPC in Daejeon, South Korea.",
+        "summary": (
+            "Professor Park was recognized at the 4th IFPC in Daejeon, South Korea. "
+            "We extend our sincere congratulations to Professor Park on this honor."
+        ),
         "gallery": {
             "photos": [
                 ("fusion-forum-2025-award-presentation.webp", "The forum screen recognizes Professor Park’s contributions to plasma control at KSTAR", 1400, 1050),
@@ -727,7 +737,10 @@ NEWS = [
     {
         "date": "2024-06-28",
         "title": "Taegeun won a Best Student Poster Award at IFPC",
-        "summary": "The award was presented at the third International Fusion and Plasma Conference in Seoul, South Korea.",
+        "summary": (
+            "The award was presented at the 3rd International Fusion and Plasma Conference in Seoul, South Korea. "
+            "Great job, Taegeun!"
+        ),
     },
 ]
 
