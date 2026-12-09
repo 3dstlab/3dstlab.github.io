@@ -461,6 +461,11 @@ PEOPLE_GROUPS = [
                     ("B.S. in Nuclear Engineering", "Seoul National University", "2026"),
                 ],
             },
+        ],
+    },
+    {
+        "title": "Undergraduate researchers",
+        "people": [
             {
                 "name": "Gwangmin Koh",
                 "slug": "gwangmin-koh",
@@ -468,7 +473,10 @@ PEOPLE_GROUPS = [
                 "research_group": "tokamak",
                 "email": "kmkm2201@snu.ac.kr",
                 "photo": "gwangmin_koh.webp",
-                "education": [("B.S. studies in Nuclear Engineering", "Seoul National University", "Started 2023")],
+                "education": [
+                    ("Integrated M.S.–Ph.D. program", "", "Expected start in 2027"),
+                    ("B.S. in Nuclear Engineering", "Seoul National University", "Expected graduation in 2027"),
+                ],
             },
             {
                 "name": "Jaehyun Kwak",
@@ -476,20 +484,21 @@ PEOPLE_GROUPS = [
                 "interest": "Tearing mode instabilities",
                 "email": "jhkwag@snu.ac.kr",
                 "photo": "jaehyun_kwag.webp",
-                "education": [("B.S. studies in Physics", "Seoul National University", "Started 2021")],
+                "education": [
+                    ("Integrated M.S.–Ph.D. program", "", "Expected start in 2027"),
+                    ("B.S. in Physics", "Seoul National University", "Expected graduation in 2027"),
+                ],
             },
             {
                 "name": "Dokyung Kim",
                 "slug": "dokyung-kim",
                 "interest": "MHD and computational physics",
                 "photo": "dokyung_kim.webp",
-                "education": [("B.S. studies in Physics", "Ulsan National Institute of Science and Technology", "Started 2023")],
+                "education": [
+                    ("Integrated M.S.–Ph.D. program", "", "Expected start in 2027"),
+                    ("B.S. in Physics", "Ulsan National Institute of Science and Technology", "Expected graduation in 2027"),
+                ],
             },
-        ],
-    },
-    {
-        "title": "Undergraduate researchers",
-        "people": [
             {
                 "name": "Yeram Kwon",
                 "slug": "yeram-kwon",

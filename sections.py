@@ -29,6 +29,7 @@ TEAM_PROFILES = [
     for group in groups
     for person in group["people"]
 ]
+MEMBER_SLUGS = {person["slug"] for person, section in TEAM_PROFILES if section == "members"}
 ALUMNI_PHOTOS = {
     path.stem.casefold().replace("_", "-").replace(" ", "-"): f"alumni/{path.name}"
     for path in sorted((Path(__file__).parent / "docs/assets/portraits/alumni").glob("*"))
@@ -170,6 +171,8 @@ def member_metadata(person, *, profile_prefix=None):
                 f'<a class="member-group-badge" href="{profile_prefix}research/{escape(group)}/" '
                 f'title="{escape(area["title"])}">{label}</a>'
             )
+    elif person["slug"] in MEMBER_SLUGS:
+        items.append('<span class="member-group-badge">TBD</span>')
     return f'<div class="member-meta">{"".join(items)}</div>' if items else ""
 
 
@@ -574,7 +577,8 @@ def member_page(person, roster_section):
         description = f"Research interests, education, publications, and presentations for {name} at the 3DST Laboratory."
         publications_heading, presentations_heading = "Publications", "Presentations"
         education = "".join(
-            f'<li><strong>{escape(program)}</strong><span>{escape(institution)}</span>'
+            f'<li><strong>{escape(program)}</strong>'
+            + (f'<span>{escape(institution)}</span>' if institution else "")
             + (f'<span class="member-education-period">{escape(period)}</span>' if period else "")
             + "</li>"
             for program, institution, period in person.get("education", [])
