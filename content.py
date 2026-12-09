@@ -508,11 +508,6 @@ PEOPLE_GROUPS = [
                 "photo": "sangwon_kim.webp",
                 "education": [("B.S. program in Nuclear Engineering", "Seoul National University", "Since 2024")],
             },
-        ],
-    },
-    {
-        "title": "Research Members",
-        "people": [
             {
                 "name": "Jonghyuk Lee",
                 "slug": "jonghyuk-lee",
@@ -711,11 +706,66 @@ NEWS = [
 ]
 
 PRESENTATION_CONFERENCES = {
+    "kth-seminar-2026": {
+        "name": "KTH Royal Institute of Technology Invited Seminar",
+        "location": "Stockholm, Sweden",
+        "start_date": "2026-04-28",
+    },
+    "ipp-greifswald-seminar-2026": {
+        "name": "Max Planck Institute for Plasma Physics Invited Seminar",
+        "location": "Greifswald, Germany",
+        "start_date": "2026-04-21",
+    },
+    "pku-seminar-2025": {
+        "name": "Peking University Invited Seminar",
+        "location": "Beijing, China",
+        "start_date": "2025-10-22",
+    },
+    "iter-science-seminar-2022": {
+        "name": "ITER Organization Science Division Seminar",
+        "location": "Saint-Paul-lez-Durance, France",
+        "start_date": "2022-11-28",
+    },
+    "ipp-greifswald-seminar-2022": {
+        "name": "Max Planck Institute for Plasma Physics Invited Seminar",
+        "location": "Greifswald, Germany",
+        "start_date": "2022-11-08",
+    },
     "aps-dpp-2026": {
         "name": "68th Annual Meeting of the American Physical Society Division of Plasma Physics",
         "location": "Chicago, USA",
         "start_date": "2026-11-02",
         "end_date": "2026-11-06",
+    },
+    "trilateral-energetic-particles-2026": {
+        "name": "5th Trilateral International Workshop on Energetic Particle Physics",
+        "location": "Jeju, South Korea",
+        "start_date": "2026-11-19",
+        "end_date": "2026-11-21",
+    },
+    "itpea-ios-2026": {
+        "name": "37th International Tokamak Physics and Engineering Activity Meeting on Integrated Operation Scenarios",
+        "location": "Saint-Paul-lez-Durance, France",
+        "start_date": "2026-10-26",
+        "end_date": "2026-10-29",
+    },
+    "itpea-mdc-47-2026": {
+        "name": "47th International Tokamak Physics and Engineering Activity Topical Group Meeting on MHD, Disruptions and Control",
+        "location": "Seoul, South Korea",
+        "start_date": "2026-10-19",
+        "end_date": "2026-10-22",
+    },
+    "rem-2026": {
+        "name": "Joint 13th Runaway Electron Modelling and EUROfusion WPTE RT03 Analysis Meeting",
+        "location": "Stockholm, Sweden",
+        "start_date": "2026-06-15",
+        "end_date": "2026-06-18",
+    },
+    "itpea-mdc-46-2026": {
+        "name": "46th International Tokamak Physics and Engineering Activity Topical Group Meeting on MHD, Disruptions and Control",
+        "location": "Prague, Czech Republic",
+        "start_date": "2026-04-14",
+        "end_date": "2026-04-17",
     },
     "aapps-dpp-2026": {
         "name": "10th Asia-Pacific Conference on Plasma Physics",
@@ -830,9 +880,210 @@ PRESENTATION_CONFERENCES = {
         "start_date": "2024-06-24",
         "end_date": "2024-06-28",
     },
+    "itpa-ios-2024": {
+        "name": "32nd International Tokamak Physics Activity Integrated Operation Scenarios Topical Group Meeting",
+        "location": "Seoul, South Korea",
+        "start_date": "2024-05-07",
+        "end_date": "2024-05-10",
+    },
+    "ifpc-2023": {
+        "name": "2nd International Fusion and Plasma Conference",
+        "location": "Busan, South Korea",
+        "start_date": "2023-08-21",
+        "end_date": "2023-08-25",
+    },
+    "rem-2023": {
+        "name": "10th Runaway Electron Modelling Meeting",
+        "location": "Garching, Germany",
+        "start_date": "2023-06-19",
+        "end_date": "2023-06-23",
+    },
+    "eps-plasma-2022": {
+        "name": "48th European Physical Society Conference on Plasma Physics",
+        "location": "Online",
+        "start_date": "2022-06-27",
+        "end_date": "2022-07-01",
+    },
+    "rem-2022": {
+        "name": "9th Runaway Electron Modelling Meeting",
+        "location": "Garching, Germany",
+        "start_date": "2022-05-02",
+        "end_date": "2022-05-06",
+    },
+    "kps-spring-2021": {
+        "name": "Korean Physical Society Spring Meeting",
+        "location": "Online",
+        "start_date": "2021-04-21",
+        "end_date": "2021-04-23",
+    },
 }
 
 PRESENTATIONS = [
+    {
+        "conference": "trilateral-energetic-particles-2026",
+        "title": "Quantum-Mechanical Description of Inelastic Energy Straggling for Primary Runaway Electron Generation in Partially Ionized Plasmas",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "aps-dpp-2026",
+        "title": "Quantum-Mechanical Description of Inelastic Energy Straggling for Primary Runaway-Electron Generation in Partially-Ionized Plasmas",
+        "authors": ["Yeongsun Lee", "Pavel Aleynikov", "Jong-Kyu Park"],
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "itpea-ios-2026",
+        "title": "Self-consistent modelling of RE dynamics during tokamak startup",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "itpea-mdc-47-2026",
+        "title": "First benign termination experiment in KSTAR",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "itpea-mdc-47-2026",
+        "title": "Disruption mitigation and DMS overview in KSTAR",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Oral", "Focused session"],
+    },
+    {
+        "conference": "aapps-dpp-2026",
+        "title": "Quantum Kinetics of Fast-Electron Inelastic Collisions in Partially-Ionized Plasmas",
+        "authors": ["Yeongsun Lee", "Pavel Aleynikov", "Jong-Kyu Park"],
+        "formats": ["Oral", "Invited"],
+    },
+    {
+        "conference": "rem-2026",
+        "title": "Quantum Kinetics of Fast-Electron Inelastic Collisions in Partially-Ionized Plasmas",
+        "authors": ["Yeongsun Lee", "Pavel Aleynikov", "Jong-Kyu Park"],
+        "formats": ["Oral", "Remote"],
+    },
+    {
+        "conference": "itpea-mdc-46-2026",
+        "title": "Quantum Kinetics of Fast-Electron Inelastic Collisions in Partially-Ionized Plasmas",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "iaea-fec-2025",
+        "title": "Modelling of mildly relativistic runaway electrons: Development of reduced-kinetic model and validation in KSTAR ohmic startup",
+        "authors": [
+            "Yeongsun Lee", "Peter C. de Vries", "Pavel Aleynikov", "Hyun-Tae Kim", "Jeongwon Lee",
+            "Jinwoo Gwak", "Kikyung Park", "Geunho Nam", "Jong-Kyu Park", "Yong-Su Na",
+        ],
+        "formats": ["Oral", "Poster"],
+    },
+    {
+        "conference": "aapps-dpp-2025",
+        "title": "Binary Nature of Collisions Facilitates Runaway Electron Generation in Weakly Ionized Plasmas",
+        "authors": [
+            "Yeongsun Lee", "Pavel Aleynikov", "Peter C. de Vries", "Hyun-Tae Kim", "Jeongwon Lee",
+            "Mathias Hoppe", "Jong-Kyu Park", "Gyungjin Choi", "Jinwoo Gwak", "Yong-Su Na",
+        ],
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "eps-plasma-2025",
+        "title": "Resonant Layer Responses to Non-Axisymmetric Magnetic Perturbations in Two-Fluid, Drift-MHD Regimes",
+        "authors": ["Yeongsun Lee", "Jong-Kyu Park", "Jace Waybright", "Yong-Su Na"],
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "ifpc-2024",
+        "title": "Parallel Flow Response to Resonant Perturbations in High-β Plasmas",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "itpa-ios-2024",
+        "title": "Plasma burn-through modelling upgrade and validation",
+        "authors": ["Hyun-Tae Kim", "Yeongsun Lee"],
+        "formats": ["Oral", "Joint"],
+    },
+    {
+        "conference": "ifpc-2023",
+        "title": "Effects of parallel flow in resonant layer responses in perturbed tokamaks",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Poster"],
+    },
+    {
+        "conference": "rem-2023",
+        "title": "Kinetic modelling of runaway electron generation at the weakly ionized system",
+        "authors": [
+            "Yeongsun Lee", "Pavel Aleynikov", "Peter C. de Vries", "Mathias Hoppe",
+            "Hyun-Tae Kim", "J. W. Lee", "J. Decker", "Yong-Su Na",
+        ],
+        "formats": ["Oral", "Remote"],
+    },
+    {
+        "conference": "eps-plasma-2022",
+        "title": "Start-up runaway generation with neutral and low Z impurity reduced screening effects at the KSTAR Ohmic plasma",
+        "authors": ["Yeongsun Lee", "Peter C. de Vries", "Pavel Aleynikov", "J. Lee", "Y.-S. Lee", "Hyun-Tae Kim", "Yong-Su Na"],
+        "formats": ["Poster"],
+    },
+    {
+        "conference": "rem-2022",
+        "title": "Runaway electrons formation modelling of the KSTAR Ohmic start-up with relevant impurities",
+        "authors": ["Yeongsun Lee", "Peter C. de Vries", "Pavel Aleynikov", "J. W. Lee", "Y. S. Lee", "Hyun-Tae Kim", "Yong-Su Na"],
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "kps-spring-2021",
+        "title": "KSTAR Ohmic Start-Up Runaway/Supra-Thermal Electrons 2020",
+        "authors": ["Yeongsun Lee", "Yong-Su Na", "Peter C. de Vries"],
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "kth-seminar-2026",
+        "title": (
+            "Extended Resonant Layer Responses to Non-Axisymmetric Magnetic Perturbations "
+            "in Two-Fluid, Drift-MHD Regimes"
+        ),
+        "authors": ["Yeongsun Lee"],
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "ipp-greifswald-seminar-2026",
+        "title": (
+            "Extended Resonant Layer Responses to Non-Axisymmetric Magnetic Perturbations "
+            "in Two-Fluid, Drift-MHD Regimes"
+        ),
+        "authors": ["Yeongsun Lee"],
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "pku-seminar-2025",
+        "title": (
+            "Kinetic Theory of Inelastic Collisions Felt by Fast Electrons in Partially-Ionized Plasmas: "
+            "Its Implication on Runaway Electron Generation in Reactor Tokamak"
+        ),
+        "authors": ["Yeongsun Lee"],
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "iter-science-seminar-2022",
+        "title": "Fokker-Planck Simulations of Runaway Electron Generation During Tokamak Start-Up",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Oral"],
+    },
+    {
+        "conference": "ipp-greifswald-seminar-2022",
+        "title": "Modelling of Fast and Runaway Electrons in KSTAR and ITER Start-Up",
+        "authors": ["Yeongsun Lee"],
+        "author_note": "et al.",
+        "formats": ["Oral"],
+    },
     {
         "conference": "aps-dpp-2026",
         "title": "Global Orbit and Electric Field Effects Across Collisional Regimes in Stellarator Neoclassical Transport",
@@ -1188,7 +1439,7 @@ PRESENTATIONS = [
         "conference": "disruptions-workshop-2025",
         "title": "Effect of binary nature of inelastic collisions on primary generation of runaway electrons in tokamak",
         "authors": ["Yeongsun Lee", "Pavel Aleynikov", "Jong-Kyu Park"],
-        "formats": ["Oral"],
+        "formats": ["Oral", "Focused session"],
     },
     {
         "conference": "eps-plasma-2025",
@@ -1409,5 +1660,255 @@ PUBLICATIONS = [
         "year": "2026",
         "journal": "Nuclear Engineering and Technology",
         "source": "https://doi.org/10.1016/j.net.2025.104035",
+    },
+    {
+        "title": "Kinetic modelling of start-up runaway electrons in KSTAR and ITER",
+        "authors": (
+            "Yeongsun Lee, P.C. de Vries, P. Aleynikov, J. Lee, Y.-S. Lee, H.-T. Kim, A.B. Mineev, K.-D. Lee, "
+            "J.-G. Bak, J.-W. Juhn, and Y.-S. Na"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2023",
+        "journal": "Nuclear Fusion",
+        "citation": "2023 · Nuclear Fusion 63, 106011",
+        "source": "https://doi.org/10.1088/1741-4326/ace9ea",
+    },
+    {
+        "title": "Effect of parallel flow on resonant layer responses in high beta plasmas",
+        "authors": "Yeongsun Lee, Jong-Kyu Park, and Yong-Su Na",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2024",
+        "journal": "Nuclear Fusion",
+        "citation": "2024 · Nuclear Fusion 64, 106058",
+        "source": "https://doi.org/10.1088/1741-4326/ad703c",
+    },
+    {
+        "title": "Binary Nature of Collisions Facilitates Runaway Electron Generation in Weakly Ionized Plasmas",
+        "authors": (
+            "Yeongsun Lee, P. Aleynikov, P. C. de Vries, H.-T. Kim, J. Lee, M. Hoppe, J.-K. Park, G. J. Choi, "
+            "J. Gwak, and Y.-S. Na"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2024",
+        "journal": "Physical Review Letters",
+        "citation": "2024 · Physical Review Letters 133, 175102",
+        "source": "https://doi.org/10.1103/PhysRevLett.133.175102",
+    },
+    {
+        "title": "Collision operator for electron runaway in cold weakly ionised plasmas",
+        "authors": "Yeongsun Lee, Pavel Aleynikov, Peter de Vries, Jong-Kyu Park, and Yong-Su Na",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2026",
+        "journal": "Journal of Plasma Physics",
+        "citation": "2026 · Journal of Plasma Physics 92, E32",
+        "source": "https://doi.org/10.1017/S0022377826101329",
+    },
+    {
+        "title": (
+            "Non-thermal electron cyclotron emission during runaway plateau in tokamak disruptions from a "
+            "highly anisotropic dielectric tensor"
+        ),
+        "authors": "Yeongsun Lee, Kikyung Park, Tchanou Park, Gunsu Yun, Yong-Su Na, and Jong-Kyu Park",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee","tchanou-park":"Tchanou Park"},
+        "year": "2026",
+        "journal": "Physics of Plasmas",
+        "citation": "2026 · Physics of Plasmas 33, 092109",
+        "source": "https://doi.org/10.1063/5.0341622",
+    },
+    {
+        "title": (
+            "Self-consistent modelling and qualitative comparison of mildly relativistic runaway electron "
+            "dynamics with a closed flux surface formation model during tokamak startup"
+        ),
+        "authors": (
+            "Yeongsun Lee, H.-T. Kim, P.C. de Vries, P. Aleynikov, J. Lee, K. Park, Tchanou Park, J. Gwak, G. "
+            "Nam, W. I. Jeong, K.-D. Lee, J.-G. Bak, J. Jang, J.-W. Juhn, Y.-S. Lee, J.-K. Park, and Y.-S. Na"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee","tchanou-park":"Tchanou Park"},
+        "year": "2026",
+        "journal": "arXiv preprint",
+        "citation": "2026 · arXiv:2604.27395 · Submitted to Nuclear Fusion (under revision)",
+        "source": "https://arxiv.org/abs/2604.27395",
+    },
+    {
+        "title": "Quantum Kinetics of Fast-Electron Inelastic Collisions in Partially-Ionized Plasmas",
+        "authors": "Yeongsun Lee, Pavel Aleynikov, and Jong-Kyu Park",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2026",
+        "journal": "arXiv preprint",
+        "citation": "2026 · arXiv:2603.18715",
+        "source": "https://arxiv.org/abs/2603.18715",
+    },
+    {
+        "title": (
+            "Start-up runaway generation with neutral and low Z impurity reduced screening effects at the KSTAR "
+            "Ohmic plasma"
+        ),
+        "authors": "Yeongsun Lee, P.C. de Vries, P. Aleynikov, J. Lee, Y.-S. Lee, H.-T. Kim, and Y.-S. Na",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2022",
+        "journal": "48th EPS Conference on Plasma Physics",
+        "citation": "2022 · 48th EPS Conference on Plasma Physics · Proceedings",
+        "source": "https://info.fusion.ciemat.es/OCS/eps2022pap/pdf/P4b.108.pdf",
+    },
+    {
+        "title": (
+            "Resonant Layer Responses to Non-Axisymmetric Magnetic Perturbations in Two-Fluid, Drift-MHD Regimes"
+        ),
+        "authors": "Yeongsun Lee, Jong-Kyu Park, Jace Waybright, and Yong-Su Na",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2025",
+        "journal": "51st EPS Conference on Plasma Physics",
+        "citation": "2025 · 51st EPS Conference on Plasma Physics · Proceedings, pp. 564–567",
+        "source": "https://collaborate.princeton.edu/en/publications/resonant-layer-responses-to-non-axisymmetric-magnetic-perturbatio/",
+    },
+    {
+        "title": (
+            "Modelling of mildly relativistic runaway electrons: Development of reduced-kinetic model and "
+            "validation in KSTAR Ohmic startup"
+        ),
+        "authors": (
+            "Yeongsun Lee, P.C. de Vries, P. Aleynikov, H.-T. Kim, J. Lee, J. Gwak, K. Park, G. Nam, J. Jang, "
+            "J.-K. Park, and Y.-S. Na"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2025",
+        "journal": "30th IAEA Fusion Energy Conference",
+        "citation": "2025 · 30th IAEA Fusion Energy Conference · Conference preprint",
+        "source": "https://conferences.iaea.org/event/392/papers/35789/files/14030-_2025FEC__MODELLING_OF_MILDLY_RELATIVISTIC_RUNAWAY_ELECTRONS__DEVELOPMENT_OF_REDUCED_KINETIC_MODEL_AND_VALIDATION_IN_KSTAR_OHMIC_STARTUP.pdf",
+    },
+    {
+        "title": (
+            "Cross-machine comparison of runaway electron generation during tokamak start-up for extrapolation "
+            "to ITER"
+        ),
+        "authors": (
+            "P.C. de Vries, Yeongsun Lee, Y. Gribov, A.B. Mineev, Y.S. Na, R. Granetz, B. Stein-Lubrano, C. "
+            "Reux, Ph. Moreau, V. Kiptily, B. Esposito, D.J. Battaglia, J.R. Martin-Solis, and ITPA IOS "
+            "Collaborators"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2023",
+        "journal": "Nuclear Fusion",
+        "citation": "2023 · Nuclear Fusion 63, 086016",
+        "source": "https://doi.org/10.1088/1741-4326/acdd11",
+    },
+    {
+        "title": "Ion shielding effects on the resonant boundary layer response to magnetic perturbations",
+        "authors": "Jace C. Waybright, Yeongsun Lee, and Jong-Kyu Park",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2026",
+        "journal": "arXiv preprint",
+        "citation": "2026 · arXiv:2604.10278 · Submitted to Physical Review Letters (under revision)",
+        "source": "https://arxiv.org/abs/2604.10278",
+    },
+    {
+        "title": "Mechanism of Ionization Avalanche in Tokamak Microwave Gas Breakdown",
+        "authors": (
+            "Jinwoo Gwak, Yeongsun Lee, Jeongwon Lee, Won Ik Jeong, Hyun-Tae Kim, Yong-Seok Hwang, Min-Gu Yoo, "
+            "and Yong-Su Na"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2026",
+        "journal": "arXiv preprint",
+        "citation": "2026 · arXiv:2609.21429 · Submitted to Physical Review Letters (under review)",
+        "source": "https://arxiv.org/abs/2609.21429",
+    },
+    {
+        "title": "Development of integrated suite of codes and its validation on KSTAR",
+        "authors": (
+            "C.Y. Lee, J. Seo, S.J. Park, J.G. Lee, S.K. Kim, B. Kim, C.S. Byun, Yeongsun Lee, J.W. Gwak, J. "
+            "Kang, L. Jung, H.-S. Kim, S.-H. Hong, and Yong-Su Na"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2021",
+        "journal": "Nuclear Fusion",
+        "citation": "2021 · Nuclear Fusion 61, 096020",
+        "source": "https://doi.org/10.1088/1741-4326/ac1690",
+    },
+    {
+        "title": "Disruption prediction and analysis through multimodal deep learning in KSTAR",
+        "authors": "Jinsu Kim, Jeongwon Lee, Jaemin Seo, Yeongsun Lee, and Yong-Su Na",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2024",
+        "journal": "Fusion Engineering and Design",
+        "citation": "2024 · Fusion Engineering and Design 200, 114204",
+        "source": "https://doi.org/10.1016/j.fusengdes.2024.114204",
+    },
+    {
+        "title": "Enhancing disruption prediction through Bayesian neural network in KSTAR",
+        "authors": "Jinsu Kim, Jeongwon Lee, Jaemin Seo, Young-Chul Ghim, Yeongsun Lee, and Yong-Su Na",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2024",
+        "journal": "Plasma Physics and Controlled Fusion",
+        "citation": "2024 · Plasma Physics and Controlled Fusion 66, 075001",
+        "source": "https://doi.org/10.1088/1361-6587/ad48b7",
+    },
+    {
+        "title": "Validation of prediction capability of operating space for plasma initiation in MAST-U",
+        "authors": (
+            "Hyun-Tae Kim, Fabien Jaulmes, Hana El-Haroun, Geof Cunningham, Charles Vincent, Lucy Kogan, Rory "
+            "Scannell, Sarah Elmore, Francis Casson, Stuart Henderson, Andrew Thornton, James Harrison, Xavier "
+            "Litaudon, Gloria Falchetto, Jack Lovell, Jeongwon Lee, Hong-Sik Yun, Yeongsun Lee, Runze Chen, and "
+            "MAST-U team"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee","hong-sik-yun":"Hong-Sik Yun"},
+        "year": "2024",
+        "journal": "Nuclear Fusion",
+        "citation": "2024 · Nuclear Fusion 64, 126010",
+        "source": "https://doi.org/10.1088/1741-4326/ad7a8c",
+    },
+    {
+        "title": (
+            "Comparison of start-up runaway electron generation simulations using the SCENPLINT code with JET "
+            "experimental observations"
+        ),
+        "authors": (
+            "P.C. de Vries, A.B. Mineev, Y. Gribov, Yeongsun Lee, P. Aleynikov, the EUROfusion WPTE Team, and "
+            "JET Collaborators"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2025",
+        "journal": "Nuclear Fusion",
+        "citation": "2025 · Nuclear Fusion 65, 056001",
+        "source": "https://doi.org/10.1088/1741-4326/adc289",
+    },
+    {
+        "title": "Modelling of electron cyclotron energy gain in the tokamak pre-ionization phase",
+        "authors": "Jinwoo Gwak, Min Gu Yoo, Hyun Tae Kim, Yeongsun Lee, Jeongwon Lee, and Yong Su Na",
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2025",
+        "journal": "Nuclear Fusion",
+        "citation": "2025 · Nuclear Fusion 65, 056038",
+        "source": "https://doi.org/10.1088/1741-4326/adc9c4",
+    },
+    {
+        "title": "Enhancing energy confinement through controlled boronization in VEST ohmic discharges",
+        "authors": (
+            "Won Ik Jeong, Gun Woo Nam, Yeongsun Lee, Jongmin Lee, Chanhwi Jeon, Taekyoung Kim, Jong Yoon Park, "
+            "and Y.S. Hwang"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee"},
+        "year": "2025",
+        "journal": "Nuclear Fusion",
+        "citation": "2025 · Nuclear Fusion 65, 076021",
+        "source": "https://doi.org/10.1088/1741-4326/addedc",
+    },
+    {
+        "title": (
+            "Multi-machine validation of plasma initiation modelling and prospects for future devices: "
+            "Predicting plasma initiation using only hardware design and control room input data"
+        ),
+        "authors": (
+            "Hyun-Tae Kim, Eugenio Schuster, Fabien Jaulmes, Geoffrey Cunningham, Gloria Falchetto, Hong-Sik "
+            "Yun, James Yang, Jeongwon Lee, Joelle Mailloux, Oliver Bardsley, Peter de Vries, Runze Chen, "
+            "Takuma Wakatsuki, Xavier Litaudon, Yeongsun Lee, Yong-Su Na, and ITPA-Integrated Operation "
+            "Scenario group"
+        ),
+        "member_authors": {"yeongsun-lee":"Yeongsun Lee","hong-sik-yun":"Hong-Sik Yun"},
+        "year": "2026",
+        "journal": "Nuclear Fusion",
+        "citation": "2026 · Nuclear Fusion 66, 036043",
+        "source": "https://doi.org/10.1088/1741-4326/ae3caa",
     },
 ]
