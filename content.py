@@ -622,6 +622,33 @@ NEWS = [
         },
     },
     {
+        "date": "2026-07-16",
+        "title": "The lab celebrated Taegeun and Sunjae’s graduations",
+        "summary": (
+            "Congratulations to Taegeun Jeong and Sunjae Lee! Thank you both for all you brought to 3DST. "
+            "We’ll be cheering you on wherever your research takes you next."
+        ),
+        "gallery": {
+            "caption": "Graduation photos with the lab on July 16, 2026.",
+            "photos": [
+                ("graduation-2026-lab.webp", "Lab members celebrate a graduate in a cap and gown in the lab", 1600, 1200),
+                ("graduation-2026-group.webp", "Graduation group photo in front of the lab’s research posters", 1600, 1200),
+            ],
+        },
+    },
+    {
+        "date": "2026-07-07",
+        "title": "3DST held its first lab workshop on Daebudo",
+        "summary": "The lab gathered on Daebudo, South Korea, for a two-day workshop on July 7–8, 2026.",
+        "gallery": {
+            "caption": "Jonghyeon Ko landed the workshop’s catch of the day.",
+            "photos": [
+                ("daebudo-workshop-2026-group.webp", "The 3DST group at its first lab workshop on Daebudo", 1920, 1080),
+                ("daebudo-workshop-2026-catch.webp", "Jonghyeon Ko holds up the fish he caught during the workshop", 1028, 1440),
+            ],
+        },
+    },
+    {
         "date": "2026-06-29",
         "title": "The lab shared a video on stellarator design",
         "summary": (
