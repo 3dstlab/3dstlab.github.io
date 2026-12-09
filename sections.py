@@ -641,22 +641,28 @@ def member_page(person, roster_section):
 
 
 def news_gallery(gallery):
+    aside = gallery.get("aside_photo")
     photos = []
     for filename, alt, width, height in gallery["photos"]:
         url = f'../assets/news/{quote(filename, safe="")}'
-        photos.append(f"""
+        photo = f"""
           <a href="{url}">
             <img src="{url}" alt="{escape(alt)}" width="{width}" height="{height}" loading="lazy" decoding="async">
           </a>
-        """)
+        """
+        if aside and filename == aside[0]:
+            photo = f'<figure class="news-gallery-aside">{photo}<figcaption>{escape(aside[1])}</figcaption></figure>'
+        photos.append(photo)
     column_style = ""
     if 2 <= len(photos) <= 3:
         columns = " ".join(f"minmax(0, {width / height:.5f}fr)" for _, _, width, height in gallery["photos"])
         column_style = f' style="--news-photo-columns: {columns}"'
+    caption = gallery.get("caption")
+    caption_markup = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
     return f"""
         <figure class="news-gallery">
           <div class="news-gallery-photos"{column_style}>{"".join(photos)}</div>
-          <figcaption>{escape(gallery["caption"])}</figcaption>
+          {caption_markup}
         </figure>
     """
 

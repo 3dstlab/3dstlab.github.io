@@ -585,7 +585,6 @@ NEWS = [
         "title": "Hong-Sik, Jaemyoung, and Gwang-Geun received Poster Prizes at AAPPS-DPP 2026",
         "summary": "The prizes were presented on the final day of the conference in Busan, South Korea.",
         "gallery": {
-            "caption": "Poster Prize ceremony at AAPPS-DPP 2026 in Busan.",
             "photos": [
                 ("aapps-dpp-2026-award-group.webp", "Poster Prize recipients holding certificates on stage", 1920, 1440),
                 ("aapps-dpp-2026-award-stage.webp", "A wider view of the Poster Prize recipients on stage", 1920, 1440),
@@ -604,7 +603,6 @@ NEWS = [
             "runaway electrons during tokamak startup."
         ),
         "gallery": {
-            "caption": "Research presentation and award ceremony at the inaugural symposium.",
             "photos": [
                 ("early-career-2026-presentation.webp", "Presentation on runaway electrons during tokamak startup", 1920, 1440),
                 ("early-career-2026-award.webp", "Award recipient and presenter holding the award certificate", 1440, 1920),
@@ -613,9 +611,8 @@ NEWS = [
     },
     {
         "date": "2026-09-15",
-        "title": "The lab held a dinner to mark the start of the fall semester",
+        "title": "Fall Semester Lab Dinner",
         "gallery": {
-            "caption": "The lab gathered for dinner at the start of the fall semester.",
             "photos": [
                 ("fall-2026-lab-dinner.webp", "Lab members gathered around the table at the fall semester dinner", 1440, 1920),
             ],
@@ -623,13 +620,12 @@ NEWS = [
     },
     {
         "date": "2026-07-16",
-        "title": "The lab celebrated Taegeun and Sunjae’s graduations",
+        "title": "Graduation Celebration for Taegeun and Sunjae",
         "summary": (
             "Congratulations to Taegeun Jeong and Sunjae Lee! Thank you both for all you brought to 3DST. "
             "Wherever your paths take you, we’ll always be cheering you on."
         ),
         "gallery": {
-            "caption": "Graduation photos with the lab on July 16, 2026.",
             "photos": [
                 ("graduation-2026-lab.webp", "Lab members celebrate a graduate in a cap and gown in the lab", 1600, 1200),
                 ("graduation-2026-group.webp", "Graduation group photo in front of the lab’s research posters", 1600, 1200),
@@ -638,10 +634,10 @@ NEWS = [
     },
     {
         "date": "2026-07-07",
-        "title": "3DST held its first lab workshop on Daebudo",
+        "title": "First 3DST Lab Workshop on Daebudo",
         "summary": "The lab gathered on Daebudo, South Korea, for a two-day workshop on July 7–8, 2026.",
         "gallery": {
-            "caption": "Jonghyeon Ko landed the workshop’s catch of the day.",
+            "aside_photo": ("daebudo-workshop-2026-catch.webp", "You made it, Jonghyeon!"),
             "photos": [
                 ("daebudo-workshop-2026-group.webp", "The 3DST group at its first lab workshop on Daebudo", 1920, 1080),
                 ("daebudo-workshop-2026-catch.webp", "Jonghyeon Ko holds up the fish he caught during the workshop", 1028, 1440),
@@ -659,9 +655,8 @@ NEWS = [
     },
     {
         "date": "2025-12-20",
-        "title": "The lab gathered for its year-end dinner",
+        "title": "Year-End Lab Dinner",
         "gallery": {
-            "caption": "3DST members at the December 2025 lab dinner.",
             "photos": [
                 ("year-end-2025-lab-dinner.webp", "Lab members posing for a group photo around the dinner table", 1920, 1440),
             ],
@@ -672,7 +667,6 @@ NEWS = [
         "title": "Seungho won a Best Poster Award at AAPPS-DPP",
         "summary": "The award was presented at the AAPPS-DPP conference in Fukuoka, Japan.",
         "gallery": {
-            "caption": "Best Poster Award ceremony at AAPPS-DPP in Fukuoka.",
             "photos": [
                 ("aapps-dpp-2025-poster-award.webp", "Poster award recipients holding certificates on stage", 1920, 865),
             ],
@@ -683,7 +677,6 @@ NEWS = [
         "title": "Yeongsun received the Kunioki Mima U30 Award",
         "summary": "AAPPS-DPP recognized Yeongsun in the magnetic fusion category in Fukuoka, Japan.",
         "gallery": {
-            "caption": "Kunioki Mima U30 Award ceremony at AAPPS-DPP in Fukuoka.",
             "photos": [
                 ("aapps-dpp-2025-mima-u30-award.webp", "The Kunioki Mima U30 Award being presented on stage", 1440, 1920),
             ],
@@ -694,7 +687,6 @@ NEWS = [
         "title": "Hong-Sik won Best Poster Award at the ITER School",
         "summary": "The poster was recognized at the 2025 ITER School.",
         "gallery": {
-            "caption": "Best Poster Award ceremony at the 14th ITER International School.",
             "photos": [
                 ("iter-school-2025-poster-award.webp", "A speaker with a microphone at the ITER International School ceremony", 1920, 1081),
             ],
@@ -705,7 +697,6 @@ NEWS = [
         "title": "Seungho won a Best Poster Award at IFPC",
         "summary": "The fourth International Fusion and Plasma Conference was held in Daejeon, South Korea.",
         "gallery": {
-            "caption": "Best Poster Awards at the fourth IFPC in Daejeon.",
             "photos": [
                 ("ifpc-2025-poster-award.webp", "The Best Poster Award presented on stage with Seungho’s poster title projected behind it", 1920, 1440),
             ],
@@ -716,7 +707,6 @@ NEWS = [
         "title": "Jong-Kyu Park received an Award of Appreciation at IFPC",
         "summary": "Professor Park was recognized at the fourth IFPC in Daejeon, South Korea.",
         "gallery": {
-            "caption": "Award of Appreciation at the Korea Fusion Energy Development Forum in Daejeon.",
             "photos": [
                 ("fusion-forum-2025-award-presentation.webp", "The forum screen recognizes Professor Park’s contributions to plasma control at KSTAR", 1400, 1050),
                 ("fusion-forum-2025-award-stage.webp", "The award recipient on stage at the Korea Fusion Energy Development Forum", 1050, 1400),
@@ -726,9 +716,8 @@ NEWS = [
     },
     {
         "date": "2025-05-15",
-        "title": "The lab celebrated Teachers’ Day",
+        "title": "Teachers’ Day Celebration",
         "gallery": {
-            "caption": "Teachers’ Day with the 3DST lab.",
             "photos": [
                 ("teachers-day-2025-celebration.webp", "Lab members presenting flowers and a cake for Teachers’ Day", 1920, 1440),
                 ("teachers-day-2025-lab-group.webp", "The lab posing for a Teachers’ Day group photo on the campus steps", 1920, 1440),
