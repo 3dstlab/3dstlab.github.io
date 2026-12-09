@@ -626,7 +626,7 @@ NEWS = [
         "title": "The lab celebrated Taegeun and Sunjae’s graduations",
         "summary": (
             "Congratulations to Taegeun Jeong and Sunjae Lee! Thank you both for all you brought to 3DST. "
-            "We’ll be cheering you on wherever your research takes you next."
+            "Wherever your paths take you, we’ll always be cheering you on."
         ),
         "gallery": {
             "caption": "Graduation photos with the lab on July 16, 2026.",
