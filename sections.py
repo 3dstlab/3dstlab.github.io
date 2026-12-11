@@ -161,16 +161,23 @@ def member_metadata(person, *, profile_prefix=None):
             items.append(f'<span class="member-email">{address}</span>')
         else:
             items.append(f'<a class="member-email" href="mailto:{address}">{address}</a>')
-    if group := person.get("research_group"):
+    primary_group = person.get("research_group")
+    groups = person.get("research_groups", (primary_group,) if primary_group else ())
+    badges = []
+    for group in groups:
         area = RESEARCH_AREAS[group]
         label = escape(area["group_label"])
         if profile_prefix is None:
-            items.append(f'<span class="member-group-badge">{label}</span>')
+            badges.append(f'<span class="member-group-badge">{label}</span>')
         else:
-            items.append(
+            badges.append(
                 f'<a class="member-group-badge" href="{profile_prefix}research/{escape(group)}/" '
                 f'title="{escape(area["title"])}">{label}</a>'
             )
+    if len(badges) > 1:
+        items.append(f'<div class="member-group-badges">{"".join(badges)}</div>')
+    elif badges:
+        items.extend(badges)
     elif person["slug"] in MEMBER_SLUGS:
         items.append('<span class="member-group-badge">TBD</span>')
     return f'<div class="member-meta">{"".join(items)}</div>' if items else ""

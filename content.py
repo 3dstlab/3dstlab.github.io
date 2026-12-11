@@ -291,6 +291,7 @@ PEOPLE_GROUPS = [
                 "slug": "yeongsun-lee",
                 "orcid": "https://orcid.org/0000-0003-4474-416X",
                 "interest": "Runaway electrons and resonant layer response",
+                "research_groups": ("3d-physics", "reactor-design", "tokamak"),
                 "email": "leeys1996@snu.ac.kr",
                 "photo": "yeongsun_lee.webp",
                 "education": [
